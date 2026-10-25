@@ -41,7 +41,7 @@ All 20 slides exist. The animated slides have their own specs: 2 (`08-intro.md`)
 - Exactly one residue is highlighted per step after the first. The last highlight (1) stays and has no narration (author: the highlight "keeps running" while the talk moves on).
 - The highlight is marked with border, bold weight, background and `aria-current`, not by colour alone.
 - Center label is a KaTeX slot (`center`), kept as the author's `\mathbb Z_{/ 11}`.
-- Not decided: a visible "18 mod 11 = 7" label per step.
+- The calculation ("18 mod 11 = 7") is spoken only, not shown (author decision).
 
 ## Slide 12: Alice and Bob (commutative-2)
 

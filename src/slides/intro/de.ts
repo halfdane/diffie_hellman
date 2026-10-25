@@ -43,8 +43,8 @@ export const de: SlideText<StepId, Slot> = {
     },
     agent: {
       show: { agentAlt: "Ein Geheimagent im Anzug, der eine Pistole hält" },
-      speak:
-        "Szenenwechsel. Wären wir in den 50-er Jahren, und ich wäre James Bond,",
+      speak: "Wären wir in den 50-er Jahren, und ich wäre James Bond,",
+      cue: "Szenenwechsel.",
     },
     hq: {
       show: { hqAlt: "Der Chef des Geheimdienstes, der Agent M" },
@@ -90,8 +90,8 @@ export const de: SlideText<StepId, Slot> = {
       cue: "Bei M steht wieder 7626, beim Bösewicht bleibt 68437.",
     },
     present: {
-      speak:
-        "Szenenwechsel. Nun sind aber nicht die 50-er Jahre und ich bin nicht James Bond",
+      speak: "Nun sind aber nicht die 50-er Jahre und ich bin nicht James Bond",
+      cue: "Szenenwechsel.",
     },
     "no-codebooks": {
       speak:

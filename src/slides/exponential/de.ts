@@ -51,7 +51,6 @@ export const de: SlideText<StepId, Slot> = {
     "probe-mod-left": {
       speak:
         "Das bedeutet eben, dass es ganz und gar nicht einfach ist zu erraten welcher wert aus der Funktion herauskommt. Nicht mal für Computer.",
-      cue: "Offen (G17): Die frühere Aussage, Diffie und Hellman hätten bewiesen, dass das die Entropie maximiert, ist vorläufig entfernt. Neu formulieren oder weglassen.",
     },
     period: {
       speak:

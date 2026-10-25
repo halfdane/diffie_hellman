@@ -29,7 +29,7 @@ The deck uses no analogies except the postcard (slide 3) and the billiard table 
 - G16. The repository has `flake.nix`, `.envrc`, `Taskfile.yml`. `task check` and `task test` exist (ADR 0002).
 - G23. The overview (`m`) shows a thumbnail grid of all slides, see `01-navigation.md`.
 - G24. Style, theme and layout are separated from slide logic, so slides can be restyled later. Design details are discussed later.
-- G17. Entropy claim on slide 8: reword or remove after discussion with user
+- G17. Entropy claim on slide 8: removed (author decision). Slide 8 (period) and slide 17 (modulo view) now show the point instead of claiming it.
 - G18. Slide 2 step 13 renders with and without "= 68437". A config flag selects the variant. The author decides after seeing both.
 - G19. Replace the intro pictures with a stylised SVG set (client, shop, hacker, agent, M, Blofeld, code book). Done in the layout and design phase (author decision). Roles are recognisable by props. Colours come from theme variables. Own artwork avoids licence questions. Until then the old pictures stay and `public/img/intro/SOURCES.md` records them.
 - G20. New neutral screenshot for slide 3.

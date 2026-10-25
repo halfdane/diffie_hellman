@@ -828,3 +828,11 @@ Waiting on the author:
 - Calculator: native BigInt is enough (no library).
 - Tests: yes, test-driven where it makes sense.
 - Process: spec-driven development.
+
+## Decisions after the rebuild (author)
+- Entropy claim (slide 8): removed for good.
+- Slide 3 screenshot: the author looks into it. No work until then.
+- Overview titles chosen by the assistant: accepted.
+- Narration of the new steps on slide 17: the author writes it later.
+- Slide 7: the calculation stays spoken only.
+- Slide 2: "Szenenwechsel" is a stage direction (cue), not spoken.

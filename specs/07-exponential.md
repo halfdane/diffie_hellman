@@ -24,7 +24,7 @@ Status: draft, awaiting author review.
 
 ## Decisions pending
 
-- G17: the "Diffie and Hellman proved entropy" sentence is removed from the narration for now.
+- G17: the "Diffie and Hellman proved entropy" sentence is removed for good (author decision).
 
 ## Tests
 
