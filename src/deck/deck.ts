@@ -1,3 +1,5 @@
+import { renderText } from "../content/render";
+import { broadcastChannel, type Channel, type DeckMessage } from "./channel";
 import { type Action, actionForKey } from "./keys";
 import {
   formatHash,
@@ -10,7 +12,38 @@ import {
 import { applyFit } from "./stage";
 import { type Slide, type SlideDef, stepCountOf } from "./types";
 
-type NotesMode = "off" | "below";
+type NotesMode = "off" | "below" | "window";
+
+export interface DeckOptions {
+  /** Link to the notes window. Null disables the notes window. */
+  channel?: Channel | null;
+  /** Opens the notes window. Must run inside the key handler, so the browser allows it. */
+  openNotes?: () => Window | null;
+}
+
+/** Words of the deck itself. Kept here because they belong to the deck, not to a slide. */
+const WORDS = {
+  notesLabel: "Notizen",
+  overviewLabel: "Übersicht",
+  blocked:
+    "Das Notizfenster wurde vom Browser blockiert. Bitte Popups für diese Seite erlauben und n erneut drücken.",
+  mode: {
+    off: "Notizen aus",
+    below: "Notizen unter der Folie",
+    window: "Notizen im eigenen Fenster",
+  },
+} as const;
+
+function notesUrl(): string {
+  const url = new URL(location.href);
+  url.searchParams.set("view", "notes");
+  url.searchParams.delete("notes");
+  url.hash = "";
+  return url.toString();
+}
+
+const defaultOpenNotes = (): Window | null =>
+  window.open(notesUrl(), "diffie-hellman-notes", "popup,width=900,height=700");
 
 /** Runtime that connects slides, navigation, hash, overview and notes. */
 export class Deck {
@@ -23,20 +56,33 @@ export class Deck {
   private slideHost: HTMLElement;
   private notes: HTMLElement | null = null;
   private notesMode: NotesMode = "off";
+  private notesBlocked = false;
+  private notesWindow: Window | null = null;
+  private readonly channel: Channel | null;
+  private readonly openNotes: () => Window | null;
+  private unlisten: (() => void) | null = null;
+  private readonly live: HTMLElement;
   private overview: HTMLElement | null = null;
   private thumbs: Slide[] = [];
 
   constructor(
     private readonly root: HTMLElement,
     private readonly defs: readonly SlideDef[],
+    options: DeckOptions = {},
   ) {
+    this.channel =
+      options.channel === undefined ? broadcastChannel() : options.channel;
+    this.openNotes = options.openNotes ?? defaultOpenNotes;
     this.counts = defs.map(stepCountOf);
     this.stage = document.createElement("div");
     this.stage.className = "deck-stage";
     this.slideHost = document.createElement("div");
     this.slideHost.className = "deck-slide";
     this.stage.append(this.slideHost);
-    this.root.replaceChildren(this.stage);
+    this.live = document.createElement("div");
+    this.live.className = "deck-live";
+    this.live.setAttribute("aria-live", "polite");
+    this.root.replaceChildren(this.stage, this.live);
   }
 
   start(): void {
@@ -44,6 +90,9 @@ export class Deck {
     window.addEventListener("popstate", this.onHash);
     window.addEventListener("hashchange", this.onHash);
     window.addEventListener("resize", this.onResize);
+    this.unlisten = this.channel?.listen(this.onMessage) ?? null;
+    if (new URLSearchParams(location.search).get("notes") === "below")
+      this.notesMode = "below";
     this.onResize();
     this.show(parseHash(location.hash, this.counts), "replace");
   }
@@ -53,6 +102,8 @@ export class Deck {
     window.removeEventListener("popstate", this.onHash);
     window.removeEventListener("hashchange", this.onHash);
     window.removeEventListener("resize", this.onResize);
+    this.unlisten?.();
+    this.unlisten = null;
     this.closeOverview();
     this.current?.dispose();
     this.current = null;
@@ -73,6 +124,26 @@ export class Deck {
     e.preventDefault();
     this.perform(action);
   };
+
+  private onMessage = (message: DeckMessage): void => {
+    if (message.type === "hello") this.postPosition();
+    if (message.type === "bye" && this.notesMode === "window") {
+      this.notesWindow = null;
+      this.setNotesMode("off");
+    }
+    if (message.type === "action") {
+      const allowed: Action[] = ["next", "prev", "first", "last"];
+      if (allowed.includes(message.action)) this.perform(message.action);
+    }
+  };
+
+  private postPosition(): void {
+    this.channel?.post({
+      type: "pos",
+      slide: this.pos.slide,
+      step: this.pos.step,
+    });
+  }
 
   private onResize = (): void => {
     applyFit(this.stage, {
@@ -124,6 +195,7 @@ export class Deck {
     this.pos = pos;
     this.current?.render(pos.step);
     this.renderNotes();
+    this.postPosition();
 
     if (history === "none") return;
     const hash = formatHash(pos);
@@ -134,13 +206,34 @@ export class Deck {
     }
   }
 
+  /** n: off -> below -> window -> off. A blocked popup falls back to below, the next n turns off. */
   private toggleNotes(): void {
-    this.notesMode = this.notesMode === "off" ? "below" : "off";
+    if (this.notesMode === "off") return this.setNotesMode("below");
+    if (this.notesMode === "below" && !this.notesBlocked) {
+      const w = this.openNotes();
+      if (!w) {
+        this.notesBlocked = true;
+        return this.setNotesMode("below");
+      }
+      this.notesWindow = w;
+      return this.setNotesMode("window");
+    }
+    this.notesWindow?.close();
+    this.notesWindow = null;
+    this.setNotesMode("off");
+  }
+
+  private setNotesMode(mode: NotesMode): void {
+    if (mode === "off") this.notesBlocked = false;
+    this.notesMode = mode;
+    this.live.textContent =
+      this.notesBlocked && mode === "below" ? WORDS.blocked : WORDS.mode[mode];
     this.renderNotes();
   }
 
   private renderNotes(): void {
-    if (this.notesMode === "off") {
+    // `off` and `window`: no note text in the audience DOM at all.
+    if (this.notesMode !== "below") {
       this.notes?.remove();
       this.notes = null;
       return;
@@ -149,21 +242,22 @@ export class Deck {
       this.notes = document.createElement("aside");
       this.notes.dataset.notes = "";
       this.notes.setAttribute("role", "complementary");
-      this.notes.setAttribute("aria-label", "Notizen");
+      this.notes.setAttribute("aria-label", WORDS.notesLabel);
       this.root.append(this.notes);
     }
     const step = this.defs[this.pos.slide]?.steps[this.pos.step];
     const parts: HTMLElement[] = [];
-    const add = (cls: string, text: string | undefined) => {
-      if (!text) return;
+    if (this.notesBlocked) {
       const p = document.createElement("p");
-      p.className = cls;
-      p.textContent = text;
+      p.className = "deck-note-blocked";
+      p.textContent = WORDS.blocked;
       parts.push(p);
-    };
-    add("deck-note-cue", step?.cue);
-    add("deck-note-speak", step?.speak);
-    add("deck-note-aside", step?.aside);
+    }
+    parts.push(
+      ...renderText(step?.cue ?? "", "deck-note-cue"),
+      ...renderText(step?.speak ?? "", "deck-note-speak"),
+      ...renderText(step?.aside ?? "", "deck-note-aside"),
+    );
     this.notes.replaceChildren(...parts);
   }
 
@@ -171,7 +265,7 @@ export class Deck {
     const overlay = document.createElement("div");
     overlay.className = "deck-overview";
     overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-label", "Übersicht");
+    overlay.setAttribute("aria-label", WORDS.overviewLabel);
 
     this.defs.forEach((def, i) => {
       const cell = document.createElement("button");

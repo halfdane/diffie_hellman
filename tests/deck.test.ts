@@ -13,10 +13,16 @@ function press(key: string) {
 const idx = (id: string): number => slides.findIndex((d) => d.id === id);
 const lastIndex = slides.length - 1;
 
-function mountDeck(): HTMLElement {
+let live: Deck | null = null;
+
+/** Mounts a deck and stops the previous one, so no old deck keeps listening to keys. */
+function mountDeck(defs = slides): HTMLElement {
+  live?.stop();
   document.body.innerHTML = '<div id="app"></div>';
   const r = document.getElementById("app") as HTMLElement;
-  new Deck(r, slides).start();
+  // No notes window in these tests: the popup counts as blocked. See tests/notes.test.ts.
+  live = new Deck(r, defs, { channel: null, openNotes: () => null });
+  live.start();
   return r;
 }
 
@@ -127,8 +133,7 @@ describe("every slide (invariants)", () => {
         };
       },
     }));
-    document.body.innerHTML = '<div id="app"></div>';
-    new Deck(document.getElementById("app") as HTMLElement, defs).start();
+    mountDeck(defs);
     for (let i = 0; i < defs.reduce((n, d) => n + stepCountOf(d), 0); i++)
       press("ArrowRight");
     expect(disposed).toBe(defs.length - 1);
@@ -286,7 +291,12 @@ describe("notes (N1, N2)", () => {
     let step = 0;
     for (let i = 0; i < total; i++) {
       const speak = slides[slide]?.steps[step]?.speak ?? "";
-      expect(notes.textContent ?? "").toContain(speak.trim());
+      for (const part of speak
+        .split(/\n\s*\n/)
+        .map((t) => t.trim())
+        .filter(Boolean)) {
+        expect(notes.textContent ?? "").toContain(part);
+      }
       press("ArrowRight");
       step++;
       if (step >= stepCountOf(slides[slide] as (typeof slides)[number])) {
@@ -296,8 +306,10 @@ describe("notes (N1, N2)", () => {
     }
   });
 
-  it("n cycles back to off and removes the text", () => {
+  it("n cycles back to off and removes the text (popup blocked: below, below with hint, off)", () => {
     press("n");
+    press("n");
+    expect(root.querySelector("[data-notes]")).not.toBeNull();
     press("n");
     expect(root.querySelector("[data-notes]")).toBeNull();
   });
