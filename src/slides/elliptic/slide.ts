@@ -18,6 +18,7 @@ import {
   stateAt,
   stepIds,
 } from "./model";
+import { type ModPt, modChain, modPoints, P_MOD } from "./modular";
 import "./slide.css";
 
 export type { StepId };
@@ -28,7 +29,8 @@ export type Slot =
   | "sliderB"
   | "plotLabel"
   | "meFirst"
-  | "youFirst";
+  | "youFirst"
+  | "modLabel";
 
 const NS = "http://www.w3.org/2000/svg";
 const GLIDE_MS = 2000;
@@ -85,19 +87,68 @@ function label(p: Pt, n: number): SVGTextElement {
   return t;
 }
 
+/** Modulo view: residues 0..p-1, drawn with y up. Units are residues. */
+const MOD_PAD = 5;
+const mx = (p: ModPt) => p.x;
+const my = (p: ModPt) => P_MOD - 1 - p.y;
+
+function modArrow(from: ModPt, to: ModPt, old: boolean): SVGElement[] {
+  const x1 = mx(from);
+  const y1 = my(from);
+  const dx = mx(to) - x1;
+  const dy = my(to) - y1;
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+  const gap = 2.6;
+  const ex = mx(to) - ux * gap;
+  const ey = my(to) - uy * gap;
+  const head = 2.4;
+  const cls = old ? " elliptic-mod-jump--old" : "";
+  return [
+    svg("line", `elliptic-mod-jump${cls}`, {
+      x1: fmt(x1 + ux * gap),
+      y1: fmt(y1 + uy * gap),
+      x2: fmt(ex),
+      y2: fmt(ey),
+    }),
+    svg("path", `elliptic-mod-arrow${cls}`, {
+      d: `M${fmt(ex + ux * head)},${fmt(ey + uy * head)}L${fmt(ex - uy * head * 0.5)},${fmt(ey + ux * head * 0.5)}L${fmt(ex + uy * head * 0.5)},${fmt(ey - ux * head * 0.5)}z`,
+    }),
+  ];
+}
+
+function modLabel(p: ModPt, n: number): SVGTextElement {
+  const t = svg("text", "elliptic-mod-label", {
+    x: fmt(mx(p) + 2),
+    y: fmt(my(p) - 2),
+  });
+  t.textContent = String(n);
+  return t;
+}
+
 /**
  * Dev only: `?curve=a,b,x,upper|lower` replaces the fixed curve and start, to try values.
  * The slider and drag values are printed to the console in dev builds for the same reason.
  */
-function fixedSetting(): { curve: Curve; start: Start } {
+function fixedSetting(): typeof SAFE {
   if (!import.meta.env.DEV) return SAFE;
   const raw = new URLSearchParams(location.search).get("curve");
   const [a, b, x, half] = raw?.split(",") ?? [];
   const n = [a, b, x].map(Number);
   if (n.length !== 3 || !n.every(Number.isFinite)) return SAFE;
+  const curve = {
+    a: Math.round(n[0] as number),
+    b: Math.round(n[1] as number),
+  };
+  // The modulo view needs integer a, b and a start on the curve modulo 97. Take the first good one.
+  const mod =
+    modPoints(curve).find((p) => modChain(curve, p, 5).length === 5) ??
+    SAFE.mod;
   return {
     curve: { a: n[0] as number, b: n[1] as number },
     start: { x: n[2] as number, half: half === "lower" ? "lower" : "upper" },
+    mod,
   };
 }
 
@@ -108,6 +159,7 @@ function logSetting(c: Curve, p: Pt): void {
 }
 
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
+const MAX_MOD_JUMPS = 5;
 
 /** Slide 17: bouncing along an elliptic curve. Built by hand in SVG, no graph library. */
 export const ellipticSlide: SlideModule<StepId, Slot> = {
@@ -132,8 +184,19 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
       role: "img",
       "aria-label": show.plotLabel ?? "",
     });
+    const modRoot = svg("svg", "elliptic-mod-svg", {
+      viewBox: `${-MOD_PAD} ${-MOD_PAD} ${P_MOD - 1 + 2 * MOD_PAD} ${P_MOD - 1 + 2 * MOD_PAD}`,
+      role: "img",
+      "aria-label": text.steps["mod-space"].show?.modLabel ?? "",
+    });
     const equation = math(show.equation ?? "", "elliptic-equation");
-    plot.append(root, equation);
+    plot.append(root, modRoot, equation);
+
+    // The modulo view uses the fixed curve only: it is independent of the slider inputs.
+    const modCurve = fixed.curve;
+    const modAll = modPoints(modCurve);
+    const modStart = fixed.mod;
+    const modJumps = modChain(modCurve, modStart, MAX_MOD_JUMPS);
 
     const legend = el("div", "elliptic-legend");
     legend.append(
@@ -252,6 +315,70 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
         nodes.push(...front, startDot, label(start, 0));
       }
       root.replaceChildren(...nodes);
+      paintMod(s);
+      plot.dataset.space = s.space;
+    };
+
+    const paintMod = (s: StepState): void => {
+      const last = P_MOD - 1;
+      const nodes: SVGElement[] = [
+        svg("line", "elliptic-mod-axis", {
+          x1: -1,
+          y1: last + 1,
+          x2: last + 1,
+          y2: last + 1,
+        }),
+        svg("line", "elliptic-mod-axis", {
+          x1: -1,
+          y1: -1,
+          x2: -1,
+          y2: last + 1,
+        }),
+        ...modAll.map((p) =>
+          svg("circle", "elliptic-mod-dot", { cx: mx(p), cy: my(p), r: 0.8 }),
+        ),
+      ];
+      const front: SVGElement[] = [];
+      const shown = modJumps.slice(0, s.jumps);
+      shown.forEach((j, i) => {
+        nodes.push(...modArrow(j.from, j.land, i < shown.length - 1));
+        front.push(
+          svg("circle", "elliptic-mod-land", {
+            cx: mx(j.land),
+            cy: my(j.land),
+            r: 1.5,
+          }),
+          modLabel(j.land, i + 1),
+        );
+      });
+      if (s.commute) {
+        const ring = (p: ModPt | undefined, who: string, r: number) =>
+          p &&
+          front.push(
+            svg(
+              "circle",
+              `elliptic-ring elliptic-mod-ring elliptic-ring--${who}`,
+              {
+                cx: mx(p),
+                cy: my(p),
+                r,
+              },
+            ),
+          );
+        ring(shown[1]?.land, "me", 3.5);
+        ring(shown[2]?.land, "you", 3.5);
+        ring(shown[4]?.land, "me", 3.5);
+        ring(shown[4]?.land, "you", 5);
+      }
+      front.push(
+        svg("circle", "elliptic-mod-start", {
+          cx: mx(modStart),
+          cy: my(modStart),
+          r: 1.9,
+        }),
+        modLabel(modStart, 0),
+      );
+      modRoot.replaceChildren(...nodes, ...front);
     };
 
     // Drag point 0 along the curve. Only before `move`: afterwards the start is fixed.

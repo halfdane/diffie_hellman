@@ -6,11 +6,75 @@
   margin: 0 auto;
 }
 
-.elliptic-svg {
+.elliptic-svg,
+.elliptic-mod-svg {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  transition:
+    opacity 1s ease-in-out,
+    visibility 1s;
+}
+
+.elliptic-svg {
   touch-action: none;
+}
+
+/* Real picture and modulo picture cross-fade. */
+.elliptic-plot[data-space="real"] .elliptic-mod-svg,
+.elliptic-plot[data-space="mod"] .elliptic-svg {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Modulo view: units are residues (0..96), so sizes differ from the real view. */
+.elliptic-mod-axis {
+  stroke: var(--plot-axis);
+  stroke-width: 0.4;
+}
+
+.elliptic-mod-dot {
+  fill: var(--plot-curve);
+  opacity: 0.45;
+}
+
+.elliptic-mod-land,
+.elliptic-mod-start {
+  fill: var(--plot-dot);
+}
+
+.elliptic-mod-jump {
+  stroke: var(--plot-curve);
+  stroke-width: 0.45;
+  stroke-dasharray: 1.4 1;
+}
+
+.elliptic-mod-arrow {
+  fill: var(--plot-curve);
+}
+
+.elliptic-mod-jump--old {
+  opacity: 0.3;
+}
+
+.elliptic-mod-label {
+  fill: CanvasText;
+  stroke: Canvas;
+  stroke-width: 1px;
+  paint-order: stroke;
+  font-size: 5px;
+  font-weight: 700;
+}
+
+/* Two classes, so this wins over the real-view ring width. */
+.elliptic-ring.elliptic-mod-ring {
+  stroke-width: 0.6;
+}
+
+.elliptic-mod-ring.elliptic-ring--you {
+  stroke-dasharray: 1.4 1;
 }
 
 .elliptic-axis {
@@ -129,4 +193,11 @@
   gap: 8px;
   font-style: italic;
   font-size: 1.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elliptic-svg,
+  .elliptic-mod-svg {
+    transition: none;
+  }
 }

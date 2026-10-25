@@ -237,4 +237,37 @@ describe("elliptic slide", () => {
       fresh.querySelector("svg")?.innerHTML,
     );
   });
+
+  it("switches to the modulo view once and stays there, with the same numbered points", () => {
+    const def = slides.find((d) => d.id === "elliptic");
+    if (!def) throw new Error("no elliptic slide");
+    const host = document.createElement("div");
+    const slide = def.create(host);
+    const spaces: string[] = [];
+    for (let s = 0; s < def.stepIds.length; s++) {
+      slide.render(s);
+      const plot = host.querySelector(".elliptic-plot") as HTMLElement;
+      spaces.push(plot.dataset.space ?? "");
+    }
+    const first = spaces.indexOf("mod");
+    expect(first).toBeGreaterThan(0);
+    for (let s = first; s < spaces.length; s++) expect(spaces[s]).toBe("mod");
+    for (let s = 0; s < first; s++) expect(spaces[s]).toBe("real");
+    // in the modulo view the numbers 0..5 appear once each
+    slide.render(first);
+    const labels = [...host.querySelectorAll(".elliptic-mod-label")].map(
+      (t) => t.textContent,
+    );
+    expect(labels.sort()).toEqual(["0", "1", "2", "3", "4", "5"]);
+    slide.dispose();
+  });
+
+  it("draws every point of the curve modulo 97 in the modulo view", () => {
+    const def = slides.find((d) => d.id === "elliptic");
+    if (!def) throw new Error("no elliptic slide");
+    const host = document.createElement("div");
+    def.create(host).render(def.stepIds.length - 1);
+    const dots = host.querySelectorAll(".elliptic-mod-dot").length;
+    expect(dots).toBeGreaterThan(50);
+  });
 });

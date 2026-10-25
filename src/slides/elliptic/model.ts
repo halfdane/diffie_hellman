@@ -91,9 +91,13 @@ export function chain(c: Curve, start: Pt, n: number): Jump[] {
   return out;
 }
 
-/** Where point 0 first appears: at x = 0 on the upper half when possible. */
+/** Where point 0 first appears, before `move`. Away from the inflection point near x = 0. */
+export const FIRST_X = 0.6;
+
+/** Parameter of point 0 before `move`: x = 0.6 on the upper half, or just right of the root. */
 export function defaultParam(c: Curve): number {
-  return Math.sqrt(Math.max(1, -largestRoot(c)));
+  const r = largestRoot(c);
+  return Math.sqrt(Math.max(FIRST_X - r, 0.05));
 }
 
 export interface Start {
@@ -102,12 +106,19 @@ export interface Start {
 }
 
 /**
- * The fixed curve and start point used from the step `move` on. Chosen once by a search:
- * five bounces stay in view, land far from every earlier point, and wander around.
+ * The fixed curve and start points used from the step `move` on. Chosen once by a search:
+ * - real picture: five bounces stay in view, land far from every earlier point, and wander around;
+ * - modulo 97: a, b are integers, the curve is not singular, and five bounces from `mod`
+ *   visit six different points far apart.
  */
-export const SAFE: { curve: Curve; start: Start } = {
-  curve: { a: -2.5, b: 5 },
-  start: { x: 2, half: "upper" },
+export const SAFE: {
+  curve: Curve;
+  start: Start;
+  mod: { x: number; y: number };
+} = {
+  curve: { a: -3, b: 4 },
+  start: { x: 2.4, half: "upper" },
+  mod: { x: 34, y: 55 },
 };
 
 /** Parameter of a start point given as x and half. */
@@ -181,6 +192,8 @@ export const stepIds = [
   "tangent-5",
   "jump-5",
   "commute",
+  "mod-space",
+  "mod-commute",
 ] as const;
 export type StepId = (typeof stepIds)[number];
 
@@ -195,135 +208,64 @@ export interface StepState {
   phase: "before" | "after";
   sliders: boolean;
   commute: boolean;
+  /** `real`: the curve over the real numbers. `mod`: the same curve modulo 97. */
+  space: "real" | "mod";
 }
 
+type Row = [
+  start: boolean,
+  jumps: number,
+  partial: StepState["partial"],
+  phase: StepState["phase"],
+  sliders: boolean,
+  commute: boolean,
+  space: StepState["space"],
+];
+
 /** What each step shows. This table is the whole behaviour of the slide. */
-const STATES: Record<StepId, StepState> = {
-  curve: {
-    start: false,
-    jumps: 0,
-    partial: "none",
-    phase: "before",
-    sliders: true,
-    commute: false,
-  },
-  point: {
-    start: true,
-    jumps: 0,
-    partial: "none",
-    phase: "before",
-    sliders: true,
-    commute: false,
-  },
-  tangent: {
-    start: true,
-    jumps: 0,
-    partial: "tangent",
-    phase: "before",
-    sliders: true,
-    commute: false,
-  },
-  "hit-1": {
-    start: true,
-    jumps: 0,
-    partial: "hit",
-    phase: "before",
-    sliders: true,
-    commute: false,
-  },
-  "jump-1": {
-    start: true,
-    jumps: 1,
-    partial: "none",
-    phase: "before",
-    sliders: true,
-    commute: false,
-  },
-  move: {
-    start: true,
-    jumps: 1,
-    partial: "none",
-    phase: "after",
-    sliders: false,
-    commute: false,
-  },
-  "tangent-2": {
-    start: true,
-    jumps: 1,
-    partial: "hit",
-    phase: "after",
-    sliders: false,
-    commute: false,
-  },
-  "jump-2": {
-    start: true,
-    jumps: 2,
-    partial: "none",
-    phase: "after",
-    sliders: false,
-    commute: false,
-  },
-  "tangent-3": {
-    start: true,
-    jumps: 2,
-    partial: "hit",
-    phase: "after",
-    sliders: false,
-    commute: false,
-  },
-  "jump-3": {
-    start: true,
-    jumps: 3,
-    partial: "none",
-    phase: "after",
-    sliders: false,
-    commute: false,
-  },
-  "tangent-4": {
-    start: true,
-    jumps: 3,
-    partial: "hit",
-    phase: "after",
-    sliders: false,
-    commute: false,
-  },
-  "jump-4": {
-    start: true,
-    jumps: 4,
-    partial: "none",
-    phase: "after",
-    sliders: false,
-    commute: false,
-  },
-  "tangent-5": {
-    start: true,
-    jumps: 4,
-    partial: "hit",
-    phase: "after",
-    sliders: false,
-    commute: false,
-  },
-  "jump-5": {
-    start: true,
-    jumps: 5,
-    partial: "none",
-    phase: "after",
-    sliders: false,
-    commute: false,
-  },
-  commute: {
-    start: true,
-    jumps: 5,
-    partial: "none",
-    phase: "after",
-    sliders: false,
-    commute: true,
-  },
+// biome-ignore format: one row per step reads best as a table
+const ROWS: Record<StepId, Row> = {
+  //               start  jumps partial    phase     sliders commute space
+  curve:          [false, 0,    "none",    "before", true,   false,  "real"],
+  point:          [true,  0,    "none",    "before", true,   false,  "real"],
+  tangent:        [true,  0,    "tangent", "before", true,   false,  "real"],
+  "hit-1":        [true,  0,    "hit",     "before", true,   false,  "real"],
+  "jump-1":       [true,  1,    "none",    "before", true,   false,  "real"],
+  move:           [true,  1,    "none",    "after",  false,  false,  "real"],
+  "tangent-2":    [true,  1,    "hit",     "after",  false,  false,  "real"],
+  "jump-2":       [true,  2,    "none",    "after",  false,  false,  "real"],
+  "tangent-3":    [true,  2,    "hit",     "after",  false,  false,  "real"],
+  "jump-3":       [true,  3,    "none",    "after",  false,  false,  "real"],
+  "tangent-4":    [true,  3,    "hit",     "after",  false,  false,  "real"],
+  "jump-4":       [true,  4,    "none",    "after",  false,  false,  "real"],
+  "tangent-5":    [true,  4,    "hit",     "after",  false,  false,  "real"],
+  "jump-5":       [true,  5,    "none",    "after",  false,  false,  "real"],
+  commute:        [true,  5,    "none",    "after",  false,  true,   "real"],
+  "mod-space":    [true,  5,    "none",    "after",  false,  false,  "mod"],
+  "mod-commute":  [true,  5,    "none",    "after",  false,  true,   "mod"],
 };
+
+const toState = ([
+  start,
+  jumps,
+  partial,
+  phase,
+  sliders,
+  commute,
+  space,
+]: Row): StepState => ({
+  start,
+  jumps,
+  partial,
+  phase,
+  sliders,
+  commute,
+  space,
+});
 
 export const MAX_JUMPS = 5;
 
 export function stateAt(step: number): StepState {
   const i = Math.min(Math.max(Math.trunc(step) || 0, 0), stepIds.length - 1);
-  return STATES[stepIds[i] as StepId];
+  return toState(ROWS[stepIds[i] as StepId]);
 }
