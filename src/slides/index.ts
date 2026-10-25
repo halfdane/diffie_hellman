@@ -17,6 +17,8 @@ import { de as formulaPartsDe } from "./formula-parts/de";
 import { formulaPartsSlide } from "./formula-parts/slide";
 import { de as moduloDe } from "./modulo/de";
 import { moduloSlide } from "./modulo/slide";
+import { de as moduloClockDe } from "./modulo-clock/de";
+import { moduloClockSlide } from "./modulo-clock/slide";
 import { de as powerDe } from "./power/de";
 import { powerSlide } from "./power/slide";
 import { de as questionsDe } from "./questions/de";
@@ -34,7 +36,7 @@ import { titleSlide } from "./title/slide";
 
 /**
  * The fixed slide order, written by hand (see notes/slides.md for the full 20).
- * Still missing, to be inserted at their place: 2 intro, 7 modulo clock, 8 exponential,
+ * Still missing, to be inserted at their place: 2 intro, 8 exponential,
  * 12 commutative-2, 17 elliptic.
  */
 export function buildSlides(lang: Lang = "de"): SlideDef[] {
@@ -45,7 +47,7 @@ export function buildSlides(lang: Lang = "de"): SlideDef[] {
     resolve(basicIdeaSlide, { de: basicIdeaDe }, lang), // 4
     resolve(formulaPartsSlide, { de: formulaPartsDe }, lang), // 5
     resolve(moduloSlide, { de: moduloDe }, lang), // 6
-    // 7 modulo clock (missing)
+    resolve(moduloClockSlide, { de: moduloClockDe }, lang), // 7
     // 8 exponential (animation, missing)
     resolve(formulaOnewaySlide, { de: formulaOnewayDe }, lang), // 9
     resolve(powerSlide, { de: powerDe }, lang), // 10

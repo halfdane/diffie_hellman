@@ -31,7 +31,17 @@ Texts and narration come verbatim from `notes/slides.md`. This file fixes ids, s
 | 19 | `questions` | heading | `main` |
 | 20 | `references` | own | `main` |
 
-Missing (animations, own specs later): 2 `intro`, 7 modulo clock, 8 `exponential`, 12 `commutative-2`, 17 `elliptic`.
+Missing (animations, own specs later): 2 `intro`, 8 `exponential`, 12 `commutative-2`, 17 `elliptic`.
+
+## Slide 7: modulo clock
+
+- Id `modulo-clock`, steps `clock`, `hl-7`, `hl-8`, `hl-9`, `hl-10`, `hl-0`, `hl-1` (7 states).
+- Eleven residues in clockwise order from 3 o'clock: 2 3 4 5 6 7 8 9 10 0 1. The top gap lies between 10 and 0, like a classic clock.
+- The positions are computed in code (no hand-written rotation classes).
+- Exactly one residue is highlighted per step after the first. The last highlight (1) stays and has no narration (author: the highlight "keeps running" while the talk moves on).
+- The highlight is marked with border, bold weight, background and `aria-current`, not by colour alone.
+- Center label is a KaTeX slot (`center`), kept as the author's `\mathbb Z_{/ 11}`.
+- Not decided: a visible "18 mod 11 = 7" label per step.
 
 ## Decisions applied
 

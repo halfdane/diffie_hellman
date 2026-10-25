@@ -242,13 +242,14 @@ describe("static slides", () => {
   }
   const last = (id: string) => (slides[idx(id)]?.stepIds.length ?? 1) - 1;
 
-  it("has all fifteen implemented slides in the fixed order", () => {
+  it("has all sixteen implemented slides in the fixed order", () => {
     expect(slides.map((d) => d.id)).toEqual([
       "title",
       "situation",
       "basic-idea",
       "formula-parts",
       "modulo",
+      "modulo-clock",
       "formula-oneway",
       "power",
       "commutative-1",
@@ -310,5 +311,63 @@ describe("static slides", () => {
     expect(
       mount("references", 0).querySelectorAll(":scope > ul > li").length,
     ).toBe(4);
+  });
+});
+
+describe("modulo clock (slide 7)", () => {
+  function mountClock(step: number): HTMLElement {
+    const def = slides[idx("modulo-clock")];
+    if (!def) throw new Error("no modulo-clock slide");
+    const host = document.createElement("div");
+    def.create(host).render(step);
+    return host;
+  }
+  const numbers = (host: HTMLElement) =>
+    [...host.querySelectorAll(".mod")].map((n) => n.textContent);
+
+  it("sits directly after the modulo slide and has 7 states", () => {
+    expect(idx("modulo-clock")).toBe(idx("modulo") + 1);
+    expect(slides[idx("modulo-clock")]?.stepIds.length).toBe(7);
+  });
+
+  it("shows 11 numbers clockwise, starting right of the top gap", () => {
+    expect(numbers(mountClock(0))).toEqual([
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "0",
+      "1",
+    ]);
+  });
+
+  it("highlights nothing on entry, then 7, 8, 9, 10, 0, 1 (one at a time)", () => {
+    expect(mountClock(0).querySelectorAll(".highlight").length).toBe(0);
+    const expected = ["7", "8", "9", "10", "0", "1"];
+    expected.forEach((n, i) => {
+      const hl = mountClock(i + 1).querySelectorAll(".highlight");
+      expect(hl.length).toBe(1);
+      expect(hl[0]?.textContent).toBe(n);
+    });
+  });
+
+  it("marks the highlight without relying on colour alone", () => {
+    const hl = mountClock(1).querySelector(".highlight");
+    expect(hl?.getAttribute("aria-current")).toBe("true");
+  });
+
+  it("is idempotent and independent of history (A6)", () => {
+    const host = document.createElement("div");
+    const slide = slides[idx("modulo-clock")]?.create(host);
+    slide?.render(6);
+    slide?.render(2);
+    expect(host.querySelector(".highlight")?.textContent).toBe("8");
+    slide?.render(2);
+    expect(host.querySelectorAll(".highlight").length).toBe(1);
   });
 });

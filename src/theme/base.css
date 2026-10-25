@@ -78,3 +78,33 @@ body {
   transform-origin: top left;
   transform: scale(0.18);
 }
+
+/* Slide 7: modulo clock. Highlight uses outline, weight and a filled background, not colour alone. */
+.clock {
+  position: relative;
+  margin: 0 auto;
+}
+
+.clock-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.mod {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 50%;
+  font-size: 1.6rem;
+}
+
+.mod.highlight {
+  font-weight: 700;
+  border: 4px solid CanvasText;
+  background: Mark;
+  color: MarkText;
+}
