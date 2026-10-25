@@ -7,6 +7,7 @@ import {
   parseHash,
   prev,
 } from "./navigation";
+import { applyFit } from "./stage";
 import { type Slide, type SlideDef, stepCountOf } from "./types";
 
 type NotesMode = "off" | "below";
@@ -42,6 +43,8 @@ export class Deck {
     document.addEventListener("keydown", this.onKey);
     window.addEventListener("popstate", this.onHash);
     window.addEventListener("hashchange", this.onHash);
+    window.addEventListener("resize", this.onResize);
+    this.onResize();
     this.show(parseHash(location.hash, this.counts), "replace");
   }
 
@@ -49,6 +52,7 @@ export class Deck {
     document.removeEventListener("keydown", this.onKey);
     window.removeEventListener("popstate", this.onHash);
     window.removeEventListener("hashchange", this.onHash);
+    window.removeEventListener("resize", this.onResize);
     this.closeOverview();
     this.current?.dispose();
     this.current = null;
@@ -60,6 +64,13 @@ export class Deck {
     if (!action) return;
     e.preventDefault();
     this.perform(action);
+  };
+
+  private onResize = (): void => {
+    applyFit(this.stage, {
+      width: window.innerWidth,
+      height: window.innerHeight,
+    });
   };
 
   private onHash = (): void => {

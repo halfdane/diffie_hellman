@@ -1,3 +1,4 @@
+import { sharpCanvas, themeColor } from "../canvas";
 import type { SlideModule } from "../define";
 import { el, math } from "../dom";
 import {
@@ -29,7 +30,8 @@ export type StepId = (typeof stepIds)[number];
 export type Slot = "label";
 
 const WIDE = { maxX: 500, maxY: 100 };
-const SMALL = { maxX: 100, maxY: 100 };
+// Wide enough that the modular dots fill the plot like a starry sky and the period of 96 shows up.
+const SMALL = { maxX: 1000, maxY: 100 };
 const HOCKEY = { maxX: 5, maxY: 100000 };
 
 /** What the plot shows at each step. This table is the whole behaviour of the slide. */
@@ -44,27 +46,37 @@ const STATES: Record<StepId, PlotState> = {
   "probe-left": { fn: "power", view: HOCKEY, highlight: 3 },
   "zoom-in": { fn: "power", view: SMALL, highlight: null },
   "power-mod": { fn: "powerMod", view: SMALL, highlight: null },
-  "probe-mod": { fn: "powerMod", view: SMALL, highlight: 50 },
-  "probe-mod-left": { fn: "powerMod", view: SMALL, highlight: 30 },
+  "probe-mod": { fn: "powerMod", view: SMALL, highlight: 950 },
+  "probe-mod-left": { fn: "powerMod", view: SMALL, highlight: 50 },
 };
 
+/** Logical drawing size and the size on the stage in px. */
 const SIZE = 800;
+const CSS_SIZE = 600;
 const DURATION_MS = 1400;
+/** Steps that glide longer. One key press starts the glide and it runs to the end by itself. */
+const DURATION_BY_STEP: Partial<Record<StepId, number>> = {
+  "probe-mod-left": 7000,
+};
 const DOT = 4;
-// Okabe-Ito orange. The probe is also dashed and thicker, so it never relies on colour alone.
-const PROBE_COLOR = "#D55E00";
-const DOT_COLOR = "#0072B2";
+
+interface Colors {
+  dot: string;
+  probe: string;
+  axis: string;
+}
 
 function draw(
   ctx: CanvasRenderingContext2D,
   state: PlotState,
-  ink: string,
+  colors: Colors,
+  ratio: number,
 ): void {
   const { view } = state;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.clearRect(0, 0, SIZE, SIZE);
 
-  ctx.strokeStyle = ink;
-  ctx.globalAlpha = 0.5;
+  ctx.strokeStyle = colors.axis;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(0, SIZE);
@@ -72,9 +84,8 @@ function draw(
   ctx.moveTo(0, SIZE);
   ctx.lineTo(0, 0);
   ctx.stroke();
-  ctx.globalAlpha = 1;
 
-  ctx.fillStyle = DOT_COLOR;
+  ctx.fillStyle = colors.dot;
   for (const p of samplePoints(state.fn, view)) {
     if (p.y > view.maxY * 1.02) continue;
     const { px, py } = project(view, SIZE, p.x, p.y);
@@ -86,7 +97,8 @@ function draw(
     const foot = project(view, SIZE, state.highlight, 0);
     const top = project(view, SIZE, state.highlight, y);
     const left = project(view, SIZE, 0, y);
-    ctx.strokeStyle = PROBE_COLOR;
+    // Dashed and thick, so the probe never relies on its colour alone.
+    ctx.strokeStyle = colors.probe;
     ctx.lineWidth = 4;
     ctx.setLineDash([14, 8]);
     ctx.beginPath();
@@ -134,9 +146,23 @@ export const exponentialSlide: SlideModule<StepId, Slot> = {
       return "";
     };
 
+    const colors = (): Colors => ({
+      dot: themeColor(canvas, "--plot-dot", "#0072b2"),
+      probe: themeColor(canvas, "--plot-probe", "#d55e00"),
+      axis: themeColor(canvas, "--plot-axis", "#777777"),
+    });
+
+    let ratio = 1;
+    let last: PlotState | null = null;
     const paint = (state: PlotState): void => {
-      if (ctx) draw(ctx, state, getComputedStyle(canvas).color || "#000");
+      last = state;
+      if (ctx) draw(ctx, state, colors(), ratio);
     };
+    const sharp = sharpCanvas(canvas, SIZE, CSS_SIZE, (r) => {
+      ratio = r;
+      if (last) paint(last);
+    });
+    ratio = sharp.ratio();
 
     return {
       render(step) {
@@ -159,7 +185,10 @@ export const exponentialSlide: SlideModule<StepId, Slot> = {
         }
         const start = performance.now();
         const tick = (now: number): void => {
-          const t = progressAt(now - start, DURATION_MS);
+          const t = progressAt(
+            now - start,
+            DURATION_BY_STEP[id] ?? DURATION_MS,
+          );
           paint(lerpState(from, target, easeInOut(t)));
           if (t < 1) frame = requestAnimationFrame(tick);
         };
@@ -167,6 +196,7 @@ export const exponentialSlide: SlideModule<StepId, Slot> = {
       },
       dispose() {
         cancelAnimationFrame(frame);
+        sharp.dispose();
         shown = null;
         host.replaceChildren();
       },

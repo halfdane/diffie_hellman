@@ -9,13 +9,18 @@ Status: draft, awaiting author review.
 - A table `STATES` in `slide.ts` maps each step id to a state: function, view (max x, max y) and an optional probe x.
 - 12 steps. The order and the views are the old animation (see `notes/slides.md`).
 - Modular values are exact (BigInt `modPow`), no float rounding. Fixes the old `17 + x mod 97` bug (now `(17+x) mod 97`).
+- The x span of the modular plot is 1000 (author wish: dense like a starry sky). The period of 96 becomes visible as a pattern. This is mathematically honest, and different from the old fractional sampling.
+- The probe on `17^x mod 97` starts at x = 950 on a key press and glides to x = 50 by itself in 7 s. The horizontal line jumps with every integer x.
+- A step can have its own duration (`DURATION_BY_STEP`).
 - Dots sit on integer x. Plain `17^x` is drawn as a dense curve when at most 50 x values are in view, so the zoomed-out "hockey stick" reads as a line.
 - Step changes animate: the view zooms geometrically, the probe slides linearly, over 1.4 s. The animation depends on elapsed time, not on the frame rate (fixes the old frame-rate dependency).
 - A move during an animation finishes it at once. Every step has a well-defined end state, so `render(step)` after any history gives the same picture.
 - `prefers-reduced-motion` skips the animation.
 - The equation label is KaTeX in the DOM (readable by screen readers), the canvas is hidden from assistive technology. The label of a step is the nearest label at or before it.
 - No axis ticks (author decision).
-- The probe is orange, dashed and thick. Colour is not the only cue.
+- The probe is dashed and thick. Colour is not the only cue.
+- Colours come from the theme variables `--plot-dot`, `--plot-probe`, `--plot-axis`. The defaults are technical placeholders. The palette is decided in the design phase.
+- The canvas stays sharp: its backing store is sized from the css size, the device pixel ratio and the stage scale (`src/slides/canvas.ts`).
 
 ## Decisions pending
 

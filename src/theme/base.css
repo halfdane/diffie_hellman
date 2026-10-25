@@ -3,6 +3,20 @@
   color-scheme: light dark;
   --stage-w: 1280px;
   --stage-h: 720px;
+
+  /* Plot colours. Technical defaults only: the real palette is designed with the themes later.
+     Canvas slides read these through getComputedStyle. */
+  --plot-dot: #0072b2;
+  --plot-probe: #d55e00;
+  --plot-axis: #777777;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --plot-dot: #56b4e9;
+    --plot-probe: #e69f00;
+    --plot-axis: #aaaaaa;
+  }
 }
 
 html,
@@ -15,9 +29,14 @@ body {
 #app {
   position: relative;
   height: 100%;
+  overflow: hidden;
 }
 
+/* The stage is laid out in its design size and scaled as a whole by src/deck/stage.ts. */
 .deck-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: var(--stage-w);
   height: var(--stage-h);
   transform-origin: top left;

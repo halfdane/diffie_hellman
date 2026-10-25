@@ -85,3 +85,12 @@ tests/
 - State is expressed with attributes (`aria-current`, `data-*`), not with generic state classes like `highlight`.
 - A test checks that every class a slide renders has an allowed prefix. KaTeX markup is exempt.
 - Themes (light, dark) restyle slides through these stable class names and `data-slide`. CSS Modules are not used for that reason.
+
+## Stage and scaling
+
+- Every slide is laid out in one design size, 1280x720 stage pixels (`src/deck/stage.ts`).
+- The stage is scaled as a whole to the window with `transform: scale()` and centred (letterbox). Slides never see the window size.
+- Slide CSS uses stage pixels or `rem`. It uses no viewport units (`vh`, `vw`, ...) and no width or height media queries. A test enforces this (`tests/css-rules.test.ts`). `prefers-reduced-motion` and colour-scheme queries are allowed.
+- The scale is published as the CSS variable `--stage-scale` and as the event `deck:stage-scale`.
+- Canvas slides use `sharpCanvas` (`src/slides/canvas.ts`) so the drawing stays sharp at any scale and pixel density.
+- Colours that canvas or SVG code needs come from CSS variables (for example `--plot-dot`), never from literals in code. The variables are set in `src/theme/base.css` per colour scheme. Real palettes come with the design phase.
