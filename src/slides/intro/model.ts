@@ -50,24 +50,6 @@ export type AltKey =
 /** `shopSign` is the word on the shop sign (a brand name, so it is text, not part of the picture). */
 export type Slot = TextKey | AltKey | "shopSign";
 
-export const TEXT_KEYS: readonly TextKey[] = [
-  "secret",
-  "sum",
-  "encrypted",
-  "decrypt",
-  "withKey",
-  "key",
-];
-export const ALT_KEYS: readonly AltKey[] = [
-  "clientAlt",
-  "shopAlt",
-  "hackerAlt",
-  "agentAlt",
-  "hqAlt",
-  "villainAlt",
-  "codebookAlt",
-];
-
 export type Cast = "normal" | "bond";
 export type Pos = "client" | "middle" | "server" | "hacker";
 

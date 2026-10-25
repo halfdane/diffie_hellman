@@ -30,7 +30,7 @@ Status: draft, awaiting author review.
 
 | Task | Content |
 |---|---|
-| `check` | install (skipped when unchanged), `biome check`, `tsc --noEmit` |
+| `check` | install (skipped when unchanged), `biome check`, `tsc --noEmit` (strict, with `noUnusedLocals` and `noUnusedParameters`) |
 | `test` | `check`, then Vitest, then browser smoke tests |
 | `dev` | Vite dev server |
 | `build` | Vite build into `dist/` |
@@ -100,3 +100,9 @@ tests/
 - The scale is published as the CSS variable `--stage-scale` and as the event `deck:stage-scale`.
 - Canvas slides use `sharpCanvas` (`src/slides/canvas.ts`) so the drawing stays sharp at any scale and pixel density.
 - Colours that canvas or SVG code needs come from CSS variables (for example `--plot-dot`), never from literals in code. The variables are set in `src/theme/base.css` per colour scheme. Real palettes come with the design phase.
+
+## Dead code
+
+- `tsc` rejects unused locals, imports and parameters (`tsconfig.json`), so `task check` catches them.
+- tokensave `dead_code` (branch `redesign` tracked) does not resolve TypeScript imports in this project: it reports used functions such as `encrypt` or `mountCalc` as dead. It is not useful as a gate here.
+- A one-off check of exports against all other files found three unused exports (`MAX_JUMPS`, `TEXT_KEYS`, `ALT_KEYS`). They are removed. Types that are part of an exported signature stay exported.

@@ -5,7 +5,6 @@ import {
   type Curve,
   chain,
   curvePaths,
-  defaultParam,
   double,
   f,
   LIM,

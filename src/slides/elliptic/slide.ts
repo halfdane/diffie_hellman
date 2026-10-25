@@ -12,7 +12,6 @@ import {
   paramOf,
   pointAt,
   SAFE,
-  type Start,
   type StepId,
   type StepState,
   startParam,

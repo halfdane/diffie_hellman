@@ -92,7 +92,7 @@ export function chain(c: Curve, start: Pt, n: number): Jump[] {
 }
 
 /** Where point 0 first appears, before `move`. Away from the inflection point near x = 0. */
-export const FIRST_X = 0.6;
+const FIRST_X = 0.6;
 
 /** Parameter of point 0 before `move`: x = 0.6 on the upper half, or just right of the root. */
 export function defaultParam(c: Curve): number {
@@ -262,8 +262,6 @@ const toState = ([
   commute,
   space,
 });
-
-export const MAX_JUMPS = 5;
 
 export function stateAt(step: number): StepState {
   const i = Math.min(Math.max(Math.trunc(step) || 0, 0), stepIds.length - 1);
