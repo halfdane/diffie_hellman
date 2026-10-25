@@ -56,6 +56,16 @@
   height: 100%;
 }
 
+/* Pictograms always use the light-theme colours, also in the dark theme (author decision:
+   in dark colours they were not readable). color-scheme: light makes every light-dark() token
+   inside resolve to its light value. The light background makes them a light "card" on the
+   dark slide; in the light theme it equals the slide background, so nothing changes there. */
+.intro-picture {
+  color-scheme: light;
+  background: var(--bg);
+  border-radius: 12px;
+}
+
 .intro-scene[data-cast="normal"] .intro-picture--bond,
 .intro-scene[data-cast="bond"] .intro-picture--normal {
   display: none;
@@ -128,6 +138,22 @@
 /* Pictogram colours (src/slides/intro/pictures.ts). Shapes with a stroke take it from the class. */
 .intro-pic-ink {
   fill: var(--text);
+}
+
+/* dark shapes on dark shapes (the arms on the tuxedo) get a light edge */
+.intro-pic-inkEdge {
+  fill: var(--text);
+  stroke: var(--picture-light);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+/* the satin edge of the tuxedo lapels */
+.intro-pic-lapel {
+  fill: none;
+  stroke: var(--picture-mid);
+  stroke-width: 1.4;
+  stroke-linecap: round;
 }
 
 .intro-pic-line {

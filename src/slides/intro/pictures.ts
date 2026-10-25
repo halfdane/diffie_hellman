@@ -2,7 +2,7 @@
  * Pictograms of slide 2, drawn as inline SVG so they take their colours from the theme.
  * Roles are recognisable by props, not by faces (see specs/08-intro.md):
  * the customer pushes a cart, the shop has a sign, the hacker wears a balaclava,
- * the agent wears a suit and a bow tie and raises a pistol, M sits behind a desk with
+ * the agent wears a tuxedo and a bow tie and raises a pistol beside his face, M sits behind a desk with
  * his initial, the villain is bald, wears a high collar and holds a white cat.
  *
  * Every picture uses a 100 x 100 viewBox. Colours come from classes in slide.css, never from
@@ -14,6 +14,8 @@ const NS = "http://www.w3.org/2000/svg";
 /** Colour roles of the pictograms. Each maps to a class `intro-pic-<role>` in slide.css. */
 type Paint =
   | "ink"
+  | "inkEdge"
+  | "lapel"
   | "line"
   | "light"
   | "mid"
@@ -86,7 +88,8 @@ function shapes(id: PictureId, sign: string): Shape[] {
       ];
     case "hacker":
       return [
-        ["rect", "glow", { x: 2, y: 2, width: 96, height: 96, rx: 12 }],
+        // fills the whole card (its radius is 12 px on a 160 px picture, so 7.5 units)
+        ["rect", "glow", { x: 0, y: 0, width: 100, height: 100, rx: 7.5 }],
         ["path", "ink", { d: "M14 80 Q16 54 50 52 Q84 54 86 80 Z" }],
         ["ellipse", "ink", { cx: 50, cy: 31, rx: 16, ry: 19 }],
         [
@@ -110,25 +113,80 @@ function shapes(id: PictureId, sign: string): Shape[] {
         ["ellipse", "ink", { cx: 36, cy: 79, rx: 6, ry: 3.5 }],
         ["ellipse", "ink", { cx: 64, cy: 79, rx: 6, ry: 3.5 }],
       ];
-    case "agent":
+    case "agent": {
+      // The classic pose (after a reference picture from the author): black tuxedo, white
+      // shirt, bow tie, the pistol raised beside the face, the arms crossed in front of the
+      // chest. The arms are black on black, so only cuffs, hands and the pistol show.
+      const gun = "translate(57 41) rotate(-45)";
       return [
         [
           "path",
           "ink",
-          { d: "M22 96 L26 54 Q28 40 46 39 Q64 40 66 54 L70 96 Z" },
+          { d: "M14 100 L18 56 Q22 41 42 40 Q62 41 66 56 L70 100 Z" },
         ],
-        ["path", "light", { d: "M39 40 L46 60 L53 40 Z", "stroke-width": 0 }],
-        ["path", "ink", { d: "M41 42 L46 45 L51 42 V48 L46 45 L41 48 Z" }],
-        ["circle", "light", { cx: 46, cy: 24, r: 11, "stroke-width": 2.5 }],
+        ["path", "light", { d: "M34 41 L42 64 L50 41 Z", "stroke-width": 0 }],
+        ["path", "lapel", { d: "M30 46 L40 67 M54 46 L44 67" }],
+        ["path", "ink", { d: "M36 41 L42 44.5 L48 41 V48 L42 44.5 L36 48 Z" }],
+        ["circle", "light", { cx: 42, cy: 26, r: 11, "stroke-width": 2.5 }],
         [
           "path",
           "ink",
-          { d: "M35 22 Q35 10 47 10 Q58 10 57 21 Q53 15 45 16 Q38 17 35 22 Z" },
+          {
+            d: "M31 25 Q30 10 43 10 Q55 10 54 21 Q51 15 41 16.5 Q35 17.5 31 25 Z",
+          },
         ],
-        ["line", "line", { x1: 60, y1: 48, x2: 72, y2: 30, "stroke-width": 8 }],
-        ["rect", "mid", { x: 69, y: 8, width: 6, height: 18, rx: 1 }],
-        ["rect", "mid", { x: 68, y: 22, width: 10, height: 9, rx: 2 }],
+        // level eyebrows, eyes, a straight mouth: cool, not angry
+        [
+          "path",
+          "line",
+          {
+            d: "M35.5 22.2 L40.5 22.9 M43.5 22.9 L48.5 22.2",
+            "stroke-width": 2.2,
+          },
+        ],
+        ["circle", "ink", { cx: 38.5, cy: 25.8, r: 1.2 }],
+        ["circle", "ink", { cx: 45.5, cy: 25.8, r: 1.2 }],
+        ["path", "line", { d: "M39.5 31.5 L45 31", "stroke-width": 1.6 }],
+        // the lower hand holds the elbow of the gun arm
+        [
+          "rect",
+          "light",
+          { x: 56, y: 73, width: 10, height: 9, rx: 3.5, "stroke-width": 1.6 },
+        ],
+        // cuff, pistol and fist, drawn in the pistol's frame: x along the barrel
+        [
+          "rect",
+          "light",
+          {
+            x: -13,
+            y: -2,
+            width: 8,
+            height: 13,
+            rx: 1,
+            "stroke-width": 1.6,
+            transform: gun,
+          },
+        ],
+        [
+          "path",
+          "inkEdge",
+          { d: "M-3 -5 H24 V2 H7 L9.5 13 H2 L-1 2 H-3 Z", transform: gun },
+        ],
+        [
+          "rect",
+          "light",
+          {
+            x: -5,
+            y: -1,
+            width: 11,
+            height: 12,
+            rx: 3.5,
+            "stroke-width": 1.6,
+            transform: gun,
+          },
+        ],
       ];
+    }
     case "hq":
       return [
         [

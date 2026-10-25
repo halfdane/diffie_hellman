@@ -22,9 +22,9 @@ Replaces the old canvas animation `intro.js`.
 
 - Step `sum` shows `7626 + 60811 = 68437` (author decision). The short variant was removed.
 - A copy splits off the original: it appears exactly where the original is, without fading, and then moves to its target. Both positions use the same box width and alignment, so only left and top change. The render code writes the start state, forces a layout, and then writes the target.
-- Pictures are own pictograms, one per role (`client`, `shop`, `hacker`, `agent`, `hq`, `villain`, `codebook`), 160 px (code books 120 px). Roles are recognisable by props: the cart, the shop sign, the balaclava in front of a green glow, the suit with bow tie and raised pistol, M behind a desk with his initial, the bald villain with high collar and a cat. The old photos and logos are gone, so no licence question remains.
-- Colours come from theme tokens (`--picture-light`, `--picture-mid`, `--picture-code`, accents). In dark mode inner fills turn dark, so the light outlines stay readable. The cat is white only in the light theme.
-- The shop sign shows a word from the language file (`shopSign`, "ebay"), not a logo.
+- Pictures are own pictograms, one per role (`client`, `shop`, `hacker`, `agent`, `hq`, `villain`, `codebook`), 160 px (code books 120 px). Roles are recognisable by props: the cart, the shop sign, the balaclava in front of a green glow, the tuxedo with bow tie and the pistol raised beside the face (after a reference picture from the author), M behind a desk with his initial, the bald villain with high collar and a cat. The old photos and logos are gone, so no licence question remains.
+- The pictograms always use the light-theme colours, also in the dark theme, on a light card with round corners (author decision: dark colours were not readable). In the light theme the card equals the background.
+- The shop sign shows a word from the language file (`shopSign`, "otto.de"), not a logo.
 - In the old code the code books stayed visible during the return to the present until their own step. This is kept (`present` shows them, `no-codebooks` removes them).
 - The old code had hard-coded numbers in the sequence. The numbers now live in the text file.
 

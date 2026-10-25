@@ -10,8 +10,8 @@ export const de: SlideText<StepId, Slot> = {
     },
     shop: {
       show: {
-        shopAlt: "Ein Laden mit dem Schild ebay: der Server des Shops",
-        shopSign: "ebay",
+        shopAlt: "Ein Laden mit dem Schild otto.de: der Server des Shops",
+        shopSign: "otto.de",
       },
       speak:
         "z.B. bei Ebay, dann gibt es dabei einen Zeitpunkt, wo ich dann ebay auch sagen muss, wie ich bezahlen will.",
@@ -45,7 +45,10 @@ export const de: SlideText<StepId, Slot> = {
       cue: "Eine Kopie von 7626 wandert zum Hacker, das Original zu ebay.",
     },
     agent: {
-      show: { agentAlt: "Ein Geheimagent im Anzug, der eine Pistole hält" },
+      show: {
+        agentAlt:
+          "Ein Geheimagent im Smoking mit Fliege, die Pistole erhoben neben dem Gesicht",
+      },
       speak: "Wären wir in den 50-er Jahren, und ich wäre James Bond,",
       cue: "Szenenwechsel.",
     },
