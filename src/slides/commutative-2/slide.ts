@@ -121,7 +121,10 @@ export const commutative2Slide: SlideModule<StepId, Slot> = {
         const visible = new Set<Part>(VISIBLE[id]);
         for (const [name, node] of parts)
           node.dataset.shown = String(visible.has(name));
-        board.dataset.flown = String(id === "swap");
+        // Stays true after the swap, so the faded-out values do not fly back in `result`.
+        board.dataset.flown = String(
+          stepIds.indexOf(id) >= stepIds.indexOf("swap"),
+        );
       },
       dispose() {
         host.replaceChildren();

@@ -451,7 +451,7 @@ describe("commutative-2 (slide 12)", () => {
     expect(shownAt(6)).not.toContain("recv-alice");
   });
 
-  it("marks the flight in step 5 only", () => {
+  it("marks the flight from step 5 on, so nothing flies back in step 6", () => {
     const flown = (step: number) => {
       const host = document.createElement("div");
       slides[idx("commutative-2")]?.create(host).render(step);
@@ -461,7 +461,7 @@ describe("commutative-2 (slide 12)", () => {
     };
     expect(flown(4)).toBe("false");
     expect(flown(5)).toBe("true");
-    expect(flown(6)).toBe("false");
+    expect(flown(6)).toBe("true");
   });
 
   it("is independent of history (A6)", () => {
