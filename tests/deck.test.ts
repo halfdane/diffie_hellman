@@ -1,0 +1,198 @@
+// @vitest-environment happy-dom
+import { beforeEach, describe, expect, it } from "vitest";
+import { Deck } from "../src/deck/deck";
+import { stepCountOf } from "../src/deck/types";
+import { slides } from "../src/slides";
+
+function press(key: string) {
+  document.dispatchEvent(new KeyboardEvent("keydown", { key }));
+}
+
+let root: HTMLElement;
+let deck: Deck;
+
+beforeEach(() => {
+  document.body.innerHTML = '<div id="app"></div>';
+  history.replaceState(null, "", "#");
+  root = document.getElementById("app") as HTMLElement;
+  deck = new Deck(root, slides);
+  deck.start();
+});
+
+describe("content (C2, C3)", () => {
+  it("renders every step of every slide without error", () => {
+    for (const def of slides) {
+      const host = document.createElement("div");
+      const slide = def.create(host, def.content);
+      for (let s = 0; s < stepCountOf(def); s++) {
+        expect(() => slide.render(s)).not.toThrow();
+        expect(() => slide.render(s)).not.toThrow(); // idempotent
+      }
+      slide.dispose();
+    }
+  });
+
+  it("uses no en or em dashes", () => {
+    const text = JSON.stringify(slides.map((s) => s.content));
+    expect(text).not.toMatch(/[\u2013\u2014]/);
+  });
+});
+
+describe("keyboard", () => {
+  it("walks forward and backward through steps", () => {
+    expect(root.textContent).toContain('Das "S" in HTTPS');
+    press("ArrowRight"); // slide 2, step 0
+    expect(location.hash).toBe("#2.0");
+    press("ArrowRight");
+    expect(location.hash).toBe("#2.1");
+    press("ArrowLeft");
+    press("ArrowLeft");
+    expect(location.hash).toBe("#1.0");
+  });
+
+  it("maps clicker keys", () => {
+    press("PageDown");
+    expect(location.hash).toBe("#2.0");
+    press("PageUp");
+    expect(location.hash).toBe("#1.0");
+  });
+
+  it("goes to the ends with End and Home", () => {
+    press("End");
+    expect(location.hash).toBe("#2.0");
+    press("Home");
+    expect(location.hash).toBe("#1.0");
+  });
+
+  it("ignores unknown keys and out-of-range moves", () => {
+    press("q");
+    press("ArrowLeft");
+    expect(location.hash).toBe("#1.0");
+  });
+
+  it("reveals one more line per step on slide 6", () => {
+    press("ArrowRight");
+    expect(root.querySelectorAll(".math-line").length).toBe(0);
+    press("ArrowRight");
+    expect(root.querySelectorAll(".math-line").length).toBe(1);
+    press("ArrowRight");
+    expect(root.querySelectorAll(".math-line").length).toBe(2);
+    press("ArrowLeft");
+    expect(root.querySelectorAll(".math-line").length).toBe(1);
+  });
+});
+
+describe("hash", () => {
+  it("restores a position on start", () => {
+    history.replaceState(null, "", "#2.3");
+    document.body.innerHTML = '<div id="app"></div>';
+    const r = document.getElementById("app") as HTMLElement;
+    new Deck(r, slides).start();
+    expect(r.querySelectorAll(".math-line").length).toBe(3);
+  });
+
+  it("falls back to the first slide on a bad hash", () => {
+    history.replaceState(null, "", "#nonsense");
+    document.body.innerHTML = '<div id="app"></div>';
+    const r = document.getElementById("app") as HTMLElement;
+    new Deck(r, slides).start();
+    expect(r.textContent).toContain('Das "S" in HTTPS');
+  });
+});
+
+describe("overview (A4)", () => {
+  it("lists every slide in order, with title and a thumbnail", () => {
+    press("m");
+    const cells = root.querySelectorAll(".overview-cell");
+    expect(cells.length).toBe(slides.length);
+    slides.forEach((def, i) => {
+      expect(cells[i]?.textContent).toContain(def.content.title);
+      expect(cells[i]?.textContent).toContain(String(i + 1));
+    });
+    expect(root.querySelectorAll(".overview-cell .thumb").length).toBe(
+      slides.length,
+    );
+  });
+
+  it("shows each thumbnail at its last step", () => {
+    press("m");
+    const thumb = root.querySelectorAll(
+      ".overview-cell .thumb",
+    )[1] as HTMLElement;
+    expect(thumb.querySelectorAll(".math-line").length).toBe(5);
+  });
+
+  it("jumps on click and closes", () => {
+    press("m");
+    (root.querySelectorAll(".overview-cell")[1] as HTMLElement).click();
+    expect(location.hash).toBe("#2.0");
+    expect(root.querySelector(".overview")).toBeNull();
+  });
+
+  it("closes with Escape and toggles with m", () => {
+    press("m");
+    expect(root.querySelector(".overview")).not.toBeNull();
+    press("Escape");
+    expect(root.querySelector(".overview")).toBeNull();
+    press("m");
+    press("m");
+    expect(root.querySelector(".overview")).toBeNull();
+  });
+
+  it("does not navigate while the overview is open", () => {
+    press("m");
+    press("ArrowRight");
+    expect(location.hash).toBe("#1.0");
+  });
+});
+
+describe("notes (N1, N2)", () => {
+  it("mode off has no note text in the DOM", () => {
+    expect(root.querySelector("[data-notes]")).toBeNull();
+    const speak = slides[0]?.content.steps[0]?.speak.slice(0, 30) as string;
+    expect(root.textContent).not.toContain(speak);
+  });
+
+  it("mode below shows the speak text of the current step and follows steps", () => {
+    press("n");
+    const notes = root.querySelector("[data-notes]") as HTMLElement;
+    expect(notes.getAttribute("role")).toBe("complementary");
+    expect(notes.textContent).toContain("Ich möchte mit euch heute");
+    press("ArrowRight"); // slide 2, step 0
+    expect(notes.textContent).toContain("Modulo ist eigentlich nur");
+    press("ArrowRight"); // step 1
+    expect(notes.textContent).toContain("wenn man versucht 4 durch 3");
+    expect(notes.textContent).not.toContain("Modulo ist eigentlich nur");
+  });
+
+  it("n cycles back to off and removes the text", () => {
+    press("n");
+    press("n");
+    expect(root.querySelector("[data-notes]")).toBeNull();
+  });
+});
+
+describe("disposal (A7)", () => {
+  it("disposes the old slide when moving on", () => {
+    let disposed = 0;
+    const defs = slides.map((d) => ({
+      ...d,
+      create: (h: HTMLElement, c: typeof d.content) => {
+        const s = d.create(h, c);
+        return {
+          render: (step: number) => s.render(step),
+          dispose: () => {
+            disposed++;
+            s.dispose();
+          },
+        };
+      },
+    }));
+    document.body.innerHTML = '<div id="app"></div>';
+    history.replaceState(null, "", "#");
+    const r = document.getElementById("app") as HTMLElement;
+    new Deck(r, defs).start();
+    press("ArrowRight");
+    expect(disposed).toBe(1);
+  });
+});

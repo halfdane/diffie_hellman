@@ -12,8 +12,13 @@
     "test": "vitest run"
   },
   "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "happy-dom": "^21.0.4",
     "typescript": "^7.0.2",
     "vite": "^8.3.5",
     "vitest": "^5.0.5"
+  },
+  "dependencies": {
+    "katex": "^0.19.1"
   }
 }

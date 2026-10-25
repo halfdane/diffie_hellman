@@ -1,0 +1,80 @@
+/* Minimal structural CSS. Theme and design come later (see specs/00-goals.md, G24). */
+:root {
+  color-scheme: light dark;
+  --stage-w: 1280px;
+  --stage-h: 720px;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family: system-ui, sans-serif;
+}
+
+#app {
+  position: relative;
+  height: 100%;
+}
+
+.stage {
+  width: var(--stage-w);
+  height: var(--stage-h);
+  transform-origin: top left;
+}
+
+.slide {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 48px 64px;
+}
+
+[data-notes] {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 30%;
+  overflow: auto;
+  padding: 12px 24px;
+  background: color-mix(in srgb, Canvas 92%, CanvasText);
+  font-size: 1rem;
+}
+
+.overview {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  padding: 24px;
+  background: Canvas;
+}
+
+.overview-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid GrayText;
+  background: Canvas;
+  color: CanvasText;
+  text-align: left;
+  cursor: pointer;
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  position: relative;
+  pointer-events: none;
+}
+
+.thumb-inner {
+  width: var(--stage-w);
+  height: var(--stage-h);
+  transform-origin: top left;
+  transform: scale(0.18);
+}
