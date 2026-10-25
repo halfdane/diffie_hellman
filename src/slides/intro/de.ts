@@ -65,10 +65,9 @@ export const de: SlideText<StepId, Slot> = {
         "dann hätte ich von 'M' im vorfeld ein kleines Codebuch bekommen, und er hätte eine identische Kopie behalten.\n\nUnd damit könnte ich die richtige zahl für den heutigen Tag da heraussuchen und zu den koordinaten drauf-addieren",
     },
     sum: {
-      show: { sum: "7626 + 60811", sumResult: "7626 + 60811 = 68437" },
+      show: { sum: "7626 + 60811 = 68437" },
       speak:
         "60811 ist in diesem Beispiel also der schlüssel, den ich benutze um die Koordinaten zu verschlüsseln.",
-      cue: "Mit ?sum=short erscheint nur '7626 + 60811' ohne das Ergebnis.",
     },
     encrypted: {
       show: { encrypted: "68437" },
@@ -91,7 +90,8 @@ export const de: SlideText<StepId, Slot> = {
       cue: "Bei M steht wieder 7626, beim Bösewicht bleibt 68437.",
     },
     present: {
-      speak: "Szenenwechsel. Nun sind aber nicht die 50-er Jahre und ich bin nicht James Bond",
+      speak:
+        "Szenenwechsel. Nun sind aber nicht die 50-er Jahre und ich bin nicht James Bond",
     },
     "no-codebooks": {
       speak:

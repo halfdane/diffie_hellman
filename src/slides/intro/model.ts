@@ -47,8 +47,7 @@ export type AltKey =
   | "villainAlt"
   | "codebookAlt";
 
-/** `sumResult` is the long variant of `sum` that also shows the result. See `?sum=short`. */
-export type Slot = TextKey | AltKey | "sumResult";
+export type Slot = TextKey | AltKey;
 
 export const TEXT_KEYS: readonly TextKey[] = [
   "secret",

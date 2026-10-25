@@ -20,7 +20,8 @@ Replaces the old canvas animation `intro.js`.
 
 ## Decisions applied
 
-- Step `sum` shows `7626 + 60811 = 68437` by default (author wish, "if there is space"). `?sum=short` shows only `7626 + 60811`. The author decides which stays.
+- Step `sum` shows `7626 + 60811 = 68437` (author decision). The short variant was removed.
+- A copy splits off the original: it appears exactly where the original is, without fading, and then moves to its target. Both positions use the same box width and alignment, so only left and top change. The render code writes the start state, forces a layout, and then writes the target.
 - The pictures are the old ones, copied into `public/img/intro/` under role names (`client`, `shop`, `hacker`, `agent`, `hq`, `villain`, `codebook`). Swapping a picture means replacing a file. `public/img/intro/SOURCES.md` records the sources. Licences are not checked (author decision).
 - The old canvas drew the pictures at fixed sizes. Now they are 140 px wide boxes with `object-fit: contain`.
 - In the old code the code books stayed visible during the return to the present until their own step. This is kept (`present` shows them, `no-codebooks` removes them).
@@ -28,7 +29,7 @@ Replaces the old canvas animation `intro.js`.
 
 ## Not decided
 
-- Final pictures for the three film roles (goal G19).
+- Pictures: postponed to the layout and design phase. Goal: a stylised SVG set (client, shop, hacker, agent, M, Blofeld, code book) with colours from theme variables. Recognisable portraits cannot be drawn by hand as SVG, so props carry the roles (suit and gun, white cat, bald head).
 - Final look: sizes, spacing, colours of the line (design phase).
 - The film role names in the text: agent, headquarters and villain are used in the alt texts, and the narration says "James Bond", "M" and "Blofeld".
 

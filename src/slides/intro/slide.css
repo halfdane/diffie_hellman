@@ -119,11 +119,10 @@
 .intro-msg[data-pos="server"] {
   left: 550px;
 }
-/* The copy sits beside the branch line, not on top of it. */
+/* The copy starts on the original (same box) and moves to a place beside the branch line.
+   Same width and alignment as the original, so only left and top change while it moves. */
 .intro-msg--copy[data-pos="hacker"] {
-  left: calc(50% + 28px);
-  width: 260px;
-  text-align: left;
+  left: 435px;
   top: calc(var(--intro-line-y) + 70px);
 }
 

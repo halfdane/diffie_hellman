@@ -53,12 +53,7 @@ export const introSlide: SlideModule<StepId, Slot> = {
         key,
       );
 
-    // `?sum=short` shows "a + b" only. The default also shows "= result" (author decides later).
-    const textOf = (key: TextKey): string =>
-      key === "sum" &&
-      new URLSearchParams(location.search).get("sum") !== "short"
-        ? slot("sumResult")
-        : slot(key);
+    const textOf = (key: TextKey): string => slot(key);
 
     const scene = el("div", "intro-scene");
     const line = el("div", "intro-line");
@@ -122,7 +117,25 @@ export const introSlide: SlideModule<StepId, Slot> = {
         actors.get("server")?.setAttribute("data-shown", flag(s.server));
         actors.get("hacker")?.setAttribute("data-shown", flag(s.hacker));
         for (const book of codebooks) book.dataset.shown = flag(s.codebooks);
+        // A copy splits off the original: it appears exactly where the original is, without fading,
+        // and only then moves to its target. Forcing a layout between the two writes makes the
+        // browser treat them as two states, so the transition starts at the original's place.
+        const splitFrom =
+          !s.snap &&
+          s.copy.show &&
+          copy.dataset.shown !== "true" &&
+          message.dataset.shown === "true"
+            ? message.dataset.pos
+            : undefined;
         moving(message, s.message);
+        if (splitFrom) {
+          copy.style.transition = "none";
+          copy.dataset.pos = splitFrom;
+          copy.dataset.shown = "true";
+          copy.textContent = textOf(s.copy.text);
+          void copy.offsetWidth;
+          copy.style.removeProperty("transition");
+        }
         moving(copy, s.copy);
       },
       dispose() {

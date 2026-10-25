@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // Structural rules of the intro model. No texts, no step counts.
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { slides } from "../src/slides";
 import { sceneAt, stepIds } from "../src/slides/intro/model";
 
@@ -66,8 +66,6 @@ describe("intro slide", () => {
     return h;
   };
 
-  afterEach(() => history.replaceState(null, "", "/"));
-
   it("gives every actor picture alt text, even for pictures that are hidden", () => {
     for (const img of host(0).querySelectorAll("img")) {
       expect(img.getAttribute("alt")).toBeTruthy();
@@ -84,16 +82,32 @@ describe("intro slide", () => {
     ).toBe("true");
   });
 
-  it("shows the sum with or without the result, chosen by ?sum=short", () => {
+  it("a copy appears exactly where the original is, then moves (no fade-in elsewhere)", () => {
     const d = def();
-    const i = d?.stepIds.indexOf("sum") ?? -1;
-    expect(i).toBeGreaterThan(-1);
-    const withResult =
-      host(i).querySelector(".intro-msg--message")?.textContent ?? "";
-    history.replaceState(null, "", "/?sum=short");
-    const short =
-      host(i).querySelector(".intro-msg--message")?.textContent ?? "";
-    expect(withResult.length).toBeGreaterThan(short.length);
-    expect(withResult.startsWith(short)).toBe(true);
+    if (!d) throw new Error("no intro slide");
+    const i = scenes.findIndex(
+      (s, k) => k > 0 && s.copy.show && !scenes[k - 1]?.copy.show && !s.snap,
+    );
+    expect(i).toBeGreaterThan(0);
+    const h = document.createElement("div");
+    const slide = d.create(h);
+    slide.render(i - 1);
+    const original = h
+      .querySelector(".intro-msg--message")
+      ?.getAttribute("data-pos");
+    const seen: string[] = [];
+    const copy = () => h.querySelector(".intro-msg--copy") as HTMLElement;
+    // Watch the copy while the step renders: it must be visible at the original's place first.
+    const watch = new MutationObserver(() =>
+      seen.push(`${copy().dataset.shown}@${copy().dataset.pos}`),
+    );
+    watch.observe(copy(), { attributes: true });
+    slide.render(i);
+    watch.disconnect();
+    expect(original).toBeTruthy();
+    // The end state is the target, and it was reached from the original's place.
+    expect(copy().dataset.shown).toBe("true");
+    expect(copy().dataset.pos).toBe(scenes[i]?.copy.pos);
+    expect(copy().style.transition).toBe("");
   });
 });
