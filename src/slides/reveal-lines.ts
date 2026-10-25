@@ -1,5 +1,6 @@
 import type { SlideModule } from "./define";
-import { el, math } from "./dom";
+import { el } from "./dom";
+import { formula } from "./formula-markup";
 
 export type RevealSlot = "heading" | "subheading" | "line";
 
@@ -25,7 +26,7 @@ export function revealLinesSlide<Id extends string>(
           if (intro.subheading) nodes.push(el("h3", "", intro.subheading));
           for (const lineId of lineIds.slice(0, step)) {
             nodes.push(
-              math(text.steps[lineId].show?.line ?? "", "reveal-line"),
+              formula(text.steps[lineId].show?.line ?? "", "reveal-line"),
             );
           }
           host.replaceChildren(...nodes);

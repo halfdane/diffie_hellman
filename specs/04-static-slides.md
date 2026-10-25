@@ -8,8 +8,8 @@ Texts and narration come verbatim from `notes/slides.md`. This file fixes ids, s
 | Block | File | Slots | Steps |
 |---|---|---|---|
 | Heading | `src/slides/heading.ts` | `heading` | `main` |
-| Formula | `src/slides/formula.ts` | `formula` (KaTeX) | `main` |
-| Reveal lines | `src/slides/reveal-lines.ts` | `heading`, `subheading`, `line` (KaTeX) | first id is the intro, each further id reveals one line |
+| Formula | `src/slides/formula.ts` | `formula` (formula markup) | `main` |
+| Reveal lines | `src/slides/reveal-lines.ts` | `heading`, `subheading`, `line` (formula markup) | first id is the intro, each further id reveals one line |
 
 ## Slides
 
@@ -40,7 +40,7 @@ All 20 slides exist. The animated slides have their own specs: 2 (`08-intro.md`)
 - The positions are computed in code (no hand-written rotation classes).
 - Exactly one residue is highlighted per step after the first. The last highlight (1) stays and has no narration (author: the highlight "keeps running" while the talk moves on).
 - The highlight is marked with border, bold weight, background and `aria-current`, not by colour alone.
-- Center label is a KaTeX slot (`center`), kept as the author's `\mathbb Z_{/ 11}`.
+- Center label is a formula slot (`center`): `ZZ_{/11}`, a bold Z with the subscript /11.
 - The calculation ("18 mod 11 = 7") is spoken only, not shown (author decision).
 
 ## Slide 12: Alice and Bob (commutative-2)

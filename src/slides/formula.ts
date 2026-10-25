@@ -1,5 +1,5 @@
 import type { SlideModule } from "./define";
-import { math } from "./dom";
+import { formula } from "./formula-markup";
 
 export type FormulaStepId = "main";
 export type FormulaSlot = "formula";
@@ -15,7 +15,7 @@ export function formulaSlide(
       return {
         render() {
           host.replaceChildren(
-            math(text.steps.main.show?.formula ?? "", "formula-display"),
+            formula(text.steps.main.show?.formula ?? "", "formula-display"),
           );
         },
         dispose() {

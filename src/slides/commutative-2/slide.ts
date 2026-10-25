@@ -1,5 +1,6 @@
 import type { SlideModule } from "../define";
-import { el, math } from "../dom";
+import { el } from "../dom";
+import { formula } from "../formula-markup";
 import "./slide.css";
 
 export const stepIds = [
@@ -13,13 +14,13 @@ export const stepIds = [
 export type StepId = (typeof stepIds)[number];
 export type Slot = "heading" | "headAlice" | "headBob";
 
-// Alice and Bob take their colours from the theme (accent A and B, see slide.css).
+// Alice and Bob take their colours from the theme (accent A and B, formula markup [a:] and [b:]).
 // They are also labelled by text and by column, so colour is not the only cue.
-const A = (tex: string) => `\\htmlClass{commutative-2-alice}{${tex}}`;
-const B = (tex: string) => `\\htmlClass{commutative-2-bob}{${tex}}`;
+const A = (x: string) => `[a:${x}]`;
+const B = (x: string) => `[b:${x}]`;
 
 /** Language-neutral maths. Alice's secret is 4, Bob's secret is 5, the base is 3. */
-const TEX = {
+const MATH = {
   chain: `(3^{${A("4")}})^{${B("5")}} = (3^{${B("5")}})^{${A("4")}}`,
   ownAlice: `3^{${A("4")}}`,
   ownBob: `3^{${B("5")}}`,
@@ -85,24 +86,24 @@ export const commutative2Slide: SlideModule<StepId, Slot> = {
       parts.set(name, node);
       return node;
     };
-    const formula = (name: Part, tex: string) =>
-      part(name, math(tex, "commutative-2-formula"));
+    const formulaPart = (name: Part, src: string) =>
+      part(name, formula(src, "commutative-2-formula"));
 
     const board = el("div", "commutative-2-board");
     board.append(
       part("head-alice", el("div", "commutative-2-head", show.headAlice ?? "")),
       part("head-bob", el("div", "commutative-2-head", show.headBob ?? "")),
-      formula("own-alice", TEX.ownAlice),
-      formula("own-bob", TEX.ownBob),
-      formula("recv-alice", TEX.ownBob),
-      formula("recv-bob", TEX.ownAlice),
-      formula("final-alice", TEX.finalAlice),
-      formula("final-equals", TEX.equals),
-      formula("final-bob", TEX.finalBob),
+      formulaPart("own-alice", MATH.ownAlice),
+      formulaPart("own-bob", MATH.ownBob),
+      formulaPart("recv-alice", MATH.ownBob),
+      formulaPart("recv-bob", MATH.ownAlice),
+      formulaPart("final-alice", MATH.finalAlice),
+      formulaPart("final-equals", MATH.equals),
+      formulaPart("final-bob", MATH.finalBob),
     );
 
     const chain = el("div", "commutative-2-chain");
-    chain.append(formula("chain", TEX.chain));
+    chain.append(formulaPart("chain", MATH.chain));
 
     return {
       render(step) {

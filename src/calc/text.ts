@@ -28,6 +28,8 @@ export interface CalcText {
   publicTag: string;
   secretTag: string;
   diceLabel: string;
+  /** Label of the theme switch. The button is pressed while the dark theme is on. */
+  darkTheme: string;
   fields: Record<FieldId, FieldText>;
   errors: Record<"digits" | "zeroModulus" | "needKey", string> &
     Record<DecryptError, string>;

@@ -86,6 +86,15 @@ describe("every slide (invariants)", () => {
     expect(text).not.toMatch(/[\u2013\u2014]/);
   });
 
+  it("shows no raw formula markup or TeX on any slide", () => {
+    for (const def of slides) {
+      for (let s = 0; s < stepCountOf(def); s++) {
+        const text = mountSlide(def.id, s).textContent ?? "";
+        expect(text, `${def.id} step ${s}`).not.toMatch(/[\\^{}]|\[[ab]:/);
+      }
+    }
+  });
+
   it("gives every image alt text", () => {
     for (const def of slides) {
       for (let s = 0; s < stepCountOf(def); s++) {
@@ -105,7 +114,6 @@ describe("every slide (invariants)", () => {
         slide.render(s);
         expect(host.dataset.slide).toBe(def.id);
         for (const node of host.querySelectorAll("*")) {
-          if (node.closest(".katex, .katex-display")) continue; // third-party markup
           for (const cls of node.classList) {
             const ok = [def.id, ...shared].some(
               (p) => cls === p || cls.startsWith(`${p}-`),

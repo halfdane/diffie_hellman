@@ -16,7 +16,7 @@ Status: draft, awaiting author review.
 - Step changes animate: the view zooms geometrically, the probe slides linearly, over 1.4 s. The animation depends on elapsed time, not on the frame rate (fixes the old frame-rate dependency).
 - A move during an animation finishes it at once. Every step has a well-defined end state, so `render(step)` after any history gives the same picture.
 - `prefers-reduced-motion` skips the animation.
-- The equation label is KaTeX in the DOM (readable by screen readers), the canvas is hidden from assistive technology. The label of a step is the nearest label at or before it.
+- The equation label is a formula in the DOM (readable by screen readers through its aria-label), the canvas is hidden from assistive technology. The label of a step is the nearest label at or before it.
 - No axis ticks (author decision).
 - The probe is dashed and thick. Colour is not the only cue.
 - Colours come from the theme variables `--plot-dot`, `--plot-probe`, `--plot-axis`. The defaults are technical placeholders. The palette is decided in the design phase.

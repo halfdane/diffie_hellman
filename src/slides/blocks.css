@@ -1,15 +1,56 @@
-/* Shared slide blocks (reveal lines, big formula). Classes start with the block name. */
+/* Shared slide blocks: formulas, reveal lines, the big formula. Classes start with the block name. */
 
-/* Lines that appear one per step: tighter than KaTeX's default display margins (1em). */
-.reveal-line .katex-display {
-  margin: 0.2em 0;
+/* Formulas are set in the text font (src/slides/formula-markup.ts). */
+.formula {
+  white-space: nowrap;
+  font-variant-numeric: lining-nums;
+}
+
+.formula-var {
+  font-style: italic;
+}
+
+.formula-set {
+  font-weight: 700;
+}
+
+.formula sup,
+.formula sub {
+  font-size: 0.62em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.formula sup {
+  top: -0.85em;
+}
+
+.formula sub {
+  top: 0.3em;
+}
+
+/* the two parties, the same on every slide */
+.formula-a {
+  color: var(--accent-a);
+}
+
+.formula-b {
+  color: var(--accent-b);
+}
+
+/* Lines that appear one per step. */
+.reveal-line {
+  margin: 0.35em 0;
+  font-size: var(--text-lead);
+  text-align: center;
 }
 
 /* The big formula of slides 5, 9 and 13. */
 .formula-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
   font-size: var(--text-formula);
-}
-
-.formula-display .katex-display {
-  margin: 0.3em 0;
 }

@@ -8,7 +8,7 @@ export const de: SlideText<StepId, Slot> = {
       show: {
         heading: "Einwegfunktion: Potenzrechnung mit Modulo",
         subheading: "Modulo: Teilen mit Rest",
-        center: "\\mathbb Z_{/ 11}",
+        center: "ZZ_{/11}",
       },
       speak:
         "Das funktioniert auch für andere Zahlen. zum beispiel die 11. Und das hier (zeigt auf Z/11) heißt dass hier alle Zahlen zu sehen sind, die bei modulo 11 rauskommen.",

@@ -7,7 +7,7 @@ Status: draft, awaiting author review.
 - Language: TypeScript, strict mode. No UI framework.
 - Bundler and dev server: Vite. Output is a static `dist/` for GitHub Pages.
 - Package manager: pnpm, with a committed lockfile.
-- Maths rendering: KaTeX, bundled locally (no CDN).
+- Maths rendering: own small formula markup in the text font (`src/slides/formula-markup.ts`). No KaTeX.
 - Graphs:
   - Slide 8 (exponential): own canvas or SVG code. Reason: discrete integer points, zoom and highlight lines. JSXGraph fits continuous functions.
   - Slide 17 (elliptic): JSXGraph 1.x, bundled locally.
@@ -88,7 +88,7 @@ tests/
 - Each slide that needs CSS has `slide.css` in its folder, imported from `slide.ts`. Shared blocks have their own CSS file next to the block.
 - Every slide host carries `data-slide="<id>"`. Slide CSS may use it as a scope.
 - State is expressed with attributes (`aria-current`, `data-*`), not with generic state classes like `highlight`.
-- A test checks that every class a slide renders has an allowed prefix. KaTeX markup is exempt.
+- A test checks that every class a slide renders has an allowed prefix.
 - Themes (light, dark) restyle slides through these stable class names and `data-slide`. CSS Modules are not used for that reason.
 - Colours and font sizes come from design tokens only (see `11-design.md`). Tests enforce it.
 

@@ -1,6 +1,7 @@
 import type { SlideModule } from "../define";
 import "./slide.css";
-import { el, math } from "../dom";
+import { el } from "../dom";
+import { formula } from "../formula-markup";
 
 /** Residues in clockwise order, starting at 3 o'clock. The top gap lies between 10 and 0. */
 const RESIDUES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 0, 1] as const;
@@ -39,7 +40,7 @@ export const moduloClockSlide: SlideModule<StepId, Slot> = {
         clock.style.width = `${SIZE}px`;
         clock.style.height = `${SIZE}px`;
 
-        const center = math(show.center ?? "", "modulo-clock-center");
+        const center = formula(show.center ?? "", "modulo-clock-center");
         clock.append(center);
 
         RESIDUES.forEach((residue, i) => {

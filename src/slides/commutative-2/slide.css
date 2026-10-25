@@ -7,6 +7,11 @@
 .commutative-2-chain .commutative-2-part {
   position: absolute;
   inset: 0;
+  text-align: center;
+}
+
+.commutative-2-formula {
+  font-size: var(--text-lead);
 }
 
 .commutative-2-board {
@@ -90,13 +95,4 @@
   .commutative-2-part {
     transition: none;
   }
-}
-
-/* Alice and Bob inside the formulas (KaTeX \htmlClass). */
-.commutative-2-alice {
-  color: var(--accent-a);
-}
-
-.commutative-2-bob {
-  color: var(--accent-b);
 }

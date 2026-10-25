@@ -12,6 +12,7 @@ export const de: CalcText = {
   publicTag: "öffentlich",
   secretTag: "geheim",
   diceLabel: "Zufällige Ziffer anhängen",
+  darkTheme: "Dunkles Design",
   fields: {
     g: {
       label: "Generator g",

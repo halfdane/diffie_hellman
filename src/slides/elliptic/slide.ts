@@ -1,6 +1,7 @@
 import { easeInOut, progressAt, reducedMotion } from "../anim";
 import type { SlideModule } from "../define";
-import { el, math } from "../dom";
+import { el } from "../dom";
+import { formula } from "../formula-markup";
 import {
   type Curve,
   chain,
@@ -191,7 +192,7 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
       role: "img",
       "aria-label": text.steps["mod-space"].show?.modLabel ?? "",
     });
-    const equation = math(show.equation ?? "", "elliptic-equation");
+    const equation = formula(show.equation ?? "", "elliptic-equation");
     plot.append(root, modRoot, equation);
 
     // The modulo view uses the fixed curve only: it is independent of the slider inputs.
@@ -202,8 +203,8 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
 
     const legend = el("div", "elliptic-legend");
     legend.append(
-      math(end.meFirst ?? "", "elliptic-legend-line"),
-      math(end.youFirst ?? "", "elliptic-legend-line"),
+      el("p", "elliptic-legend-line", end.meFirst ?? ""),
+      el("p", "elliptic-legend-line", end.youFirst ?? ""),
     );
     plot.append(legend);
 

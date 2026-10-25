@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // Behaviour of the calculator page. Texts are not pinned: fields are found by their id.
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { de } from "../src/calc/de";
 import { FIELDS, mountCalc } from "../src/calc/form";
 import { formatDigits } from "../src/calc/format";
@@ -170,5 +170,28 @@ describe("structure", () => {
     for (const node of me.root.querySelectorAll(".calc-error")) {
       expect(node.getAttribute("aria-live")).toBe("polite");
     }
+  });
+});
+
+describe("theme switch", () => {
+  afterEach(() => {
+    delete document.documentElement.dataset.theme;
+  });
+
+  it("has a visible button that switches between light and dark", () => {
+    const me = page("me");
+    const button = me.root.querySelector(".calc-theme") as HTMLButtonElement;
+    expect(button).not.toBeNull();
+    expect(button.type).toBe("button");
+    expect(button.textContent?.trim()).toBeTruthy();
+    const before = button.getAttribute("aria-pressed");
+    button.click();
+    const after = button.getAttribute("aria-pressed");
+    expect(after).not.toBe(before);
+    expect(document.documentElement.dataset.theme).toBe(
+      after === "true" ? "dark" : "light",
+    );
+    button.click();
+    expect(button.getAttribute("aria-pressed")).toBe(before);
   });
 });

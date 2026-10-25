@@ -44,7 +44,7 @@ const de: SlideText<StepId, Slot> = { title: "...", steps: { intro: {...}, "mod-
 - `read` is written prose without pointing gestures and without live moments. If missing, the self-learner view falls back to the title and `show` only. It never shows `speak`.
 - `aside` is shown in both the speaker view and the self-learner view.
 - `cue` is for the author only. Examples: "wait until everybody has the form open", "point at the participant by name".
-- Maths in text uses KaTeX syntax between `$...$`.
+- Formulas in `show` slots use the formula markup of `11-design.md` (`^`, `_`, `*`, `mod`, `[a:...]`, `[b:...]`).
 - Text uses only the minus sign `-`. No en or em dashes.
 
 ## Step count

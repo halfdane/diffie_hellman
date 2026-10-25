@@ -44,8 +44,8 @@ export const de: SlideText<StepId, Slot> = {
     "jump-5": { speak: "", cue: "das ist der letzte Sprung." },
     commute: {
       show: {
-        meFirst: "\\text{erst ich (2), dann X (3):}\\; 0 \\to 2 \\to 5",
-        youFirst: "\\text{erst X (3), dann ich (2):}\\; 0 \\to 3 \\to 5",
+        meFirst: "erst ich (2), dann X (3): 0 -> 2 -> 5",
+        youFirst: "erst X (3), dann ich (2): 0 -> 3 -> 5",
       },
       speak:
         "Und das ist schon alles: um an den letzten Punkt zu kommen, ist es egal, ob erst ich zweimal den Ball an die Bande schleudere und dann X hier noch dreimal. Oder ob X erstmal dreimal den Ball abprallt, und ich danach noch meine zweimal. Der Endpunkt bleibt gleich.\n\nUnd die Aufgabe des Angreifers ist es dann, nur mit der Krümmung der Wand und dem Start- und Endpunkt zu erraten, wie oft X und ich den Ball abgeprallt haben.",

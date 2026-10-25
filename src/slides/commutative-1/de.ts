@@ -15,13 +15,13 @@ export const de: SlideText<StepId, Slot> = {
         "Wenn hier 8 hoch 2 hoch 4 steht, dann bedeutet das ja, dass ich eine zahl viermal mit sich selbst malnehme. Welche Zahl? acht hoch zwei",
     },
     "product-of-powers": {
-      show: { line: "8^2 \\cdot 8^2 \\cdot 8^2 \\cdot 8^2 =" },
+      show: { line: "8^2 * 8^2 * 8^2 * 8^2 =" },
       speak:
         "das ist das gleiche wie acht hoch zwei mal acht hoch zwei mal acht hoch zwei mal acht hoch zwei. Und die acht hoch zwei bedeutet auch wieder nur, dass zwei achten miteinander malgenommen werden. Also",
     },
     "grouped-pairs": {
       show: {
-        line: "(8 \\cdot 8) \\cdot (8 \\cdot 8) \\cdot (8 \\cdot 8) \\cdot (8 \\cdot 8) =",
+        line: "(8 * 8) * (8 * 8) * (8 * 8) * (8 * 8) =",
       },
       speak:
         "achtmalacht mal achtmalacht mal achtmalacht mal achtmalacht\n\nVielleicht könnt ihr euch aus dem Matheunterricht noch daran erinnern, dass man beim malnehmen die Klammern auch weglassen kann",
@@ -29,19 +29,19 @@ export const de: SlideText<StepId, Slot> = {
     },
     "no-brackets": {
       show: {
-        line: "8 \\cdot 8 \\cdot 8 \\cdot 8 \\cdot 8 \\cdot 8 \\cdot 8 \\cdot 8 =",
+        line: "8 * 8 * 8 * 8 * 8 * 8 * 8 * 8 =",
       },
       speak: "oder sie auch anders setzen darf wenn man das möchte",
     },
     "grouped-fours": {
       show: {
-        line: "(8 \\cdot 8 \\cdot 8 \\cdot 8) \\cdot (8 \\cdot 8 \\cdot 8 \\cdot 8) =",
+        line: "(8 * 8 * 8 * 8) * (8 * 8 * 8 * 8) =",
       },
       speak:
         "achtmalachtmalachtmalacht mal achtmalachtmalachtmalacht. Also jeweils vier achten miteinander multipliziert, beziehungsweise hoch 4",
     },
     "product-of-fours": {
-      show: { line: "8^4 \\cdot 8^4 =" },
+      show: { line: "8^4 * 8^4 =" },
       speak:
         "das macht dann acht hoch vier mal acht hoch vier. Das sind ja ganz offensichtlich zwei gleiche Zahlen, die miteinander multpliziert werden. Da kann man ja dann genausogut hoch zwei schreiben, also",
     },

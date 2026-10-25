@@ -1,6 +1,5 @@
 import "@fontsource-variable/atkinson-hyperlegible-next";
 import "@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css";
-import "katex/dist/katex.min.css";
 import "./theme/base.css";
 import { broadcastChannel } from "./deck/channel";
 import { Deck } from "./deck/deck";

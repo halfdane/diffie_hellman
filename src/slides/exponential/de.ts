@@ -11,18 +11,18 @@ export const de: SlideText<StepId, Slot> = {
       cue: "Jeweils auf X- und Y-Achse zeigen.",
     },
     "plus-mod": {
-      show: { label: "f(x) = 17 + x \\bmod 97" },
+      show: { label: "f(x) = 17 + x mod 97" },
       speak:
         "Und kombiniert mit modulo sieht das dann so aus. Also immer noch für jeden schritt nach rechts einen schritt nach oben, nur dass jetzt da oben abgeschnitten wird, und es hier unten weitergeht. Halt genauso wie das bei dieser Modulo-Uhr eben auch war.\n\nhalt immer nach oben, bis zur 97, und dann geht's unten wieder weiter. Für Hacker jetzt auch echt nicht so schwer zu erraten wie's weitergeht.",
       cue: "Mit dem Finger zeigen, wie der Graph nach oben steigt und unten weitergeht.",
     },
     times: {
-      show: { label: "f(x) = 17 \\cdot x" },
+      show: { label: "f(x) = 17 * x" },
       speak:
         "Wenn die Operation jetzt nicht plus ist sondern Mal, dann sieht's eigentlich ganz ähnlich aus, nur dass der Graph jetzt steiler nach oben geht.",
     },
     "times-mod": {
-      show: { label: "f(x) = 17 \\cdot x \\bmod 97" },
+      show: { label: "f(x) = 17 * x mod 97" },
       speak:
         "und mit modulo wird wieder oben bei der 97 abgeschnitten und es geht unten weiter. Ja, sind jetzt zwar keine richtigen Linien, aber schon noch ein klar erkennbares Muster. Und für Hacker auch immer noch richtig leicht zu erraten.",
     },
@@ -44,7 +44,7 @@ export const de: SlideText<StepId, Slot> = {
       speak: "Aber mit modulo sieht das ganze dann schon ganz anders aus",
     },
     "power-mod": {
-      show: { label: "f(x) = 17^x \\bmod 97" },
+      show: { label: "f(x) = 17^x mod 97" },
       speak: "und da ist der zusammenhang dann plötzlich gar nicht mehr klar",
     },
     "probe-mod": { speak: "" },

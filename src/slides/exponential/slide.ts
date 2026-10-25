@@ -2,7 +2,8 @@ import { onThemeChange } from "../../deck/theme";
 import { reducedMotion } from "../anim";
 import { sharpCanvas, themeColor } from "../canvas";
 import type { SlideModule } from "../define";
-import { el, math } from "../dom";
+import { el } from "../dom";
+import { formula } from "../formula-markup";
 import {
   easeInOut,
   lerpState,
@@ -184,7 +185,7 @@ export const exponentialSlide: SlideModule<StepId, Slot> = {
         ] as StepId;
         const target = STATES[id];
         label.replaceChildren(
-          math(labelFor(stepIds.indexOf(id)), "exponential-formula"),
+          formula(labelFor(stepIds.indexOf(id)), "exponential-formula"),
         );
 
         // A move during an animation finishes it at once: `shown` always holds the last target.

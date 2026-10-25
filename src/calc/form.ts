@@ -1,3 +1,4 @@
+import { currentTheme, onThemeChange, setTheme } from "../deck/theme";
 import { computeKeys, parseNumber } from "../math/calculator";
 import { decrypt, encrypt } from "../math/cipher";
 import { formatDigits, regroupDigits } from "./format";
@@ -132,10 +133,22 @@ export function mountCalc(
   const id = (f: FieldId) => `${prefix}-${f}`;
 
   const main = el("main", "calc");
-  main.append(
-    el("h1", "calc-title", text.title),
-    el("p", "calc-intro", text.intro),
-  );
+
+  // Light or dark: starts with the system setting, not stored (the page is stateless).
+  const theme = el("button", "calc-theme", text.darkTheme);
+  theme.type = "button";
+  const showTheme = () =>
+    theme.setAttribute("aria-pressed", String(currentTheme() === "dark"));
+  theme.addEventListener("click", () => {
+    setTheme(currentTheme() === "dark" ? "light" : "dark");
+    showTheme();
+  });
+  onThemeChange(showTheme);
+  showTheme();
+
+  const head = el("header", "calc-head");
+  head.append(el("h1", "calc-title", text.title), theme);
+  main.append(head, el("p", "calc-intro", text.intro));
 
   const sections = {
     exchange: el("section", "calc-group"),
