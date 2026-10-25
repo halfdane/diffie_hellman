@@ -31,7 +31,7 @@ Texts and narration come verbatim from `notes/slides.md`. This file fixes ids, s
 | 19 | `questions` | heading | `main` |
 | 20 | `references` | own | `main` |
 
-Missing (animations, own specs later): 2 `intro`, 8 `exponential`, 17 `elliptic`.
+Missing (animations, own specs later): 2 `intro`, 17 `elliptic`.
 
 ## Slide 7: modulo clock
 
