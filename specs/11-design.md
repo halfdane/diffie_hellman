@@ -97,10 +97,9 @@ The formulas of this workshop are simple, so a small markup in the text files re
 - Slide 8: dots are 6 logical units (4.5 px on the stage) instead of 4.
 - Notes below the slide take 30 % of the window height (`NOTES_SHARE` in `src/deck/deck.ts`). The stage is fitted into the rest, so the notes never cover the slide.
 - Overview thumbnails scale to the width of their cell, also when the window changes size.
+- Slide 12 is stretched over the full content height: the equation in `--text-h1`, names in `--text-lead`, formulas in `--text-h2`, three rows of 120 px. The flight is unchanged (it moves by one cell).
+- Kept as they are (author decisions): the formula label in the middle of the plot on slide 8; headings on the left and centred formula lines on slides 6, 10 and 11.
 
 ## Open layout questions
 
-- Slide 8: the formula label sits in the middle of the plot, on top of the dots (as in the old deck). Alternatives: above the plot, or beside it.
-- Slide 12: the content fills only the upper half of the slide.
-- Slides 6, 10, 11: headings on the left, formula lines centred.
-- Slide 2: the pictures are small (140 px). This is decided together with the new SVG pictures.
+- Slide 2: the pictures are small (140 px). This is decided together with the new SVG pictures (author decision).
