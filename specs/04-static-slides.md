@@ -69,7 +69,4 @@ Missing (animations, own specs later): 2 `intro`, 8 `exponential`, 17 `elliptic`
 
 ## Acceptance tests
 
-- S1. The 15 existing slides appear in the fixed order.
-- S2. Reveal slides show one more line per step.
-- S3. Every image has non-empty alt text.
-- S4. Formula slides render KaTeX.
+See the testing rules in `06-build.md`. This file pins no slide order, no step counts and no texts.

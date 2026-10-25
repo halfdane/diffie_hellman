@@ -22,6 +22,9 @@ Status: draft, awaiting author review.
 - A real browser is the last resort. Use it only for what a DOM stub cannot show (real layout, canvas pixels, JSXGraph).
 - Browser tests are few smoke tests. They run in `task test`, not in `task check`.
 - No browser tests for logic that can run without one.
+- Tests check logic and invariants, not content. Texts, step counts and slide order change freely without touching a test.
+- Invariants run over every slide automatically (render every step, history independence, class prefixes, alt text, disposal). A new slide is covered without test work.
+- A test of one slide's behaviour is allowed when it states a structural rule (for example: one highlight at a time, nothing replays backwards). It addresses parts by data attribute or class, never by step number or text.
 
 ## Tasks (ADR 0002)
 
