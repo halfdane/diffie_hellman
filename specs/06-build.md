@@ -46,17 +46,22 @@ Status: draft, awaiting author review.
 - The flake provides the toolchain. Project dependencies come from `pnpm install`.
 - Browser test tooling is added to the flake only when the first browser test exists.
 
-## Repository layout (target)
+## Repository layout
 
 ```
+index.html        the deck
+calc.html         the calculator (must stay next to index.html)
 specs/            specs, source of truth for behaviour
-notes/            walkthrough notes from the author (input for content)
+notes/            walkthrough notes from the author (input for content), plus assets kept for reference
 src/
-  deck/           navigation state machine, overview, hash, notes
+  deck/           navigation, stage scaling, overview, notes, notes window
   slides/<id>/    slide.ts (steps, drawing) and de.ts (text), one folder per slide
-  math/           modPow, exponential functions, calculator, cipher
-  theme/          CSS, light and dark themes
-public/           local assets
+  slides/         shared slide blocks (heading, formula, reveal lines, canvas, animation helpers)
+  calc/           calculator page
+  content/        text types and the note renderer
+  math/           modPow, calculator, toy cipher
+  theme/          design tokens and base CSS
+public/           static assets (pictures, printable form)
 tests/
 ```
 

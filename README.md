@@ -1,10 +1,10 @@
 Please find the english version below.
 
-# Das "S" in "HTTPS" – Eine freundliche Einführung in die Kryptographie
+# Das "S" in "HTTPS" - Eine freundliche Einführung in die Kryptographie
 ## Abstract
 Die Sicherheit unserer digitalen Kommunikation basiert auf mathematischen Konzepten, 
 die im Allgemeinen nicht besonders zugänglich dargestellt werden. 
-Das führt dazu, dass selbst so grundlegende Ideen wie der Diffie-Hellman Key Exchange nicht gut verstanden werden – 
+Das führt dazu, dass selbst so grundlegende Ideen wie der Diffie-Hellman Key Exchange nicht gut verstanden werden - 
 teils nicht einmal von den Technikern, die täglich damit Umgang haben. 
 
 Ich bin der festen Überzeugung, dass es auch anders geht und wir werden gemeinsam den Beweis dazu antreten.
@@ -29,7 +29,7 @@ Um den Workshop vernünftig durchführen zu können brauchst du:
   - https://halfdane.github.io/diffie_hellman/calc.html
   - https://tinyurl.com/y4mua3o8
 - Formulare für den Workshop zum Ausdrucken
-  - https://halfdane.github.io/diffie_hellman/resources/img/DH-Form.odt
+  - https://halfdane.github.io/diffie_hellman/materials/DH-Form.odt
 - 10 bis 20 W10
 - kleine Zettel, die als Plaintext-Protokoll benutzt werden können
 - Stifte, um die verschlüsselten Nachrichten aufs Plaintext-Protokoll zu schreiben
@@ -54,7 +54,7 @@ Die Teilnehmer müssen während des Workshops auf den Taschenrechner bei https:/
 
 [![Creative Commons Lizenzvertrag](https://i.creativecommons.org/l/by/4.0/88x31.png "Creative Commons Lizenzvertrag")
 ](http://creativecommons.org/licenses/by/4.0/)
-*"[Das "S" in "HTTPS" – Eine freundliche Einführung in die Kryptographie](https://github.com/halfdane/diffie_hellman)" 
+*"[Das "S" in "HTTPS" - Eine freundliche Einführung in die Kryptographie](https://github.com/halfdane/diffie_hellman)" 
 von [HalfDane](https://github.com/halfdane) steht unter einer [CC BY](https://creativecommons.org/licenses/by/4.0/) Lizenz*
 
 Durch die [CC BY](https://creativecommons.org/licenses/by/4.0/) Lizenz ist es dir erlaubt, dieses Werk zu verbreiten, 
@@ -62,11 +62,11 @@ zu remixen, zu verbessern und darauf aufzubauen, auch kommerziell, solange [Half
 als Urheber des Originals genannt wird. 
 
 Empfohlene Urheber-Nennung: 
-> "[Das "S" in "HTTPS" – Eine freundliche Einführung in die Kryptographie](https://github.com/halfdane/diffie_hellman)"
+> "[Das "S" in "HTTPS" - Eine freundliche Einführung in die Kryptographie](https://github.com/halfdane/diffie_hellman)"
 > von [HalfDane](https://github.com/halfdane). Verfügbar unter https://github.com/halfdane/diffie_hellman
 
 
-# The "S" in "HTTPS" – A friendly introduction into Cryptography
+# The "S" in "HTTPS" - A friendly introduction into Cryptography
 ## Abstract
 
 The security of our digital communications is based upon mathematical concepts that are often presented in a less than digestible form. 
@@ -81,3 +81,55 @@ If we have enough time we will also try to generalise our learnings and take a l
 
 My hope is that without giving a lecture on algebra I can bring the mathematical mechanisms of Key Exchange alive in an understandable and fun way. 
 I am confident that not only engineers, but also non-engineers will gain many valuable insights from this workshop!
+
+
+# Development
+
+The deck and the calculator are static pages built with Vite and TypeScript.
+They run in any current browser and need no server and no third-party host at runtime.
+
+## Setup
+
+1. Install Nix with flakes enabled.
+2. Run `direnv allow` once, or start a shell with `nix develop`.
+3. The shell prints the main commands.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `task dev` | Start the dev server (deck on `/`, calculator on `/calc.html`). |
+| `task check` | Fast checks: format, lint, type check. |
+| `task test` | Full tests (runs `check` first). |
+| `task build` | Build the static site into `dist/`. |
+
+## Presenting
+
+| Key | Action |
+|---|---|
+| Right, Down, Space, PageDown | Next step |
+| Left, Up, PageUp | Previous step |
+| Home, End | First and last slide |
+| `m` | Overview of all slides |
+| `n` | Notes: off, below the slide, in a second window, off |
+
+- The URL hash holds the position, for example `#7.3` is slide 7, step 3. A reload keeps the position.
+- `?notes=below` starts with the notes below the slide.
+- The notes window needs popups for this page. If the browser blocks it, the notes show below the slide.
+
+## Changing content
+
+- Each slide is a folder in `src/slides/<id>/`.
+- `slide.ts` holds the steps and the drawing code.
+- `de.ts` holds the German text: what the slide shows (`show`), the narration (`speak`), stage directions (`cue`) and extras (`aside`).
+- The slide order is the list in `src/slides/index.ts`.
+- To add a step, add its id to `stepIds` in `slide.ts`, handle it in `render`, and add its text in every language file. The compiler reports a missing text.
+- A blank line in a narration starts a new paragraph in the notes.
+- The calculator is in `src/calc/`, the maths in `src/math/`.
+- The specs in `specs/` describe the behaviour. `notes/slides.md` holds the original walkthrough with the author.
+
+## Deploying
+
+- Publish the content of `dist/` with GitHub Pages.
+- `calc.html` must stay next to `index.html`. The deck, the short URL and the QR code on slide 14 link to it.
+

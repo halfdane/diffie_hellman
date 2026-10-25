@@ -31,6 +31,8 @@ Replaces the old `calc.html`. Same address, so the deck, the short URL and the Q
 
 ## Open
 
+- The old repository had `domainparms.sh`, a script for the paper forms. Its finding: with random 4 to 5 digit numbers, a result is sometimes "strange" (equal to g, p or a, or below 10), which confuses participants. The script is gone. A hint in the calculator for strange results is a possible later feature, not planned.
+
 - Slide 15 still shows a screenshot of the old page (`public/img/DH-Form.png`). It needs a new screenshot after the design phase.
 - Whether grouping helps in practice: the author tries it in the next workshop.
 
