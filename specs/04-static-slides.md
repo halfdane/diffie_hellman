@@ -45,8 +45,8 @@ Missing (animations, own specs later): 2 `intro`, 8 `exponential`, 17 `elliptic`
 
 ## Slide 12: Alice and Bob (commutative-2)
 
-- Id `commutative-2`, steps `intro`, `equal`, `heads`, `alice`, `bob`, `swap`, `result` (7 states).
-- The intermediate steps `3^(4*5)` and `3^(5*4)` are dropped (author decision). The chain `(3^4)^5 = 3^(4*5) = 3^(5*4) = (3^5)^4` appears at once in step `equal`.
+- Id `commutative-2`, steps `intro`, `heads`, `alice`, `bob`, `swap`, `result` (6 states).
+- The intermediate steps `3^(4*5)` and `3^(5*4)` are dropped (author decision). The equation `(3^4)^5 = (3^5)^4` (without the multiplied exponent) shows on entry in step `intro`. Alice and Bob appear in the next step, and the equation does not move.
 - Notation uses brackets: `(3^4)^5` (author agreed, will rework later).
 - A visibility table in `slide.ts` (`VISIBLE`) defines which part shows at which step. It is the whole behaviour.
 - The DOM is built once. Steps only change `data-shown` and `data-flown`. CSS transitions animate the flight in step `swap`. `render` stays idempotent and independent of history.

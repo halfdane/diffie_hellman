@@ -4,7 +4,6 @@ import "./slide.css";
 
 export const stepIds = [
   "intro",
-  "equal",
   "heads",
   "alice",
   "bob",
@@ -20,8 +19,7 @@ const B = (tex: string) => `\\textcolor{#D55E00}{${tex}}`;
 
 /** Language-neutral maths. Alice's secret is 4, Bob's secret is 5, the base is 3. */
 const TEX = {
-  chainStart: `(3^{${A("4")}})^{${B("5")}}`,
-  chainFull: `(3^{${A("4")}})^{${B("5")}} = 3^{${A("4")} \\cdot ${B("5")}} = 3^{${B("5")} \\cdot ${A("4")}} = (3^{${B("5")}})^{${A("4")}}`,
+  chain: `(3^{${A("4")}})^{${B("5")}} = (3^{${B("5")}})^{${A("4")}}`,
   ownAlice: `3^{${A("4")}}`,
   ownBob: `3^{${B("5")}}`,
   finalAlice: `(3^{${B("5")}})^{${A("4")}}`,
@@ -30,8 +28,7 @@ const TEX = {
 } as const;
 
 type Part =
-  | "chain-start"
-  | "chain-full"
+  | "chain"
   | "head-alice"
   | "head-bob"
   | "own-alice"
@@ -44,13 +41,12 @@ type Part =
 
 /** Which parts are visible per step. This table is the whole behaviour of the slide. */
 const VISIBLE: Record<StepId, readonly Part[]> = {
-  intro: ["chain-start"],
-  equal: ["chain-full"],
-  heads: ["chain-full", "head-alice", "head-bob"],
-  alice: ["chain-full", "head-alice", "head-bob", "own-alice"],
-  bob: ["chain-full", "head-alice", "head-bob", "own-alice", "own-bob"],
+  intro: ["chain"],
+  heads: ["chain", "head-alice", "head-bob"],
+  alice: ["chain", "head-alice", "head-bob", "own-alice"],
+  bob: ["chain", "head-alice", "head-bob", "own-alice", "own-bob"],
   swap: [
-    "chain-full",
+    "chain",
     "head-alice",
     "head-bob",
     "own-alice",
@@ -59,7 +55,7 @@ const VISIBLE: Record<StepId, readonly Part[]> = {
     "recv-bob",
   ],
   result: [
-    "chain-full",
+    "chain",
     "head-alice",
     "head-bob",
     "own-alice",
@@ -105,10 +101,7 @@ export const commutative2Slide: SlideModule<StepId, Slot> = {
     );
 
     const chain = el("div", "commutative-2-chain");
-    chain.append(
-      formula("chain-start", TEX.chainStart),
-      formula("chain-full", TEX.chainFull),
-    );
+    chain.append(formula("chain", TEX.chain));
 
     return {
       render(step) {

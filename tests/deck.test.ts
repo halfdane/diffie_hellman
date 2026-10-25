@@ -427,28 +427,27 @@ describe("commutative-2 (slide 12)", () => {
     );
   }
 
-  it("sits directly after commutative-1 and has 7 states", () => {
+  it("sits directly after commutative-1 and has 6 states", () => {
     expect(idx("commutative-2")).toBe(idx("commutative-1") + 1);
-    expect(slides[idx("commutative-2")]?.stepIds.length).toBe(7);
+    expect(slides[idx("commutative-2")]?.stepIds.length).toBe(6);
   });
 
-  it("starts with the single formula and shows the chain at once (no 4*5 intermediate steps)", () => {
-    expect(shownAt(0)).toEqual(["chain-start"]);
-    expect(shownAt(1)).toEqual(["chain-full"]);
+  it("shows the equation at once and nothing moves between step 0 and 1", () => {
+    expect(shownAt(0)).toEqual(["chain"]);
+    expect(shownAt(1)).toEqual(["chain", "head-alice", "head-bob"].sort());
   });
 
   it("builds up Alice, Bob, then the exchange, then the result", () => {
-    expect(shownAt(2)).toEqual(["head-alice", "head-bob", "chain-full"].sort());
-    expect(shownAt(3)).toContain("own-alice");
-    expect(shownAt(3)).not.toContain("own-bob");
-    expect(shownAt(4)).toContain("own-bob");
-    expect(shownAt(5)).toEqual(
+    expect(shownAt(2)).toContain("own-alice");
+    expect(shownAt(2)).not.toContain("own-bob");
+    expect(shownAt(3)).toContain("own-bob");
+    expect(shownAt(4)).toEqual(
       expect.arrayContaining(["recv-alice", "recv-bob"]),
     );
-    expect(shownAt(6)).toEqual(
+    expect(shownAt(5)).toEqual(
       expect.arrayContaining(["final-alice", "final-equals", "final-bob"]),
     );
-    expect(shownAt(6)).not.toContain("recv-alice");
+    expect(shownAt(5)).not.toContain("recv-alice");
   });
 
   it("marks the flight from step 5 on, so nothing flies back in step 6", () => {
@@ -459,25 +458,25 @@ describe("commutative-2 (slide 12)", () => {
         .querySelector(".commutative-2-board")
         ?.getAttribute("data-flown");
     };
-    expect(flown(4)).toBe("false");
+    expect(flown(3)).toBe("false");
+    expect(flown(4)).toBe("true");
     expect(flown(5)).toBe("true");
-    expect(flown(6)).toBe("true");
   });
 
   it("is independent of history (A6)", () => {
     const host = document.createElement("div");
     const slide = slides[idx("commutative-2")]?.create(host);
-    slide?.render(6);
-    slide?.render(3);
+    slide?.render(5);
+    slide?.render(2);
     const a = [...host.querySelectorAll('[data-shown="true"]')].map(
       (n) => (n as HTMLElement).dataset.part,
     );
-    expect(a.sort()).toEqual(shownAt(3).sort());
+    expect(a.sort()).toEqual(shownAt(2).sort());
   });
 
   it("labels Alice and Bob in text", () => {
     const host = document.createElement("div");
-    slides[idx("commutative-2")]?.create(host).render(2);
+    slides[idx("commutative-2")]?.create(host).render(1);
     expect(host.textContent).toContain("ALICE (4)");
     expect(host.textContent).toContain("BOB (5)");
   });

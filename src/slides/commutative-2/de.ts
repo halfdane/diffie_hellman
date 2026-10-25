@@ -11,12 +11,7 @@ export const de: SlideText<StepId, Slot> = {
         headBob: "BOB (5)",
       },
       speak:
-        "Nur um mal zu zeigen dass das auch mit anderen Zahlen funktioniert.... Nein, jetzt schauen wir mal was die Kommutativität für eine Bedeutung im Schlüsselaustausch hat.",
-    },
-    equal: {
-      speak:
-        "da wir für die drei und die vier und die fünf den gleichen Beweisansatz wie eben durchspielen könnten, heißt dass, das dies hier alles gleich ist.",
-      cue: "Die Zwischenschritte 3^(4*5) und 3^(5*4) werden nicht einzeln gezeigt, die Kette erscheint auf einmal.",
+        "Nur um mal zu zeigen dass das auch mit anderen Zahlen funktioniert.... Nein, jetzt schauen wir mal was die Kommutativität für eine Bedeutung im Schlüsselaustausch hat.\n\nda wir für die drei und die vier und die fünf den gleichen Beweisansatz wie eben durchspielen könnten, heißt dass, das dies hier gleich ist.",
     },
     heads: {
       speak:
