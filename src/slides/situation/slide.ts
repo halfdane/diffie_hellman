@@ -1,5 +1,6 @@
 import type { SlideModule } from "../define";
 import { el } from "../dom";
+import "./slide.css";
 
 export const stepIds = [
   "intro",
@@ -47,12 +48,11 @@ export const situationSlide: SlideModule<StepId, Slot> = {
 
         if (step >= 2) {
           const figure = el("li", "situation-screenshot");
-          const placeholder = el("div", "situation-placeholder");
+          // Until the new screenshot exists, a visible box shows what will be there.
+          const alt = show("screenshot").screenshotAlt ?? "";
+          const placeholder = el("div", "situation-placeholder", alt);
           placeholder.setAttribute("role", "img");
-          placeholder.setAttribute(
-            "aria-label",
-            show("screenshot").screenshotAlt ?? "",
-          );
+          placeholder.setAttribute("aria-label", alt);
           figure.append(placeholder);
           list.append(figure);
         }
