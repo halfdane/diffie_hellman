@@ -39,6 +39,7 @@ Layout and pictures follow in later steps.
 | `--text-body` | 32 px | body text, bullets, formula lines |
 | `--text-lead` | 40 px | subheadings, the moving numbers on slide 2 |
 | `--text-h2` | 44 px | slide headings |
+| `--text-quote` | 44 px | the quote on slide 4 (author decision) |
 | `--text-h1` | 72 px | section and closing slides |
 | `--text-display` | 144 px | the big formula of slides 5, 9 and 13 (`--text-formula`) and the title of slide 1 |
 

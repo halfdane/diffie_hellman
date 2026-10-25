@@ -51,6 +51,7 @@
   --text-body: 32px;
   --text-lead: 40px;
   --text-h2: 44px;
+  --text-quote: 44px;
   --text-h1: 72px;
   --text-display: 144px;
   --text-formula: var(--text-display);
