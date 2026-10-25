@@ -24,7 +24,7 @@ Um den Workshop vernünftig durchführen zu können brauchst du:
 
 - Die Präsentation: 
   - https://halfdane.github.io/diffie_hellman/ 
-  - https://tinyurl.com/y6hxpvnv
+  - https://tinyurl.com/yyobmbo8
 - DH-Rechner: 
   - https://halfdane.github.io/diffie_hellman/calc.html
   - https://tinyurl.com/y4mua3o8
