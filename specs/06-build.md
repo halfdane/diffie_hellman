@@ -1,0 +1,75 @@
+# 06 Build, tooling and quality gates
+
+Status: draft, awaiting author review.
+
+## Stack
+
+- Language: TypeScript, strict mode. No UI framework.
+- Bundler and dev server: Vite. Output is a static `dist/` for GitHub Pages.
+- Package manager: pnpm, with a committed lockfile.
+- Maths rendering: KaTeX, bundled locally (no CDN).
+- Graphs:
+  - Slide 8 (exponential): own canvas or SVG code. Reason: discrete integer points, zoom and highlight lines. JSXGraph fits continuous functions.
+  - Slide 17 (elliptic): JSXGraph 1.x, bundled locally.
+- Lint and format: Biome.
+- Unit tests: Vitest.
+- Node: 22 (from `flake.nix`).
+
+## Test strategy
+
+- Pure logic first: navigation state machine, `modPow`, slide 8 functions, calculator, cipher.
+- DOM tests run in Vitest with a DOM stub (jsdom or happy-dom) where needed.
+- A real browser is the last resort. Use it only for what a DOM stub cannot show (real layout, canvas pixels, JSXGraph).
+- Browser tests are few smoke tests. They run in `task test`, not in `task check`.
+- No browser tests for logic that can run without one.
+
+## Tasks (ADR 0002)
+
+| Task | Content |
+|---|---|
+| `check` | install (skipped when unchanged), `biome check`, `tsc --noEmit` |
+| `test` | `check`, then Vitest, then browser smoke tests |
+| `dev` | Vite dev server |
+| `build` | Vite build into `dist/` |
+| `install` | `pnpm install --frozen-lockfile`, with `sources` and `generates` so it is skipped when nothing changed |
+
+- `test` runs `check` first as a sequential step.
+- Today `check` and `test` are empty placeholders in `Taskfile.yml`. They get filled when the project is scaffolded.
+
+## Environment
+
+- `flake.nix` provides `go-task`, `nodejs_22`, `pnpm`, `biome`, `typescript-language-server`.
+- `.envrc` contains `use flake`.
+- The flake provides the toolchain. Project dependencies come from `pnpm install`.
+- Browser test tooling is added to the flake only when the first browser test exists.
+
+## Repository layout (target)
+
+```
+specs/            specs, source of truth for behaviour
+notes/            walkthrough notes from the author (input for content)
+src/
+  deck/           navigation state machine, overview, hash, notes
+  slides/         one module per slide
+  content/de/     German content, one file per slide
+  math/           modPow, exponential functions, calculator, cipher
+  theme/          CSS, light and dark themes
+public/           local assets
+tests/
+```
+
+## CI and deploy
+
+- GitHub Actions run `task check` and `task test`, then deploy `dist/` to GitHub Pages.
+- CI config is not part of the first scaffold. The team owns it.
+
+## Branch and release
+
+- Work happens on `redesign`. `master` stays untouched until the work is done.
+- Then `redesign` replaces `master`.
+- Note: team ADR 0005 prefers trunk-based development. This private project deliberately deviates for the rewrite.
+
+## Open
+
+- Choice of DOM stub (jsdom or happy-dom).
+- Whether Playwright smoke tests are needed at all. Decide when the first case appears.
