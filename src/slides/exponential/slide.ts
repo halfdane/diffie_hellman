@@ -25,13 +25,15 @@ export const stepIds = [
   "power-mod",
   "probe-mod",
   "probe-mod-left",
+  "period",
 ] as const;
 export type StepId = (typeof stepIds)[number];
 export type Slot = "label";
 
 const WIDE = { maxX: 500, maxY: 100 };
+const SMALL = { maxX: 100, maxY: 100 };
 // Wide enough that the modular dots fill the plot like a starry sky and the period of 96 shows up.
-const SMALL = { maxX: 1000, maxY: 100 };
+const PERIOD = { maxX: 1000, maxY: 100 };
 const HOCKEY = { maxX: 5, maxY: 100000 };
 
 /** What the plot shows at each step. This table is the whole behaviour of the slide. */
@@ -46,8 +48,9 @@ const STATES: Record<StepId, PlotState> = {
   "probe-left": { fn: "power", view: HOCKEY, highlight: 3 },
   "zoom-in": { fn: "power", view: SMALL, highlight: null },
   "power-mod": { fn: "powerMod", view: SMALL, highlight: null },
-  "probe-mod": { fn: "powerMod", view: SMALL, highlight: 950 },
-  "probe-mod-left": { fn: "powerMod", view: SMALL, highlight: 50 },
+  "probe-mod": { fn: "powerMod", view: SMALL, highlight: 95 },
+  "probe-mod-left": { fn: "powerMod", view: SMALL, highlight: 5 },
+  period: { fn: "powerMod", view: PERIOD, highlight: null },
 };
 
 /** Logical drawing size and the size on the stage in px. */
@@ -56,7 +59,7 @@ const CSS_SIZE = 600;
 const DURATION_MS = 1400;
 /** Steps that glide longer. One key press starts the glide and it runs to the end by itself. */
 const DURATION_BY_STEP: Partial<Record<StepId, number>> = {
-  "probe-mod-left": 7000,
+  "probe-mod-left": 5000,
 };
 const DOT = 4;
 

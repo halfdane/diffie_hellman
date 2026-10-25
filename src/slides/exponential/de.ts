@@ -53,5 +53,9 @@ export const de: SlideText<StepId, Slot> = {
         "Das bedeutet eben, dass es ganz und gar nicht einfach ist zu erraten welcher wert aus der Funktion herauskommt. Nicht mal für Computer.",
       cue: "Offen (G17): Die frühere Aussage, Diffie und Hellman hätten bewiesen, dass das die Entropie maximiert, ist vorläufig entfernt. Neu formulieren oder weglassen.",
     },
+    period: {
+      speak:
+        "zumindest so lange wir uns auf den Bereich bis zur modulo-Zahl, also 97, beschränken. Außerhalb wiederholt sich dieses Chaos, und es entstehen wieder Muster. Das ist der Grund, warum der Modulo-Teil gerne sehr, sehr groß sein soll",
+    },
   },
 };
