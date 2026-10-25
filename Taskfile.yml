@@ -1,14 +1,39 @@
 version: "3"
 
 # Quality gates follow ADR 0002: `check` is fast, `test` is the full suite and runs `check` first.
-# Both are empty until the TypeScript project is scaffolded (see specs/06-build.md).
 
 tasks:
+  install:
+    desc: Install project dependencies (skipped when unchanged)
+    sources:
+      - package.json
+      - pnpm-lock.yaml
+    generates:
+      - node_modules/.modules.yaml
+    cmds:
+      - pnpm install --frozen-lockfile
+
   check:
     desc: Fast quality checks (format, lint, typecheck)
-    cmds: []
+    cmds:
+      - task: install
+      - pnpm lint
+      - pnpm typecheck
 
   test:
     desc: Full test suite (runs check first)
     cmds:
       - task: check
+      - pnpm test
+
+  dev:
+    desc: Dev server
+    cmds:
+      - task: install
+      - pnpm dev
+
+  build:
+    desc: Static build into dist/
+    cmds:
+      - task: install
+      - pnpm build
