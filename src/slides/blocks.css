@@ -6,10 +6,6 @@
   font-variant-numeric: lining-nums;
 }
 
-.formula-var {
-  font-style: italic;
-}
-
 .formula-set {
   font-weight: 700;
 }
@@ -53,4 +49,19 @@
   justify-content: center;
   height: 100%;
   font-size: var(--text-formula);
+}
+
+/* The title slide: the heading in the display size, centred like the big formula. */
+.deck-slide:has(> .heading-display),
+.deck-thumb-inner:has(> .heading-display) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deck-slide h1.heading-display {
+  margin: 0;
+  font-size: var(--text-display);
+  line-height: 1.05;
+  text-align: center;
 }

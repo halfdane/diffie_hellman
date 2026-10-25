@@ -4,7 +4,7 @@
  *   g^a         exponent: a number, a letter run, or a {group}
  *   ZZ_{/11}    subscript; ZZ is the set of integers
  *   8 * 8       * is the centred multiplication dot
- *   mod         stays upright, single letters are set in italics (maths style)
+ *   mod         an operator word; letters are set upright, like the text (author decision)
  *   [a:4] [b:5] the two parties (accent A and B), for example Alice and Bob
  *
  * Everything else is text. Broken markup never throws: it falls back to text.
@@ -13,7 +13,6 @@ import "./blocks.css";
 
 type Node =
   | { kind: "text"; value: string }
-  | { kind: "var"; value: string }
   | { kind: "op"; value: string }
   | { kind: "set"; value: string }
   | { kind: "sup" | "sub"; children: Node[] }
@@ -42,12 +41,7 @@ function parse(src: string): Node[] {
 
   function words(run: string): Node[] {
     if (OPERATOR_WORDS.has(run)) return [{ kind: "op", value: run }];
-    const out: Node[] = [];
-    for (const part of run.match(/[A-Za-z]+|[0-9]+/g) ?? []) {
-      if (/^[0-9]/.test(part)) out.push({ kind: "text", value: part });
-      else for (const ch of part) out.push({ kind: "var", value: ch });
-    }
-    return out;
+    return [{ kind: "text", value: run }];
   }
 
   function seq(end?: string): Node[] {
@@ -106,12 +100,6 @@ function toDom(nodes: Node[]): globalThis.Node[] {
     switch (n.kind) {
       case "text":
         return document.createTextNode(n.value);
-      case "var": {
-        const i = document.createElement("i");
-        i.className = "formula-var";
-        i.textContent = n.value;
-        return i;
-      }
       case "op":
       case "set": {
         const s = document.createElement("span");
@@ -143,7 +131,6 @@ function speak(nodes: Node[]): string {
           return n.value
             .replaceAll("\u00b7", ` ${SPOKEN.times} `)
             .replaceAll("=", ` ${SPOKEN.equals} `);
-        case "var":
         case "op":
         case "set":
           return n.value;

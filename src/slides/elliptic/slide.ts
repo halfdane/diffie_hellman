@@ -29,8 +29,6 @@ export type Slot =
   | "sliderA"
   | "sliderB"
   | "plotLabel"
-  | "meFirst"
-  | "youFirst"
   | "modLabel";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -170,7 +168,6 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
   stepIds,
   create(host, text) {
     const show = text.steps.curve.show ?? {};
-    const end = text.steps.commute.show ?? {};
     const fixed = fixedSetting();
     const fixedParam = startParam(fixed.curve, fixed.start);
 
@@ -200,13 +197,6 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
     const modAll = modPoints(modCurve);
     const modStart = fixed.mod;
     const modJumps = modChain(modCurve, modStart, MAX_MOD_JUMPS);
-
-    const legend = el("div", "elliptic-legend");
-    legend.append(
-      el("p", "elliptic-legend-line", end.meFirst ?? ""),
-      el("p", "elliptic-legend-line", end.youFirst ?? ""),
-    );
-    plot.append(legend);
 
     const controls = el("div", "elliptic-controls");
     const slider = (key: "a" | "b", name: string): HTMLLabelElement => {
@@ -254,7 +244,6 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
       // The formula belongs to the sliders: both go when the curve becomes fixed.
       controls.hidden = !s.sliders;
       equation.hidden = !s.sliders;
-      legend.dataset.shown = String(s.commute);
 
       if (s.start) {
         const start = pointAt(c, u);

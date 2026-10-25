@@ -50,9 +50,15 @@ function contrast(a: string, b: string): number {
   return (x + 0.05) / (y + 0.05);
 }
 
-const colourTokens = Object.keys(raw).filter((k) =>
-  /light-dark|^var\(/.test(raw[k] ?? ""),
-);
+/** A token is a colour if it is light-dark(), or an alias that ends in one. */
+function isColour(name: string, depth = 0): boolean {
+  const v = raw[name] ?? "";
+  if (/^light-dark\(/.test(v)) return true;
+  const alias = /^var\((--[\w-]+)\)$/.exec(v);
+  return alias !== null && depth < 5 && isColour(alias[1] as string, depth + 1);
+}
+
+const colourTokens = Object.keys(raw).filter((k) => isColour(k));
 
 /** [foreground, background, minimum]. 7 for text, 4.5 for coloured text, 3 for graphics. */
 const PAIRS: [string, string, number][] = [
@@ -106,6 +112,7 @@ describe("design tokens", () => {
       "--text-h2",
       "--text-h1",
       "--text-formula",
+      "--text-display",
       "--leading",
     ]) {
       expect(raw[name], name).toBeTruthy();

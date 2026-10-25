@@ -1,12 +1,17 @@
 import type { SlideModule } from "./define";
 import { el } from "./dom";
+import "./blocks.css";
 
 export type HeadingStepId = "main";
 export type HeadingSlot = "heading";
 
-/** A slide with one big heading and one state (title, section and closing slides). */
+/**
+ * A slide with one big heading and one state (title, section and closing slides).
+ * `display` sets the heading in the display size, like the big formula (title slide).
+ */
 export function headingSlide(
   id: string,
+  options: { display?: boolean } = {},
 ): SlideModule<HeadingStepId, HeadingSlot> {
   return {
     id,
@@ -14,8 +19,9 @@ export function headingSlide(
     create(host, text) {
       return {
         render() {
+          const heading = text.steps.main.show?.heading ?? text.title;
           host.replaceChildren(
-            el("h1", "", text.steps.main.show?.heading ?? text.title),
+            el("h1", options.display ? "heading-display" : "", heading),
           );
         },
         dispose() {

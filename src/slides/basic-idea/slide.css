@@ -1,0 +1,30 @@
+/* Slide 4. Every class starts with `basic-idea-`. A quote like the original deck:
+   a bar on the left, the points appear one by one, the author line stays at the bottom. */
+.basic-idea-quote {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 520px;
+  margin: 24px 0 0;
+  padding: 8px 0 8px 64px;
+  border-left: 6px solid var(--line);
+  font-style: italic;
+}
+
+.basic-idea-quote ol {
+  margin: 0.3em 0 0;
+  padding-left: 1.6em;
+}
+
+.basic-idea-quote li {
+  margin-bottom: 0.4em;
+}
+
+/* Pinned to the bottom, so it never moves when a point appears. */
+.basic-idea-cite {
+  margin: auto 0 0;
+  font-size: var(--text-small);
+  font-style: normal;
+  font-weight: 700;
+  color: var(--text-muted);
+}

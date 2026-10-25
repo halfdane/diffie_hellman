@@ -39,14 +39,9 @@ describe("formula markup", () => {
     expect(html("8 * 8 * 8").textContent).toBe("8 · 8 · 8");
   });
 
-  it("sets single letters in italics, keeps mod upright, keeps digits and signs", () => {
+  it("sets letters upright like the text, keeps mod as an operator word", () => {
     const f = html("f(x) = 17 + ax mod 97");
-    expect([...f.querySelectorAll("i")].map((i) => i.textContent)).toEqual([
-      "f",
-      "x",
-      "a",
-      "x",
-    ]);
+    expect(f.querySelector("i, em")).toBeNull();
     expect(f.textContent).toBe("f(x) = 17 + ax mod 97");
     expect(f.querySelector(".formula-op")?.textContent).toBe("mod");
   });

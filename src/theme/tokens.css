@@ -52,7 +52,8 @@
   --text-lead: 40px;
   --text-h2: 44px;
   --text-h1: 72px;
-  --text-formula: 96px;
+  --text-display: 144px;
+  --text-formula: var(--text-display);
 }
 
 :root[data-theme="light"] {

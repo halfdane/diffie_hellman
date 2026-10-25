@@ -158,21 +158,6 @@
   font-size: var(--text-body);
 }
 
-.elliptic-legend {
-  position: absolute;
-  top: 0;
-  right: -150px;
-  font-size: var(--text-small);
-}
-
-.elliptic-legend[data-shown="false"] {
-  visibility: hidden;
-}
-
-.elliptic-legend-line {
-  margin: 0;
-}
-
 .elliptic-controls {
   position: absolute;
   left: 0;

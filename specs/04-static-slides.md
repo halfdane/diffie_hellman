@@ -57,7 +57,8 @@ All 20 slides exist. The animated slides have their own specs: 2 (`08-intro.md`)
 ## Decisions applied
 
 - Slide 3: the Wireshark screenshot is a placeholder box with an accessible label until a new, neutral screenshot exists (G20).
-- Slide 4: spelling "Hellman". The word "Trapdoor" is not used.
+- Slide 4: spelling "Hellman". The word "Trapdoor" is not used. The quote looks like the original deck: a bar on the left, italic text, the two points appear one by one, and the author line stays at the bottom (it never moves).
+- Slide 1: the title is set in the display size (144 px) and centred.
 - Slide 5, 9, 13: three slides, one block. Titles in the overview differ: "Die Formel", "Die Formel (Einwegfunktion)", "Die Formel (gemeinsamer Schlüssel)". These titles are new and can be changed.
 - Slide 9 carries the sentence that leads into slide 10 ("Nachdem wir uns mit dem modulo-Teil ... beschäftigt haben").
 - Slide 11: lines use bracketed powers, `(8^2)^4` and `(8^4)^2`, instead of the old `8^{2^4}`. Reason: the old form reads as 8^(2^4). Author said the old form is acceptable. Revert in `de.ts` if the old look is wanted.

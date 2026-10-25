@@ -31,7 +31,7 @@ Layout and pictures follow in later steps.
 
 - Font: Atkinson Hyperlegible Next (OFL), bundled locally (`@fontsource-variable/atkinson-hyperlegible-next`), with italics. Chosen for legibility: clear 0/O and 1/l/I, which matters because participants read numbers aloud and type them. The zero is slashed.
 - Formulas are set in the text font, not with KaTeX (author decision: the contrast to the text was too strong). See "Formula markup" below.
-- Type scale in stage pixels (the stage is 1280 x 720 and scaled as a whole):
+- Type scale in stage pixels (the stage is 1280 x 720 and scaled as a whole). The sizes follow the classic typographic scale (24, 32, 40, 44, 72, 144 = 2 x 72), so 144 rather than 150:
 
 | Token | Size | Use |
 |---|---|---|
@@ -39,8 +39,8 @@ Layout and pictures follow in later steps.
 | `--text-body` | 32 px | body text, bullets, formula lines |
 | `--text-lead` | 40 px | subheadings, the moving numbers on slide 2 |
 | `--text-h2` | 44 px | slide headings |
-| `--text-h1` | 72 px | title slides |
-| `--text-formula` | 96 px | the big formula of slides 5, 9 and 13 (author: may grow further) |
+| `--text-h1` | 72 px | section and closing slides |
+| `--text-display` | 144 px | the big formula of slides 5, 9 and 13 (`--text-formula`) and the title of slide 1 |
 
 - Line height `--leading` 1.35, headings 1.15.
 - Slide headings and lists are styled once in `src/theme/base.css` (`.deck-slide h1`, `h2`, `h3`, lists). Slides do not set their own sizes.
@@ -55,7 +55,7 @@ The formulas of this workshop are simple, so a small markup in the text files re
 | `g^a`, `2^10`, `3^{4 * 5}` | exponent: a letter run, a number, or a `{group}` |
 | `ZZ_{/11}` | subscript; `ZZ` is a bold Z (the font has no double-struck Z) |
 | `8 * 8` | centred multiplication dot |
-| `mod` | upright; other single letters are set in italics (maths style) |
+| `mod` | an operator word. All letters are upright, like the text (author decision: no italics in formulas) |
 | `[a:4]`, `[b:5]` | the two parties, in accent A and B |
 | `->` | stays as typed for now (the font has no arrow, author decision) |
 
@@ -86,6 +86,5 @@ The formulas of this workshop are simple, so a small markup in the text files re
 
 ## Open (layout phase)
 
-- Slide 17: the legend overlaps the plot.
 - Title and section slides: the heading sits at the top left.
 - Slide 8: dot size.

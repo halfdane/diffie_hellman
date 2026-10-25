@@ -106,7 +106,7 @@ describe("every slide (invariants)", () => {
   });
 
   it("marks the host with data-slide and prefixes every class (slide id or shared block)", () => {
-    const shared = ["reveal", "formula"];
+    const shared = ["reveal", "formula", "heading"];
     for (const def of slides) {
       const host = document.createElement("div");
       const slide = def.create(host);
@@ -399,6 +399,15 @@ describe("slide behaviour", () => {
     const first = flown.indexOf(true);
     expect(first).toBeGreaterThan(-1);
     for (let s = first; s < flown.length; s++) expect(flown[s]).toBe(true);
+  });
+
+  it("basic-idea: the author line is the last element of the quote in every step", () => {
+    const def = slides[idx("basic-idea")];
+    if (!def) return;
+    for (let s = 0; s < stepCountOf(def); s++) {
+      const quote = mountSlide(def.id, s).querySelector("blockquote");
+      expect(quote?.lastElementChild?.tagName).toBe("CITE");
+    }
   });
 
   it("reveal slides show at most one more formula line per step", () => {
