@@ -9,6 +9,8 @@ import { commutative1Slide } from "./commutative-1/slide";
 import { de as commutative2De } from "./commutative-2/de";
 import { commutative2Slide } from "./commutative-2/slide";
 import { resolve } from "./define";
+import { de as ellipticDe } from "./elliptic/de";
+import { ellipticSlide } from "./elliptic/slide";
 import { de as ellipticTitleDe } from "./elliptic-title/de";
 import { ellipticTitleSlide } from "./elliptic-title/slide";
 import { de as exponentialDe } from "./exponential/de";
@@ -42,7 +44,6 @@ import { titleSlide } from "./title/slide";
 
 /**
  * The fixed slide order, written by hand (see notes/slides.md for the full 20).
- * Still missing, to be inserted at their place: 17 elliptic.
  */
 export function buildSlides(lang: Lang = "de"): SlideDef[] {
   return [
@@ -62,7 +63,7 @@ export function buildSlides(lang: Lang = "de"): SlideDef[] {
     resolve(calculatorSlide, { de: calculatorDe }, lang), // 14
     resolve(selfdoSlide, { de: selfdoDe }, lang), // 15
     resolve(ellipticTitleSlide, { de: ellipticTitleDe }, lang), // 16
-    // 17 elliptic (animation, missing)
+    resolve(ellipticSlide, { de: ellipticDe }, lang), // 17
     resolve(thanksSlide, { de: thanksDe }, lang), // 18
     resolve(questionsSlide, { de: questionsDe }, lang), // 19
     resolve(referencesSlide, { de: referencesDe }, lang), // 20

@@ -60,6 +60,14 @@ export class Deck {
 
   private onKey = (e: KeyboardEvent): void => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    // A focused form control (for example a slider reached with Tab) keeps its own keys.
+    const target = e.target;
+    if (
+      target instanceof Element &&
+      target.closest("input, textarea, select, [contenteditable]")
+    ) {
+      return;
+    }
     const action = actionForKey(e.key);
     if (!action) return;
     e.preventDefault();

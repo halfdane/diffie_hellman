@@ -166,6 +166,17 @@ describe("keyboard", () => {
     expect(location.hash).toBe("#1.0");
   });
 
+  it("leaves keys to a focused form control (for example a slider)", () => {
+    const input = document.createElement("input");
+    input.type = "range";
+    root.append(input);
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+    );
+    expect(location.hash).toBe("#1.0");
+    input.remove();
+  });
+
   it("never throws on a long random walk through the whole deck", () => {
     const keys = [
       "ArrowRight",

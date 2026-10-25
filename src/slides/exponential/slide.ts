@@ -1,3 +1,4 @@
+import { reducedMotion } from "../anim";
 import { sharpCanvas, themeColor } from "../canvas";
 import type { SlideModule } from "../define";
 import { el, math } from "../dom";
@@ -112,10 +113,6 @@ function draw(
     ctx.setLineDash([]);
   }
 }
-
-const reducedMotion = (): boolean =>
-  typeof matchMedia === "function" &&
-  matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Slide 8: graphs of six functions. Zoom and probe lines animate between steps. */
 export const exponentialSlide: SlideModule<StepId, Slot> = {

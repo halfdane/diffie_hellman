@@ -70,6 +70,9 @@ interface SlideModule<Id extends string, Slot extends string> {
 
 - `stepCount = stepIds.length`. The slide module is the only source of the step count.
 - `render` is idempotent.
+- `render` is pure in the step and in the slide's own inputs (for example sliders or a dragged point on slide 17). Inputs start at fixed defaults in every new instance.
+- An animation may play on a forward step to the next step. Jumps and backward moves snap.
+- Keys pressed inside a focused form control are left to that control and do not navigate.
 - `dispose` runs when the slide is left. Re-entry builds a fresh instance.
 - Canvas slides (2, 8) and the JSXGraph slide (17) use `render(step)` as well.
 - For canvas slides, an animation may play on a step change. The end state equals `render(step)` drawn from scratch.

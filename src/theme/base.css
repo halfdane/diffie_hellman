@@ -9,6 +9,9 @@
   --plot-dot: #0072b2;
   --plot-probe: #d55e00;
   --plot-axis: #777777;
+  --plot-curve: #222222;
+  --mark-a: #0072b2;
+  --mark-b: #d55e00;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -16,6 +19,9 @@
     --plot-dot: #56b4e9;
     --plot-probe: #e69f00;
     --plot-axis: #aaaaaa;
+    --plot-curve: #eeeeee;
+    --mark-a: #56b4e9;
+    --mark-b: #e69f00;
   }
 }
 
