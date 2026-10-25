@@ -60,11 +60,10 @@
 }
 
 .elliptic-mod-label {
-  fill: CanvasText;
-  stroke: Canvas;
+  fill: var(--text);
+  stroke: var(--bg);
   stroke-width: 1px;
   paint-order: stroke;
-  font-size: 5px;
   font-weight: 700;
 }
 
@@ -110,7 +109,7 @@
 }
 
 .elliptic-hit {
-  fill: Canvas;
+  fill: var(--bg);
   stroke: var(--plot-curve);
   stroke-width: 0.03;
 }
@@ -129,11 +128,10 @@
 }
 
 .elliptic-label {
-  fill: CanvasText;
-  stroke: Canvas;
+  fill: var(--text);
+  stroke: var(--bg);
   stroke-width: 0.1px;
   paint-order: stroke;
-  font-size: 0.45px;
   font-weight: 700;
 }
 
@@ -157,14 +155,14 @@
   top: 0;
   left: 0;
   margin: 0;
-  font-size: 1.3rem;
+  font-size: var(--text-body);
 }
 
 .elliptic-legend {
   position: absolute;
   top: 0;
   right: -150px;
-  font-size: 1.1rem;
+  font-size: var(--text-small);
 }
 
 .elliptic-legend[data-shown="false"] {
@@ -192,7 +190,7 @@
   align-items: center;
   gap: 8px;
   font-style: italic;
-  font-size: 1.3rem;
+  font-size: var(--text-body);
 }
 
 @media (prefers-reduced-motion: reduce) {

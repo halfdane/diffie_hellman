@@ -18,13 +18,13 @@
   justify-content: center;
   box-sizing: border-box;
   border-radius: 50%;
-  font-size: 1.6rem;
+  font-size: var(--text-body);
 }
 
 /* Border, weight and background together: the highlight never relies on colour alone. */
 .modulo-clock-mod[aria-current="true"] {
   font-weight: 700;
-  border: 4px solid CanvasText;
-  background: Mark;
-  color: MarkText;
+  border: 4px solid var(--text);
+  background: var(--accent-a);
+  color: var(--bg);
 }

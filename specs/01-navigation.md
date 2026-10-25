@@ -29,7 +29,7 @@ Status: approved.
 
 - The hash holds `#<slide>.<step>`, one-based slide, zero-based step. Example: `#7.3`.
 - A reload restores the position.
-- An invalid hash falls back to `#1.0`. A step beyond `stepCount-1` is clamped.
+- An invalid hash falls back to `#1.0`. A step beyond `stepCount-1` is clamped, and the URL is rewritten to the position shown.
 - Browser back and forward follow the hash.
 
 ## Overview
@@ -51,6 +51,7 @@ Status: approved.
 | Home, End | first and last slide |
 | m | overview |
 | n | cycle notes mode (below, window, off) |
+| t | switch between light and dark theme |
 | Escape | close overview |
 
 ## Slide contract

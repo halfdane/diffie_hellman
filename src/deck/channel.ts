@@ -1,10 +1,12 @@
 import type { Action } from "./keys";
+import type { Theme } from "./theme";
 
 /** Messages between the audience window and the notes window. */
 export type DeckMessage =
   | { type: "pos"; slide: number; step: number }
   | { type: "hello" }
   | { type: "action"; action: Action }
+  | { type: "theme"; theme: Theme }
   | { type: "bye" };
 
 export interface Channel {

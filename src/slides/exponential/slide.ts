@@ -1,3 +1,4 @@
+import { onThemeChange } from "../../deck/theme";
 import { reducedMotion } from "../anim";
 import { sharpCanvas, themeColor } from "../canvas";
 import type { SlideModule } from "../define";
@@ -146,11 +147,17 @@ export const exponentialSlide: SlideModule<StepId, Slot> = {
       return "";
     };
 
-    const colors = (): Colors => ({
-      dot: themeColor(canvas, "--plot-dot", "#0072b2"),
-      probe: themeColor(canvas, "--plot-probe", "#d55e00"),
-      axis: themeColor(canvas, "--plot-axis", "#777777"),
+    // Resolved once and again on every theme change, not on every frame.
+    const resolve = (): Colors => ({
+      dot: themeColor(canvas, "--plot-dot", "CanvasText"),
+      probe: themeColor(canvas, "--plot-probe", "CanvasText"),
+      axis: themeColor(canvas, "--plot-axis", "GrayText"),
     });
+    let palette: Colors | null = null;
+    const colors = (): Colors => {
+      palette ??= resolve();
+      return palette;
+    };
 
     let ratio = 1;
     let last: PlotState | null = null;
@@ -163,6 +170,11 @@ export const exponentialSlide: SlideModule<StepId, Slot> = {
       if (last) paint(last);
     });
     ratio = sharp.ratio();
+
+    const stopTheme = onThemeChange(() => {
+      palette = null;
+      if (last) paint(last);
+    });
 
     return {
       render(step) {
@@ -197,6 +209,7 @@ export const exponentialSlide: SlideModule<StepId, Slot> = {
       dispose() {
         cancelAnimationFrame(frame);
         sharp.dispose();
+        stopTheme();
         shown = null;
         host.replaceChildren();
       },

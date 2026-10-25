@@ -13,9 +13,10 @@ export const stepIds = [
 export type StepId = (typeof stepIds)[number];
 export type Slot = "heading" | "headAlice" | "headBob";
 
-// Okabe-Ito blue and orange. Safe for red-green colour blindness. The people are also labelled by text and column.
-const A = (tex: string) => `\\textcolor{#0072B2}{${tex}}`;
-const B = (tex: string) => `\\textcolor{#D55E00}{${tex}}`;
+// Alice and Bob take their colours from the theme (accent A and B, see slide.css).
+// They are also labelled by text and by column, so colour is not the only cue.
+const A = (tex: string) => `\\htmlClass{commutative-2-alice}{${tex}}`;
+const B = (tex: string) => `\\htmlClass{commutative-2-bob}{${tex}}`;
 
 /** Language-neutral maths. Alice's secret is 4, Bob's secret is 5, the base is 3. */
 const TEX = {

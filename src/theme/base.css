@@ -1,11 +1,15 @@
-/* Minimal structural CSS of the deck. Theme and design come later (see specs/00-goals.md, G24). */
+/* Base CSS of the deck: stage, slide typography, notes and overview. See specs/11-design.md. */
 @import "./tokens.css";
 
 html,
 body {
   margin: 0;
   height: 100%;
-  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
 }
 
 #app {
@@ -24,12 +28,61 @@ body {
   transform-origin: top left;
 }
 
+/* Slide typography. Slides use these elements and the type tokens, never their own sizes. */
 .deck-slide {
   box-sizing: border-box;
   height: 100%;
   padding: 48px 64px;
+  font-size: var(--text-body);
+  line-height: var(--leading);
 }
 
+.deck-slide h1,
+.deck-slide h2,
+.deck-slide h3 {
+  margin: 0 0 0.4em;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.deck-slide h1 {
+  font-size: var(--text-h1);
+  font-weight: 700;
+}
+
+.deck-slide h2 {
+  font-size: var(--text-h2);
+  font-weight: 700;
+}
+
+.deck-slide h3 {
+  font-size: var(--text-lead);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.deck-slide p,
+.deck-slide ul,
+.deck-slide ol,
+.deck-slide blockquote {
+  margin: 0 0 0.5em;
+}
+
+.deck-slide li {
+  margin-bottom: 0.3em;
+}
+
+.deck-slide ul,
+.deck-slide ol {
+  padding-left: 1.2em;
+}
+
+.deck-slide li::marker {
+  color: var(--text-muted);
+}
+
+/* Notes below the slide: outside the stage, so sizes are screen pixels. */
 [data-notes] {
   position: fixed;
   left: 0;
@@ -38,8 +91,10 @@ body {
   max-height: 30%;
   overflow: auto;
   padding: 12px 24px;
-  background: color-mix(in srgb, Canvas 92%, CanvasText);
-  font-size: 1rem;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  font-size: 1.1rem;
+  line-height: 1.45;
 }
 
 .deck-overview {
@@ -50,7 +105,7 @@ body {
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 16px;
   padding: 24px;
-  background: Canvas;
+  background: var(--bg);
 }
 
 .deck-overview-cell {
@@ -58,11 +113,18 @@ body {
   flex-direction: column;
   gap: 6px;
   padding: 6px;
-  border: 1px solid GrayText;
-  background: Canvas;
-  color: CanvasText;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+.deck-overview-cell:focus-visible {
+  outline: 3px solid var(--accent-a);
+  outline-offset: 2px;
 }
 
 .deck-thumb {
@@ -71,8 +133,10 @@ body {
   overflow: hidden;
   position: relative;
   pointer-events: none;
+  background: var(--bg);
 }
 
+/* The thumbnail also has the class deck-slide, so it looks exactly like the slide. */
 .deck-thumb-inner {
   width: var(--stage-w);
   height: var(--stage-h);
@@ -96,11 +160,12 @@ body {
 
 .deck-note-cue {
   font-style: italic;
+  color: var(--text-muted);
 }
 
 .deck-note-aside {
   font-size: 0.9em;
-  opacity: 0.85;
+  color: var(--text-muted);
 }
 
 .deck-note-blocked {
@@ -115,8 +180,8 @@ body {
   max-width: 900px;
   margin: 0 auto;
   padding: 16px 24px;
-  font-size: 1.25rem;
-  line-height: 1.45;
+  font-size: 1.3rem;
+  line-height: 1.5;
 }
 
 .deck-notes-head {
@@ -133,15 +198,21 @@ body {
   font-size: 1.6rem;
 }
 
+.deck-notes-restart {
+  font: inherit;
+  font-size: 0.8em;
+}
+
 .deck-notes-label {
   font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  color: var(--text-muted);
   margin: 1.2em 0 0.4em;
 }
 
 .deck-notes-next {
-  opacity: 0.65;
-  border-top: 1px solid GrayText;
+  color: var(--text-muted);
+  border-top: 1px solid var(--line);
   margin-top: 1em;
 }

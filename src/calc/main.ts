@@ -1,3 +1,5 @@
+import "@fontsource-variable/atkinson-hyperlegible-next";
+import "@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css";
 import "../theme/tokens.css";
 import "./calc.css";
 import { de } from "./de";

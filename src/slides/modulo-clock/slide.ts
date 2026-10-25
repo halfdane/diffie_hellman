@@ -20,8 +20,9 @@ export const stepIds = [
 export type StepId = (typeof stepIds)[number];
 export type Slot = "heading" | "subheading" | "center";
 
-const SIZE = 560;
-const RADIUS = 220;
+// Fits under the two headings at the type scale of the deck (624 px content height).
+const SIZE = 470;
+const RADIUS = 185;
 const ITEM = 64;
 
 /** Slide 7: the residues mod 11 on a clock. One residue is highlighted per step. */

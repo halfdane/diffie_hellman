@@ -67,7 +67,7 @@
   left: var(--intro-actor);
   right: var(--intro-actor);
   top: var(--intro-line-y);
-  border-top: 4px solid CanvasText;
+  border-top: 4px solid var(--text);
 }
 
 .intro-tap {
@@ -76,14 +76,14 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: CanvasText;
+  background: var(--text);
 }
 
 .intro-tapline {
   left: calc(50% - 2px);
   top: var(--intro-line-y);
   height: 160px;
-  border-left: 4px dashed CanvasText;
+  border-left: 4px dashed var(--text);
 }
 
 /* code books */
@@ -106,7 +106,7 @@
   top: calc(var(--intro-line-y) - 66px);
   text-align: center;
   white-space: nowrap;
-  font-size: 40px;
+  font-size: var(--text-lead);
   font-variant-numeric: tabular-nums;
 }
 

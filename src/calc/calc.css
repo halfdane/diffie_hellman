@@ -1,7 +1,9 @@
 /* Calculator page. Every class starts with `calc`. Plain on purpose: the design comes later. */
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
   line-height: 1.4;
 }
 
@@ -13,7 +15,7 @@ body {
 }
 
 .calc-group {
-  border: 2px solid GrayText;
+  border: 2px solid var(--line);
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 20px;
@@ -82,7 +84,7 @@ body {
 }
 
 .calc-input:read-only {
-  background: color-mix(in srgb, Canvas 70%, transparent);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
 }
 
 .calc-dice {

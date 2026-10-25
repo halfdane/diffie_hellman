@@ -1,4 +1,5 @@
 import katex from "katex";
+import "./blocks.css";
 
 export function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -16,6 +17,9 @@ export function math(tex: string, className: string): HTMLElement {
   div.innerHTML = katex.renderToString(tex, {
     displayMode: true,
     throwOnError: false,
+    // \htmlClass lets a formula take colours from the theme (for example Alice and Bob).
+    // Only this command is trusted. The formulas are our own text, never user input.
+    trust: (context) => context.command === "\\htmlClass",
   });
   return div;
 }

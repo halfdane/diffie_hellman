@@ -1,0 +1,16 @@
+/* Slide 15. Every class starts with `selfdo-`. Two forms side by side, as the two partners. */
+.selfdo-forms {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  height: 540px;
+}
+
+.selfdo-form {
+  height: 100%;
+  width: auto;
+  max-width: 48%;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}

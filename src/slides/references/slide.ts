@@ -1,5 +1,6 @@
 import type { SlideModule } from "../define";
 import { el } from "../dom";
+import "./slide.css";
 
 export const stepIds = ["main"] as const;
 export type StepId = (typeof stepIds)[number];
@@ -51,7 +52,7 @@ export const referencesSlide: SlideModule<StepId, Slot> = {
     return {
       render() {
         const show = text.steps.main.show ?? {};
-        const list = el("ul");
+        const list = el("ul", "references-list");
         for (const group of groups) {
           const item = el("li", "", show[group.slot] ?? "");
           const sub = el("ul");

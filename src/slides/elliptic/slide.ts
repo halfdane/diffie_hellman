@@ -80,6 +80,7 @@ function jumpLine(from: Pt, to: Pt): SVGElement[] {
 
 function label(p: Pt, n: number): SVGTextElement {
   const t = svg("text", "elliptic-label", {
+    "font-size": 0.45,
     x: fmt(sx(p) + 0.18),
     y: fmt(sy(p) - 0.18),
   });
@@ -120,6 +121,7 @@ function modArrow(from: ModPt, to: ModPt, old: boolean): SVGElement[] {
 
 function modLabel(p: ModPt, n: number): SVGTextElement {
   const t = svg("text", "elliptic-mod-label", {
+    "font-size": 5,
     x: fmt(mx(p) + 2),
     y: fmt(my(p) - 2),
   });

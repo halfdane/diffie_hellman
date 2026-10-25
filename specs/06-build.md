@@ -90,6 +90,7 @@ tests/
 - State is expressed with attributes (`aria-current`, `data-*`), not with generic state classes like `highlight`.
 - A test checks that every class a slide renders has an allowed prefix. KaTeX markup is exempt.
 - Themes (light, dark) restyle slides through these stable class names and `data-slide`. CSS Modules are not used for that reason.
+- Colours and font sizes come from design tokens only (see `11-design.md`). Tests enforce it.
 
 ## Stage and scaling
 

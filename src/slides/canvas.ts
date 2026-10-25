@@ -21,14 +21,24 @@ function currentStageScale(): number {
   return Number.isFinite(n) && n > 0 ? n : 1;
 }
 
-/** Reads a theme variable (for example `--plot-dot`) as seen by an element. Falls back when unset. */
+/**
+ * Resolves a colour token (for example `--plot-dot`) to a colour a canvas accepts.
+ * Tokens use light-dark(), which only resolves when applied to a property, so a hidden probe
+ * element takes the colour and the computed `color` is read back.
+ */
 export function themeColor(
   el: Element,
   name: string,
   fallback: string,
 ): string {
-  const v = getComputedStyle(el).getPropertyValue(name).trim();
-  return v || fallback;
+  const host = el.parentElement ?? document.body;
+  const probe = document.createElement("span");
+  probe.style.display = "none";
+  probe.style.color = `var(${name}, ${fallback})`;
+  host.append(probe);
+  const value = getComputedStyle(probe).color.trim();
+  probe.remove();
+  return value && !value.startsWith("var(") ? value : fallback;
 }
 
 export interface SharpCanvas {

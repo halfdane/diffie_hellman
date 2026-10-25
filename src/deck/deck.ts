@@ -10,6 +10,7 @@ import {
   prev,
 } from "./navigation";
 import { applyFit } from "./stage";
+import { type Theme, toggleTheme } from "./theme";
 import { type Slide, type SlideDef, stepCountOf } from "./types";
 
 type NotesMode = "off" | "below" | "window";
@@ -27,6 +28,7 @@ const WORDS = {
   overviewLabel: "Übersicht",
   blocked:
     "Das Notizfenster wurde vom Browser blockiert. Bitte Popups für diese Seite erlauben und n erneut drücken.",
+  theme: { light: "Helles Design", dark: "Dunkles Design" },
   mode: {
     off: "Notizen aus",
     below: "Notizen unter der Folie",
@@ -57,6 +59,8 @@ export class Deck {
   private notes: HTMLElement | null = null;
   private notesMode: NotesMode = "off";
   private notesBlocked = false;
+  /** Set once `t` was pressed. Until then the system setting applies. */
+  private theme: Theme | null = null;
   private notesWindow: Window | null = null;
   private readonly channel: Channel | null;
   private readonly openNotes: () => Window | null;
@@ -126,7 +130,10 @@ export class Deck {
   };
 
   private onMessage = (message: DeckMessage): void => {
-    if (message.type === "hello") this.postPosition();
+    if (message.type === "hello") {
+      this.postPosition();
+      if (this.theme) this.channel?.post({ type: "theme", theme: this.theme });
+    }
     if (message.type === "bye" && this.notesMode === "window") {
       this.notesWindow = null;
       this.setNotesMode("off");
@@ -168,6 +175,7 @@ export class Deck {
       return this.overview ? this.closeOverview() : this.openOverview();
     if (action === "close") return this.closeOverview();
     if (action === "notes") return this.toggleNotes();
+    if (action === "theme") return this.switchTheme();
     if (this.overview) return; // no navigation while the overview is open
 
     switch (action) {
@@ -197,13 +205,24 @@ export class Deck {
     this.renderNotes();
     this.postPosition();
 
-    if (history === "none") return;
     const hash = formatHash(pos);
+    if (history === "none") {
+      // A hash typed by hand may be out of range: show the clamped position and say so in the URL.
+      if (location.hash !== hash) window.history.replaceState(null, "", hash);
+      return;
+    }
     if (history === "replace" || !slideChanged) {
       window.history.replaceState(null, "", hash);
     } else {
       window.history.pushState(null, "", hash);
     }
+  }
+
+  /** t: light <-> dark, starting from the system setting. The notes window follows. */
+  private switchTheme(): void {
+    this.theme = toggleTheme();
+    this.live.textContent = WORDS.theme[this.theme];
+    this.channel?.post({ type: "theme", theme: this.theme });
   }
 
   /** n: off -> below -> window -> off. A blocked popup falls back to below, the next n turns off. */
@@ -279,7 +298,7 @@ export class Deck {
       const thumb = document.createElement("div");
       thumb.className = "deck-thumb";
       const inner = document.createElement("div");
-      inner.className = "deck-thumb-inner";
+      inner.className = "deck-thumb-inner deck-slide";
       thumb.append(inner);
 
       const label = document.createElement("span");

@@ -1,36 +1,64 @@
-/* Design tokens shared by the deck and the calculator. Real palettes come with the design phase. */
+/*
+ * Design tokens shared by the deck, the notes window and the calculator.
+ * See specs/11-design.md.
+ *
+ * Colours: every token has a light and a dark value via light-dark(). The used value follows
+ * `color-scheme`: the system setting by default, or `data-theme` on <html> (key `t` in the deck).
+ * tests/tokens.test.ts checks the contrast of the pairs that are read together.
+ *
+ * Tone: sober and clear, but not cold. Backgrounds are slightly warm, not pure white or black.
+ * Accent A (blue) and accent B (orange) come from the Okabe-Ito palette, which stays apart for
+ * colour-blind viewers. Meaning never depends on colour alone.
+ */
 :root {
   color-scheme: light dark;
+
+  /* stage */
   --stage-w: 1280px;
   --stage-h: 720px;
 
-  /* Plot colours. Technical defaults only: the real palette is designed with the themes later.
-     Canvas slides read these through getComputedStyle. */
-  --plot-dot: #0072b2;
-  --plot-probe: #d55e00;
-  --plot-axis: #777777;
-  --plot-curve: #222222;
-  --mark-a: #0072b2;
-  --mark-b: #d55e00;
+  /* surfaces and text */
+  --bg: light-dark(#fbfaf7, #171614);
+  --surface: light-dark(#f0eee9, #22211e);
+  --text: light-dark(#1c1b19, #ecebe7);
+  --text-muted: light-dark(#55524c, #aeaba4);
+  --line: light-dark(#8c8880, #7d7a73);
 
-  /* Calculator fields: public and secret. The text tag next to each field carries the meaning too. */
-  --field-public-bg: #d4edda;
-  --field-public-edge: #2e7d32;
-  --field-secret-bg: #f8d7da;
-  --field-secret-edge: #b71c1c;
+  /* two parties: "me" / Alice and "X" / Bob, the same on every slide */
+  --accent-a: light-dark(#0068a3, #62b8ec);
+  --accent-b: light-dark(#b04a00, #eba43a);
+
+  /* plots (slides 8 and 17). Canvas code resolves them through a probe element. */
+  --plot-dot: var(--accent-a);
+  --plot-probe: var(--accent-b);
+  --plot-axis: var(--line);
+  --plot-curve: var(--text);
+  --mark-a: var(--accent-a);
+  --mark-b: var(--accent-b);
+
+  /* calculator fields. The text tag next to each field carries the meaning too. */
+  --field-public-bg: light-dark(#e2f0e3, #1c3021);
+  --field-public-edge: light-dark(#2e7d32, #7cc488);
+  --field-secret-bg: light-dark(#f7e3e1, #3a1d1c);
+  --field-secret-edge: light-dark(#b3261e, #f0968f);
+
+  /* type. Sizes are stage pixels (the stage is 1280 x 720 and scaled as a whole). */
+  --font-sans:
+    "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next",
+    system-ui, sans-serif;
+  --leading: 1.35;
+  --text-small: 24px;
+  --text-body: 32px;
+  --text-lead: 40px;
+  --text-h2: 44px;
+  --text-h1: 72px;
+  --text-formula: 64px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --plot-dot: #56b4e9;
-    --plot-probe: #e69f00;
-    --plot-axis: #aaaaaa;
-    --plot-curve: #eeeeee;
-    --mark-a: #56b4e9;
-    --mark-b: #e69f00;
-    --field-public-bg: #1e3a24;
-    --field-public-edge: #81c784;
-    --field-secret-bg: #45201f;
-    --field-secret-edge: #ef9a9a;
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }

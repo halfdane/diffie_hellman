@@ -27,7 +27,7 @@
 
 .commutative-2-head {
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: var(--text-body);
 }
 
 .commutative-2-part {
@@ -90,4 +90,13 @@
   .commutative-2-part {
     transition: none;
   }
+}
+
+/* Alice and Bob inside the formulas (KaTeX \htmlClass). */
+.commutative-2-alice {
+  color: var(--accent-a);
+}
+
+.commutative-2-bob {
+  color: var(--accent-b);
 }

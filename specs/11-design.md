@@ -1,0 +1,68 @@
+# 11 Design: themes and typography
+
+Status: draft, awaiting author review.
+Layout and pictures follow in later steps.
+
+## Tone
+
+- Sober and clear, but not cold (author decision).
+- Backgrounds are slightly warm (`#fbfaf7` light, `#171614` dark), not pure white or pure black. Pure white glares on projectors, pure black blooms on screenshare.
+- Nothing decorative that competes with the content.
+
+## Themes
+
+- Light and dark. The default follows the system setting.
+- Key `t` switches to the other theme, starting from the system setting (`src/deck/theme.ts`). It sets `data-theme` on `<html>`. There is no URL parameter (author decision). The choice is not stored.
+- The notes window follows the deck window (channel message `theme`, also sent on `hello`).
+- The calculator follows the system setting only. It has no `t` key, because its fields take text input.
+- The change is announced to screen readers.
+- Canvas slides repaint on a change (`onThemeChange`). SVG and CSS follow by themselves.
+
+## Colour tokens (`src/theme/tokens.css`)
+
+- Every colour token is `light-dark(light, dark)` or an alias of one. The used value follows `color-scheme`, which `data-theme` sets.
+- Roles: `--bg`, `--surface`, `--text`, `--text-muted`, `--line`, `--accent-a` (me / Alice, blue), `--accent-b` (X / Bob, orange), plot aliases (`--plot-dot`, `--plot-probe`, `--plot-axis`, `--plot-curve`, `--mark-a`, `--mark-b`), calculator fields (`--field-public-*`, `--field-secret-*`).
+- Accents come from the Okabe-Ito palette, darkened in light mode for contrast. Blue and orange differ in hue, not in brightness. This is fine because meaning never depends on colour alone.
+- Contrast, checked by `tests/tokens.test.ts` in both themes: text 7:1, coloured text 4.5:1, graphics and borders 3:1.
+- Canvas code reads tokens through a hidden probe element (`themeColor`), because `light-dark()` only resolves when applied to a property.
+- Formulas take colours through KaTeX `\htmlClass` with a class styled by a token. Only `\htmlClass` is trusted.
+
+## Typography
+
+- Font: Atkinson Hyperlegible Next (OFL), bundled locally (`@fontsource-variable/atkinson-hyperlegible-next`), with italics. Chosen for legibility: clear 0/O and 1/l/I, which matters because participants read numbers aloud and type them. The zero is slashed.
+- Formulas keep the KaTeX font. Sans text and serif formulas is the familiar school-book look.
+- Type scale in stage pixels (the stage is 1280 x 720 and scaled as a whole):
+
+| Token | Size | Use |
+|---|---|---|
+| `--text-small` | 24 px | references, legends |
+| `--text-body` | 32 px | body text, bullets, formula lines |
+| `--text-lead` | 40 px | subheadings, the moving numbers on slide 2 |
+| `--text-h2` | 44 px | slide headings |
+| `--text-h1` | 72 px | title slides |
+| `--text-formula` | 64 px | the big formula of slides 5, 9 and 13 |
+
+- Line height `--leading` 1.35, headings 1.15.
+- Slide headings and lists are styled once in `src/theme/base.css` (`.deck-slide h1`, `h2`, `h3`, lists). Slides do not set their own sizes.
+- Notes below the slide, the notes window and the calculator are not on the stage. They use screen sizes in `rem`.
+
+## Rules (tests)
+
+- Slide CSS takes colours from tokens: no hex values, no system colour keywords (`tests/css-rules.test.ts`). The same holds for the deck and the calculator CSS.
+- Slide code contains no colour literals and no `\textcolor`.
+- Slide CSS takes font sizes from the type scale, or relative `em` values. SVG labels set `font-size` as an attribute in viewBox units.
+- A one-off browser check (not part of `task test`) showed that every step of every slide fits the stage in both themes.
+
+## Changes made for the bigger type
+
+- Slide 7: the clock is 470 px instead of 560 px, so it fits under the two headings.
+- Slides 6, 10, 11: formula lines use tighter margins.
+- Slide 15: the two form pictures get a fixed height (they were never sized before and stuck out of the stage).
+- Slide 20: the references use the small size and long URLs may break.
+- Overview thumbnails now carry the slide class, so they look exactly like the slides (they had no padding before).
+
+## Open (layout phase)
+
+- Slide 17: the legend overlaps the plot, and its words are set in the KaTeX serif font.
+- Title and section slides: the heading sits at the top left.
+- Slide 8: dot size.

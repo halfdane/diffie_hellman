@@ -2,6 +2,7 @@ import { renderText } from "../content/render";
 import type { Channel } from "./channel";
 import { type Action, actionForKey } from "./keys";
 import { next, type Position } from "./navigation";
+import { setTheme } from "./theme";
 import { type SlideDef, stepCountOf } from "./types";
 
 const WORDS = {
@@ -107,6 +108,7 @@ export function mountNotesView(
   }
 
   const unlisten = channel.listen((message) => {
+    if (message.type === "theme") setTheme(message.theme);
     if (message.type !== "pos") return;
     pos = { slide: message.slide, step: message.step };
     render();

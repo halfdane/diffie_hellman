@@ -211,6 +211,16 @@ describe("hash", () => {
     }
   });
 
+  it("rewrites an out-of-range hash to the position it shows", () => {
+    location.hash = "#2.999";
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    const last = (slides[1]?.stepIds.length ?? 1) - 1;
+    expect(location.hash).toBe(`#2.${last}`);
+    location.hash = "#999.0";
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    expect(location.hash).toBe(`#${slides.length}.0`);
+  });
+
   it("falls back to the first slide on a bad hash", () => {
     history.replaceState(null, "", "#nonsense");
     mountDeck();

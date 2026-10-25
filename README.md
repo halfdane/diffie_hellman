@@ -112,6 +112,7 @@ They run in any current browser and need no server and no third-party host at ru
 | Home, End | First and last slide |
 | `m` | Overview of all slides |
 | `n` | Notes: off, below the slide, in a second window, off |
+| `t` | Switch between light and dark (default: system setting) |
 
 - The URL hash holds the position, for example `#7.3` is slide 7, step 3. A reload keeps the position.
 - `?notes=below` starts with the notes below the slide.

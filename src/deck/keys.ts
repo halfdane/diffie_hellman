@@ -5,6 +5,7 @@ export type Action =
   | "last"
   | "overview"
   | "notes"
+  | "theme"
   | "close";
 
 const MAP: Record<string, Action> = {
@@ -19,6 +20,7 @@ const MAP: Record<string, Action> = {
   End: "last",
   m: "overview",
   n: "notes",
+  t: "theme",
   Escape: "close",
 };
 

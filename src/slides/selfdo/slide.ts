@@ -1,5 +1,6 @@
 import type { SlideModule } from "../define";
 import { asset, el } from "../dom";
+import "./slide.css";
 
 export const stepIds = ["main"] as const;
 export type StepId = (typeof stepIds)[number];

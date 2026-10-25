@@ -1,0 +1,15 @@
+/* Shared slide blocks (reveal lines, big formula). Classes start with the block name. */
+
+/* Lines that appear one per step: tighter than KaTeX's default display margins (1em). */
+.reveal-line .katex-display {
+  margin: 0.2em 0;
+}
+
+/* The big formula of slides 5, 9 and 13. */
+.formula-display {
+  font-size: var(--text-formula);
+}
+
+.formula-display .katex-display {
+  margin: 0.3em 0;
+}

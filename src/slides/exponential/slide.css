@@ -9,7 +9,7 @@
 .exponential-canvas {
   width: 100%;
   height: 100%;
-  color: CanvasText;
+  color: var(--text);
 }
 
 .exponential-label {
@@ -18,7 +18,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   padding: 0.2em 0.5em;
-  background: color-mix(in srgb, Canvas 85%, transparent);
-  font-size: 1.6rem;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  font-size: var(--text-body);
   white-space: nowrap;
 }
