@@ -50,3 +50,9 @@ The author controls the speaker notes with key `n`. The mode cycles in this orde
 - N2. Mode `below` shows exactly the strings of the current step.
 - N3. Position changes in one window arrive in the other within one event loop turn (BroadcastChannel stubbed).
 - N4. A blocked popup falls back to `below`.
+
+## Open (later)
+
+- Structure in notes: line breaks and blank lines are needed in `speak`, `cue` and `aside`. Today the text is plain text and the notes area does not show line breaks yet.
+- If the self-learner view gets light markup (for example Markdown), speaker notes use the same markup. One renderer for both.
+- Author: not a task now, keep in mind.

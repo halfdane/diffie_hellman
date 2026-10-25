@@ -8,6 +8,19 @@ function press(key: string) {
   document.dispatchEvent(new KeyboardEvent("keydown", { key }));
 }
 
+const idx = (id: string): number => slides.findIndex((d) => d.id === id);
+const hashOf = (id: string, step = 0): string => `#${idx(id) + 1}.${step}`;
+const lastIndex = slides.length - 1;
+
+/** Presses ArrowRight until the deck shows the given slide at step 0. */
+function goTo(id: string) {
+  const target = idx(id);
+  for (let i = 0; i < 500 && location.hash !== hashOf(id); i++) {
+    press("ArrowRight");
+    if (i > 499 || target < 0) break;
+  }
+}
+
 let root: HTMLElement;
 let deck: Deck;
 
@@ -41,13 +54,15 @@ describe("content (C2, C3)", () => {
 describe("keyboard", () => {
   it("walks forward and backward through steps", () => {
     expect(root.textContent).toContain('Das "S" in HTTPS');
-    press("ArrowRight"); // slide 2, step 0
+    press("ArrowRight"); // next slide, step 0
     expect(location.hash).toBe("#2.0");
-    press("ArrowRight");
-    expect(location.hash).toBe("#2.1");
-    press("ArrowLeft");
     press("ArrowLeft");
     expect(location.hash).toBe("#1.0");
+    goTo("modulo");
+    press("ArrowRight");
+    expect(location.hash).toBe(hashOf("modulo", 1));
+    press("ArrowLeft");
+    expect(location.hash).toBe(hashOf("modulo", 0));
   });
 
   it("maps clicker keys", () => {
@@ -59,7 +74,7 @@ describe("keyboard", () => {
 
   it("goes to the ends with End and Home", () => {
     press("End");
-    expect(location.hash).toBe("#2.0");
+    expect(location.hash).toBe(`#${lastIndex + 1}.0`);
     press("Home");
     expect(location.hash).toBe("#1.0");
   });
@@ -71,7 +86,7 @@ describe("keyboard", () => {
   });
 
   it("reveals one more line per step on slide 6", () => {
-    press("ArrowRight");
+    goTo("modulo");
     expect(root.querySelectorAll(".math-line").length).toBe(0);
     press("ArrowRight");
     expect(root.querySelectorAll(".math-line").length).toBe(1);
@@ -84,7 +99,7 @@ describe("keyboard", () => {
 
 describe("hash", () => {
   it("restores a position on start", () => {
-    history.replaceState(null, "", "#2.3");
+    history.replaceState(null, "", hashOf("modulo", 3));
     document.body.innerHTML = '<div id="app"></div>';
     const r = document.getElementById("app") as HTMLElement;
     new Deck(r, slides).start();
@@ -116,16 +131,18 @@ describe("overview (A4)", () => {
 
   it("shows each thumbnail at its last step", () => {
     press("m");
-    const thumb = root.querySelectorAll(
-      ".overview-cell .thumb",
-    )[1] as HTMLElement;
+    const thumb = root.querySelectorAll(".overview-cell .thumb")[
+      idx("modulo")
+    ] as HTMLElement;
     expect(thumb.querySelectorAll(".math-line").length).toBe(5);
   });
 
   it("jumps on click and closes", () => {
     press("m");
-    (root.querySelectorAll(".overview-cell")[1] as HTMLElement).click();
-    expect(location.hash).toBe("#2.0");
+    (
+      root.querySelectorAll(".overview-cell")[idx("modulo")] as HTMLElement
+    ).click();
+    expect(location.hash).toBe(hashOf("modulo"));
     expect(root.querySelector(".overview")).toBeNull();
   });
 
@@ -158,7 +175,7 @@ describe("notes (N1, N2)", () => {
     const notes = root.querySelector("[data-notes]") as HTMLElement;
     expect(notes.getAttribute("role")).toBe("complementary");
     expect(notes.textContent).toContain("Ich möchte mit euch heute");
-    press("ArrowRight"); // slide 2, step 0
+    goTo("modulo");
     expect(notes.textContent).toContain("Modulo ist eigentlich nur");
     press("ArrowRight"); // step 1
     expect(notes.textContent).toContain("wenn man versucht 4 durch 3");
@@ -212,5 +229,86 @@ describe("text files (C1, C4)", () => {
     for (const def of slides) {
       expect(new Set(def.stepIds).size).toBe(def.stepIds.length);
     }
+  });
+});
+
+describe("static slides", () => {
+  function mount(id: string, step: number): HTMLElement {
+    const def = slides[idx(id)];
+    if (!def) throw new Error(`no slide ${id}`);
+    const host = document.createElement("div");
+    def.create(host).render(step);
+    return host;
+  }
+  const last = (id: string) => (slides[idx(id)]?.stepIds.length ?? 1) - 1;
+
+  it("has all fifteen implemented slides in the fixed order", () => {
+    expect(slides.map((d) => d.id)).toEqual([
+      "title",
+      "situation",
+      "basic-idea",
+      "formula-parts",
+      "modulo",
+      "formula-oneway",
+      "power",
+      "commutative-1",
+      "formula-commutative",
+      "calculator",
+      "selfdo",
+      "elliptic-title",
+      "thanks",
+      "questions",
+      "references",
+    ]);
+  });
+
+  it("situation: bullets appear one by one and the screenshot after the first", () => {
+    expect(mount("situation", 0).querySelectorAll("li").length).toBe(1);
+    expect(mount("situation", 1).querySelector(".plaintext")).not.toBeNull();
+    expect(mount("situation", 2).querySelector(".screenshot")).not.toBeNull();
+    expect(
+      mount("situation", last("situation")).querySelectorAll("li").length,
+    ).toBe(5);
+  });
+
+  it("basic-idea: reveals the two properties", () => {
+    expect(mount("basic-idea", 0).querySelectorAll("ol li").length).toBe(0);
+    expect(mount("basic-idea", 1).querySelectorAll("ol li").length).toBe(1);
+    expect(mount("basic-idea", 2).querySelectorAll("ol li").length).toBe(2);
+  });
+
+  it("power and commutative-1: one more line per step", () => {
+    expect(
+      mount("power", last("power")).querySelectorAll(".math-line").length,
+    ).toBe(3);
+    expect(
+      mount("commutative-1", last("commutative-1")).querySelectorAll(
+        ".math-line",
+      ).length,
+    ).toBe(7);
+  });
+
+  it("formula slides show the formula", () => {
+    for (const id of [
+      "formula-parts",
+      "formula-oneway",
+      "formula-commutative",
+    ]) {
+      expect(mount(id, 0).querySelector(".formula .katex")).not.toBeNull();
+    }
+  });
+
+  it("images have alt text", () => {
+    for (const id of ["calculator", "selfdo"]) {
+      for (const img of mount(id, 0).querySelectorAll("img")) {
+        expect(img.getAttribute("alt")).toBeTruthy();
+      }
+    }
+  });
+
+  it("references list all four groups", () => {
+    expect(
+      mount("references", 0).querySelectorAll(":scope > ul > li").length,
+    ).toBe(4);
   });
 });
