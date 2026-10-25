@@ -30,7 +30,8 @@
   stroke-dasharray: 0.18 0.1;
 }
 
-.elliptic-tangent--old {
+.elliptic-tangent--old,
+.elliptic-jump--old {
   opacity: 0.3;
 }
 

@@ -176,7 +176,11 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
             );
           }
           if (done) {
-            nodes.push(...jumpLine(j.hit, j.land));
+            // The arrow of the latest bounce stays bright. It fades once the next bounce is done.
+            const arrow = jumpLine(j.hit, j.land);
+            if (i < s.jumps - 1)
+              for (const n of arrow) n.classList.add("elliptic-jump--old");
+            nodes.push(...arrow);
             front.push(
               svg("circle", "elliptic-land", {
                 cx: fmt(sx(j.land)),

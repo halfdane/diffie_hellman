@@ -11,6 +11,7 @@ Replaces the old JSXGraph slide `elliptic2.js`. Built by hand in SVG (author dec
 - Point 0 sits on the unbounded part of the curve. It can be dragged with the mouse in every step. The chain follows live.
 - A bounce = tangent at the point, second intersection (hollow dot), vertical jump to the mirror point (filled, numbered). Point n is reached after n bounces.
 - Earlier tangents fade. The current tangent is drawn in full.
+- Jump arrows fade too, but one bounce later: the arrow of the latest bounce stays bright until the next bounce is done.
 - Step `move`: point 0 glides in 2 s to a convenient place, from which as much of a five-bounce chain as possible stays in view, with the numbered points far apart. The place is computed from the current curve, so the steps adapt to any slider setting.
 - Five bounces. The last step `commute` rings point 2 (me), point 3 (X) and point 5 (both) and shows a legend: `0 -> 2 -> 5` and `0 -> 3 -> 5`. Rings differ in colour and in style (solid, dashed), so colour is not the only cue.
 - Where a bounce is not defined (vertical tangent, singular curve, far away), the chain stops there. Nothing throws.

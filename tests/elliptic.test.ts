@@ -164,4 +164,18 @@ describe("elliptic slide", () => {
     }
     slide.dispose();
   });
+
+  it("fades every bounce arrow except the latest one", () => {
+    const def = slides.find((d) => d.id === "elliptic");
+    if (!def) throw new Error("no elliptic slide");
+    const host = document.createElement("div");
+    const slide = def.create(host);
+    for (let s = 0; s < def.stepIds.length; s++) {
+      slide.render(s);
+      const arrows = host.querySelectorAll(".elliptic-jump");
+      const old = host.querySelectorAll(".elliptic-jump.elliptic-jump--old");
+      if (arrows.length > 0) expect(old.length).toBe(arrows.length - 1);
+    }
+    slide.dispose();
+  });
 });

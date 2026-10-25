@@ -36,16 +36,12 @@ export const de: SlideText<StepId, Slot> = {
     "jump-2": { speak: "und dort auch wieder eine Tangente gezogen" },
     "tangent-3": { speak: "und" },
     "jump-3": { speak: "so" },
-    "tangent-4": {
-      speak:
-        "weiter. Wie ein wahnsinniges Billardspiel, bei dem der Ball an einer gekrümmten Wand abgeprallt wird.",
-    },
-    "jump-4": { speak: "", cue: "Neuer Schritt (Sprung 4), noch ohne Text." },
+    "tangent-4": { speak: "weiter." },
+    "jump-4": { speak: "Wie ein wahnsinniges Billardspiel" },
     "tangent-5": {
-      speak: "",
-      cue: "Neuer Schritt (Tangente 5), noch ohne Text.",
+      speak: "bei dem der Ball an einer gekrümmten Wand abgeprallt wird.",
     },
-    "jump-5": { speak: "", cue: "Neuer Schritt (Sprung 5), noch ohne Text." },
+    "jump-5": { speak: "", cue: "das ist der letzte Sprung." },
     commute: {
       show: {
         meFirst: "\\text{erst ich (2), dann X (3):}\\; 0 \\to 2 \\to 5",
