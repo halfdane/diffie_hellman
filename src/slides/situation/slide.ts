@@ -36,14 +36,18 @@ export const situationSlide: SlideModule<StepId, Slot> = {
         if (step >= 1) {
           first.append(
             " ",
-            el("span", "plaintext", show("plaintext").plaintext ?? ""),
+            el(
+              "span",
+              "situation-plaintext",
+              show("plaintext").plaintext ?? "",
+            ),
           );
         }
         list.append(first);
 
         if (step >= 2) {
-          const figure = el("li", "screenshot");
-          const placeholder = el("div", "placeholder");
+          const figure = el("li", "situation-screenshot");
+          const placeholder = el("div", "situation-placeholder");
           placeholder.setAttribute("role", "img");
           placeholder.setAttribute(
             "aria-label",

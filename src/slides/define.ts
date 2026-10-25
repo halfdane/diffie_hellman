@@ -23,6 +23,9 @@ export function resolve<Id extends string, Slot extends string>(
     title: text.title,
     stepIds: mod.stepIds,
     steps: mod.stepIds.map((id) => text.steps[id]),
-    create: (host) => mod.create(host, text),
+    create: (host) => {
+      host.dataset.slide = mod.id;
+      return mod.create(host, text);
+    },
   };
 }

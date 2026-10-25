@@ -87,13 +87,13 @@ describe("keyboard", () => {
 
   it("reveals one more line per step on slide 6", () => {
     goTo("modulo");
-    expect(root.querySelectorAll(".math-line").length).toBe(0);
+    expect(root.querySelectorAll(".reveal-line").length).toBe(0);
     press("ArrowRight");
-    expect(root.querySelectorAll(".math-line").length).toBe(1);
+    expect(root.querySelectorAll(".reveal-line").length).toBe(1);
     press("ArrowRight");
-    expect(root.querySelectorAll(".math-line").length).toBe(2);
+    expect(root.querySelectorAll(".reveal-line").length).toBe(2);
     press("ArrowLeft");
-    expect(root.querySelectorAll(".math-line").length).toBe(1);
+    expect(root.querySelectorAll(".reveal-line").length).toBe(1);
   });
 });
 
@@ -103,7 +103,7 @@ describe("hash", () => {
     document.body.innerHTML = '<div id="app"></div>';
     const r = document.getElementById("app") as HTMLElement;
     new Deck(r, slides).start();
-    expect(r.querySelectorAll(".math-line").length).toBe(3);
+    expect(r.querySelectorAll(".reveal-line").length).toBe(3);
   });
 
   it("falls back to the first slide on a bad hash", () => {
@@ -118,42 +118,42 @@ describe("hash", () => {
 describe("overview (A4)", () => {
   it("lists every slide in order, with title and a thumbnail", () => {
     press("m");
-    const cells = root.querySelectorAll(".overview-cell");
+    const cells = root.querySelectorAll(".deck-overview-cell");
     expect(cells.length).toBe(slides.length);
     slides.forEach((def, i) => {
       expect(cells[i]?.textContent).toContain(def.title);
       expect(cells[i]?.textContent).toContain(String(i + 1));
     });
-    expect(root.querySelectorAll(".overview-cell .thumb").length).toBe(
-      slides.length,
-    );
+    expect(
+      root.querySelectorAll(".deck-overview-cell .deck-thumb").length,
+    ).toBe(slides.length);
   });
 
   it("shows each thumbnail at its last step", () => {
     press("m");
-    const thumb = root.querySelectorAll(".overview-cell .thumb")[
+    const thumb = root.querySelectorAll(".deck-overview-cell .deck-thumb")[
       idx("modulo")
     ] as HTMLElement;
-    expect(thumb.querySelectorAll(".math-line").length).toBe(5);
+    expect(thumb.querySelectorAll(".reveal-line").length).toBe(5);
   });
 
   it("jumps on click and closes", () => {
     press("m");
     (
-      root.querySelectorAll(".overview-cell")[idx("modulo")] as HTMLElement
+      root.querySelectorAll(".deck-overview-cell")[idx("modulo")] as HTMLElement
     ).click();
     expect(location.hash).toBe(hashOf("modulo"));
-    expect(root.querySelector(".overview")).toBeNull();
+    expect(root.querySelector(".deck-overview")).toBeNull();
   });
 
   it("closes with Escape and toggles with m", () => {
     press("m");
-    expect(root.querySelector(".overview")).not.toBeNull();
+    expect(root.querySelector(".deck-overview")).not.toBeNull();
     press("Escape");
-    expect(root.querySelector(".overview")).toBeNull();
+    expect(root.querySelector(".deck-overview")).toBeNull();
     press("m");
     press("m");
-    expect(root.querySelector(".overview")).toBeNull();
+    expect(root.querySelector(".deck-overview")).toBeNull();
   });
 
   it("does not navigate while the overview is open", () => {
@@ -265,8 +265,12 @@ describe("static slides", () => {
 
   it("situation: bullets appear one by one and the screenshot after the first", () => {
     expect(mount("situation", 0).querySelectorAll("li").length).toBe(1);
-    expect(mount("situation", 1).querySelector(".plaintext")).not.toBeNull();
-    expect(mount("situation", 2).querySelector(".screenshot")).not.toBeNull();
+    expect(
+      mount("situation", 1).querySelector(".situation-plaintext"),
+    ).not.toBeNull();
+    expect(
+      mount("situation", 2).querySelector(".situation-screenshot"),
+    ).not.toBeNull();
     expect(
       mount("situation", last("situation")).querySelectorAll("li").length,
     ).toBe(5);
@@ -280,11 +284,11 @@ describe("static slides", () => {
 
   it("power and commutative-1: one more line per step", () => {
     expect(
-      mount("power", last("power")).querySelectorAll(".math-line").length,
+      mount("power", last("power")).querySelectorAll(".reveal-line").length,
     ).toBe(3);
     expect(
       mount("commutative-1", last("commutative-1")).querySelectorAll(
-        ".math-line",
+        ".reveal-line",
       ).length,
     ).toBe(7);
   });
@@ -295,7 +299,9 @@ describe("static slides", () => {
       "formula-oneway",
       "formula-commutative",
     ]) {
-      expect(mount(id, 0).querySelector(".formula .katex")).not.toBeNull();
+      expect(
+        mount(id, 0).querySelector(".formula-display .katex"),
+      ).not.toBeNull();
     }
   });
 
@@ -323,7 +329,7 @@ describe("modulo clock (slide 7)", () => {
     return host;
   }
   const numbers = (host: HTMLElement) =>
-    [...host.querySelectorAll(".mod")].map((n) => n.textContent);
+    [...host.querySelectorAll(".modulo-clock-mod")].map((n) => n.textContent);
 
   it("sits directly after the modulo slide and has 7 states", () => {
     expect(idx("modulo-clock")).toBe(idx("modulo") + 1);
@@ -347,17 +353,19 @@ describe("modulo clock (slide 7)", () => {
   });
 
   it("highlights nothing on entry, then 7, 8, 9, 10, 0, 1 (one at a time)", () => {
-    expect(mountClock(0).querySelectorAll(".highlight").length).toBe(0);
+    expect(mountClock(0).querySelectorAll('[aria-current="true"]').length).toBe(
+      0,
+    );
     const expected = ["7", "8", "9", "10", "0", "1"];
     expected.forEach((n, i) => {
-      const hl = mountClock(i + 1).querySelectorAll(".highlight");
+      const hl = mountClock(i + 1).querySelectorAll('[aria-current="true"]');
       expect(hl.length).toBe(1);
       expect(hl[0]?.textContent).toBe(n);
     });
   });
 
   it("marks the highlight without relying on colour alone", () => {
-    const hl = mountClock(1).querySelector(".highlight");
+    const hl = mountClock(1).querySelector('[aria-current="true"]');
     expect(hl?.getAttribute("aria-current")).toBe("true");
   });
 
@@ -366,8 +374,41 @@ describe("modulo clock (slide 7)", () => {
     const slide = slides[idx("modulo-clock")]?.create(host);
     slide?.render(6);
     slide?.render(2);
-    expect(host.querySelector(".highlight")?.textContent).toBe("8");
+    expect(host.querySelector('[aria-current="true"]')?.textContent).toBe("8");
     slide?.render(2);
-    expect(host.querySelectorAll(".highlight").length).toBe(1);
+    expect(host.querySelectorAll('[aria-current="true"]').length).toBe(1);
+  });
+});
+
+describe("css class convention", () => {
+  /** Prefixes of shared building blocks that several slides use. */
+  const SHARED = ["reveal", "formula"];
+
+  function classesOf(root: Element): string[] {
+    const out = new Set<string>();
+    for (const node of [root, ...root.querySelectorAll("*")]) {
+      // KaTeX output is third-party markup and is styled by its own stylesheet.
+      if (node.closest(".katex, .katex-display")) continue;
+      for (const c of node.classList) out.add(c);
+    }
+    return [...out];
+  }
+
+  it("marks the host with data-slide and prefixes every class (slide id or shared block)", () => {
+    for (const def of slides) {
+      const host = document.createElement("div");
+      const slide = def.create(host);
+      for (let s = 0; s < def.stepIds.length; s++) {
+        slide.render(s);
+        expect(host.dataset.slide).toBe(def.id);
+        for (const cls of classesOf(host)) {
+          const ok = [def.id, ...SHARED].some(
+            (p) => cls === p || cls.startsWith(`${p}-`),
+          );
+          expect(ok, `class "${cls}" in slide "${def.id}"`).toBe(true);
+        }
+      }
+      slide.dispose();
+    }
   });
 });

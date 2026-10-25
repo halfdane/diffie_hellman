@@ -31,9 +31,9 @@ export class Deck {
   ) {
     this.counts = defs.map(stepCountOf);
     this.stage = document.createElement("div");
-    this.stage.className = "stage";
+    this.stage.className = "deck-stage";
     this.slideHost = document.createElement("div");
-    this.slideHost.className = "slide";
+    this.slideHost.className = "deck-slide";
     this.stage.append(this.slideHost);
     this.root.replaceChildren(this.stage);
   }
@@ -142,35 +142,35 @@ export class Deck {
       p.textContent = text;
       parts.push(p);
     };
-    add("note-cue", step?.cue);
-    add("note-speak", step?.speak);
-    add("note-aside", step?.aside);
+    add("deck-note-cue", step?.cue);
+    add("deck-note-speak", step?.speak);
+    add("deck-note-aside", step?.aside);
     this.notes.replaceChildren(...parts);
   }
 
   private openOverview(): void {
     const overlay = document.createElement("div");
-    overlay.className = "overview";
+    overlay.className = "deck-overview";
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-label", "Übersicht");
 
     this.defs.forEach((def, i) => {
       const cell = document.createElement("button");
       cell.type = "button";
-      cell.className = "overview-cell";
+      cell.className = "deck-overview-cell";
       cell.addEventListener("click", () => {
         this.closeOverview();
         this.show(jump(i, this.counts), "auto");
       });
 
       const thumb = document.createElement("div");
-      thumb.className = "thumb";
+      thumb.className = "deck-thumb";
       const inner = document.createElement("div");
-      inner.className = "thumb-inner";
+      inner.className = "deck-thumb-inner";
       thumb.append(inner);
 
       const label = document.createElement("span");
-      label.className = "overview-label";
+      label.className = "deck-overview-label";
       label.textContent = `${i + 1} ${def.title}`;
 
       cell.append(thumb, label);

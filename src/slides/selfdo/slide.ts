@@ -13,9 +13,9 @@ export const selfdoSlide: SlideModule<StepId, Slot> = {
     return {
       render() {
         const show = text.steps.main.show ?? {};
-        const forms = el("div", "forms");
+        const forms = el("div", "selfdo-forms");
         for (const side of ["left", "right"]) {
-          const img = el("img", `form ${side}`);
+          const img = el("img", `selfdo-form selfdo-form--${side}`);
           img.src = asset("img/DH-Form.png");
           img.alt = show.formAlt ?? "";
           forms.append(img);

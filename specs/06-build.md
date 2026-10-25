@@ -72,3 +72,13 @@ tests/
 
 - Choice of DOM stub (jsdom or happy-dom).
 - Whether Playwright smoke tests are needed at all. Decide when the first case appears.
+
+## CSS conventions
+
+- Deck-owned classes (stage, overview, notes) start with `deck-`.
+- Slide classes start with the slide id: `modulo-clock-mod`, `situation-plaintext`. Shared blocks use their block name: `reveal-line`, `formula-display`.
+- Each slide that needs CSS has `slide.css` in its folder, imported from `slide.ts`. Shared blocks have their own CSS file next to the block.
+- Every slide host carries `data-slide="<id>"`. Slide CSS may use it as a scope.
+- State is expressed with attributes (`aria-current`, `data-*`), not with generic state classes like `highlight`.
+- A test checks that every class a slide renders has an allowed prefix. KaTeX markup is exempt.
+- Themes (light, dark) restyle slides through these stable class names and `data-slide`. CSS Modules are not used for that reason.

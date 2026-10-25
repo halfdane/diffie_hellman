@@ -1,4 +1,5 @@
 import type { SlideModule } from "../define";
+import "./slide.css";
 import { el, math } from "../dom";
 
 /** Residues in clockwise order, starting at 3 o'clock. The top gap lies between 10 and 0. */
@@ -33,24 +34,23 @@ export const moduloClockSlide: SlideModule<StepId, Slot> = {
         const show = text.steps.clock.show ?? {};
         const active = step >= 1 ? WALK[step - 1] : undefined;
 
-        const clock = el("div", "clock");
+        const clock = el("div", "modulo-clock-face");
         clock.style.width = `${SIZE}px`;
         clock.style.height = `${SIZE}px`;
 
-        const center = math(show.center ?? "", "clock-center");
+        const center = math(show.center ?? "", "modulo-clock-center");
         clock.append(center);
 
         RESIDUES.forEach((residue, i) => {
           const angle = (i * 2 * Math.PI) / RESIDUES.length;
           const x = SIZE / 2 + RADIUS * Math.cos(angle) - ITEM / 2;
           const y = SIZE / 2 + RADIUS * Math.sin(angle) - ITEM / 2;
-          const node = el("div", "mod", String(residue));
+          const node = el("div", "modulo-clock-mod", String(residue));
           node.style.width = `${ITEM}px`;
           node.style.height = `${ITEM}px`;
           node.style.left = `${x.toFixed(1)}px`;
           node.style.top = `${y.toFixed(1)}px`;
           if (residue === active) {
-            node.classList.add("highlight");
             node.setAttribute("aria-current", "true");
           }
           clock.append(node);

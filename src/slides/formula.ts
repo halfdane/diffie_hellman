@@ -15,7 +15,7 @@ export function formulaSlide(
       return {
         render() {
           host.replaceChildren(
-            math(text.steps.main.show?.formula ?? "", "formula"),
+            math(text.steps.main.show?.formula ?? "", "formula-display"),
           );
         },
         dispose() {

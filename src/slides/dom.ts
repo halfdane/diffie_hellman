@@ -11,7 +11,7 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-export function math(tex: string, className = "math-line"): HTMLElement {
+export function math(tex: string, className: string): HTMLElement {
   const div = el("div", className);
   div.innerHTML = katex.renderToString(tex, {
     displayMode: true,

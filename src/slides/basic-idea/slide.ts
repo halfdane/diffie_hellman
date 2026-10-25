@@ -19,7 +19,10 @@ export const basicIdeaSlide: SlideModule<StepId, Slot> = {
         if (step >= 1) list.append(el("li", "", show("one-way").oneWay ?? ""));
         if (step >= 2)
           list.append(el("li", "", show("commutative").commutative ?? ""));
-        quote.append(list, el("p", "cite", show("intro").cite ?? ""));
+        quote.append(
+          list,
+          el("p", "basic-idea-cite", show("intro").cite ?? ""),
+        );
         host.replaceChildren(
           el("h2", "", show("intro").heading ?? text.title),
           quote,

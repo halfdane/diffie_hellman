@@ -17,13 +17,13 @@ body {
   height: 100%;
 }
 
-.stage {
+.deck-stage {
   width: var(--stage-w);
   height: var(--stage-h);
   transform-origin: top left;
 }
 
-.slide {
+.deck-slide {
   box-sizing: border-box;
   height: 100%;
   padding: 48px 64px;
@@ -41,7 +41,7 @@ body {
   font-size: 1rem;
 }
 
-.overview {
+.deck-overview {
   position: fixed;
   inset: 0;
   overflow: auto;
@@ -52,7 +52,7 @@ body {
   background: Canvas;
 }
 
-.overview-cell {
+.deck-overview-cell {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -64,7 +64,7 @@ body {
   cursor: pointer;
 }
 
-.thumb {
+.deck-thumb {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -72,39 +72,9 @@ body {
   pointer-events: none;
 }
 
-.thumb-inner {
+.deck-thumb-inner {
   width: var(--stage-w);
   height: var(--stage-h);
   transform-origin: top left;
   transform: scale(0.18);
-}
-
-/* Slide 7: modulo clock. Highlight uses outline, weight and a filled background, not colour alone. */
-.clock {
-  position: relative;
-  margin: 0 auto;
-}
-
-.clock-center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.mod {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  border-radius: 50%;
-  font-size: 1.6rem;
-}
-
-.mod.highlight {
-  font-weight: 700;
-  border: 4px solid CanvasText;
-  background: Mark;
-  color: MarkText;
 }

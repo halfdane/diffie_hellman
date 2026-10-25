@@ -13,13 +13,13 @@ export const calculatorSlide: SlideModule<StepId, Slot> = {
     return {
       render() {
         const show = text.steps.main.show ?? {};
-        const img = el("img", "qr");
+        const img = el("img", "calculator-qr");
         img.src = asset("img/qrcode.png");
         img.alt = show.qrAlt ?? "";
         host.replaceChildren(
           el("h2", "", show.heading ?? text.title),
-          el("p", "link", show.url ?? ""),
-          el("p", "link", show.shortUrl ?? ""),
+          el("p", "calculator-link", show.url ?? ""),
+          el("p", "calculator-link", show.shortUrl ?? ""),
           img,
         );
       },
