@@ -34,9 +34,10 @@ describe("computeKeys", () => {
       A: "",
       K: "",
     });
+    // K does not depend on g
     expect(computeKeys({ g: "x", p: "7", a: "4", B: "5" })).toEqual({
       A: "",
-      K: "",
+      K: "2",
     });
   });
 
