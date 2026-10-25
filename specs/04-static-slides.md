@@ -31,7 +31,7 @@ Texts and narration come verbatim from `notes/slides.md`. This file fixes ids, s
 | 19 | `questions` | heading | `main` |
 | 20 | `references` | own | `main` |
 
-Missing (animations, own specs later): 2 `intro`, 8 `exponential`, 12 `commutative-2`, 17 `elliptic`.
+Missing (animations, own specs later): 2 `intro`, 8 `exponential`, 17 `elliptic`.
 
 ## Slide 7: modulo clock
 
@@ -42,6 +42,17 @@ Missing (animations, own specs later): 2 `intro`, 8 `exponential`, 12 `commutati
 - The highlight is marked with border, bold weight, background and `aria-current`, not by colour alone.
 - Center label is a KaTeX slot (`center`), kept as the author's `\mathbb Z_{/ 11}`.
 - Not decided: a visible "18 mod 11 = 7" label per step.
+
+## Slide 12: Alice and Bob (commutative-2)
+
+- Id `commutative-2`, steps `intro`, `equal`, `heads`, `alice`, `bob`, `swap`, `result` (7 states).
+- The intermediate steps `3^(4*5)` and `3^(5*4)` are dropped (author decision). The chain `(3^4)^5 = 3^(4*5) = 3^(5*4) = (3^5)^4` appears at once in step `equal`.
+- Notation uses brackets: `(3^4)^5` (author agreed, will rework later).
+- A visibility table in `slide.ts` (`VISIBLE`) defines which part shows at which step. It is the whole behaviour.
+- The DOM is built once. Steps only change `data-shown` and `data-flown`. CSS transitions animate the flight in step `swap`. `render` stays idempotent and independent of history.
+- In `swap` the received values start on the other side, one row up, and move to their place. In `result` they are replaced by the final values with `=` between.
+- Colours: Okabe-Ito blue for Alice and orange for Bob (replaces blue and green). People are also labelled by text ("ALICE (4)", "BOB (5)") and by column.
+- `prefers-reduced-motion` turns the transitions off.
 
 ## Decisions applied
 

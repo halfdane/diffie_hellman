@@ -1,0 +1,93 @@
+/* Slide 12. Every class starts with `commutative-2-`. Visibility and motion come from data attributes. */
+.commutative-2-chain {
+  position: relative;
+  min-height: 4rem;
+}
+
+.commutative-2-chain .commutative-2-part {
+  position: absolute;
+  inset: 0;
+}
+
+.commutative-2-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 5rem;
+  margin-top: 2rem;
+}
+
+.commutative-2-head,
+.commutative-2-board .commutative-2-formula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.commutative-2-head {
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.commutative-2-part {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.6s ease-in-out,
+    visibility 0.6s,
+    transform 1s ease-in-out;
+}
+
+.commutative-2-part[data-shown="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* grid placement: row 1 heads, row 2 own values, row 3 received values and final result */
+.commutative-2-part--head-alice {
+  grid-area: 1 / 1;
+}
+.commutative-2-part--head-bob {
+  grid-area: 1 / 2;
+}
+.commutative-2-part--own-alice {
+  grid-area: 2 / 1;
+}
+.commutative-2-part--own-bob {
+  grid-area: 2 / 2;
+}
+.commutative-2-part--recv-alice {
+  grid-area: 3 / 1;
+}
+.commutative-2-part--recv-bob {
+  grid-area: 3 / 2;
+}
+.commutative-2-part--final-alice {
+  grid-area: 3 / 1;
+}
+.commutative-2-part--final-bob {
+  grid-area: 3 / 2;
+}
+.commutative-2-part--final-equals {
+  grid-area: 3 / 1 / 3 / 3;
+  justify-self: center;
+}
+
+/* Received values start on the other side, one row up, and fly to their place. */
+.commutative-2-part--recv-alice {
+  transform: translate(100%, -100%);
+}
+.commutative-2-part--recv-bob {
+  transform: translate(-100%, -100%);
+}
+.commutative-2-board[data-flown="true"] .commutative-2-part--recv-alice,
+.commutative-2-board[data-flown="true"] .commutative-2-part--recv-bob {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commutative-2-part {
+    transition: none;
+  }
+}
