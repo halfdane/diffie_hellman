@@ -4,27 +4,37 @@ Status: draft, awaiting author review.
 
 ## Principles
 
-- Content is data. Slide code does not contain German text.
-- One content module per slide and language: `src/content/<lang>/<slide-id>.ts`.
-- German is the only filled language. The structure allows more (goal G12, G22).
-- Content modules are typed TypeScript objects. The compiler rejects missing fields.
-- Slide order lives in one list, `src/slides/index.ts`. Content files do not define order.
+- Text is data. Slide drawing code contains no German text.
+- Each slide is a folder: `src/slides/<id>/slide.ts` (steps and drawing) and `src/slides/<id>/<lang>.ts` (text).
+- German (`de.ts`) is the only filled language. A second language is planned (goals G12, G22) and is one more file per slide.
+- Slide order lives in one list, `src/slides/index.ts`. It is written by hand and is not generated.
+- Steps have stable ids. Text files map ids to text. They do not rely on position.
+- Typed slots: the slide declares its slot names. A text file that misses or misspells a slot or an id fails to compile.
 
 ## Schema
 
 ```ts
-interface SlideContent {
-  title: string;              // used in the overview and as slide heading
-  steps: StepContent[];       // length must equal the slide's stepCount
+interface StepText<Slot extends string> {
+  show?: Partial<Record<Slot, string>>;  // named text slots the slide renders
+  speak: string;                         // author narration, spoken form
+  read?: string;                         // written text for self-learners (optional)
+  aside?: string;                        // extra for maths-minded readers (optional)
+  cue?: string;                          // stage direction for the author, never shown to the audience
 }
 
-interface StepContent {
-  show?: Record<string, string>;  // named text slots the slide renders (e.g. { heading, line1 })
-  speak: string;                  // author narration, spoken form, verbatim from notes/slides.md
-  read?: string;                  // written text for self-learners (optional)
-  aside?: string;                 // extra for maths-minded readers (optional)
-  cue?: string;                   // stage direction for the author, never shown to the audience
+interface SlideText<Id extends string, Slot extends string> {
+  title: string;                         // overview and heading
+  steps: Record<Id, StepText<Slot>>;     // exactly the ids the slide declares
 }
+```
+
+Example (slide 6):
+
+```ts
+// slide.ts
+export const stepIds = ["intro", "mod-4-3", "mod-5-3", "mod-6-3", "mod-7-3", "mod-8-3"] as const;
+// de.ts
+const de: SlideText<StepId, Slot> = { title: "...", steps: { intro: {...}, "mod-4-3": {...}, ... } };
 ```
 
 ## Field rules
@@ -39,29 +49,31 @@ interface StepContent {
 
 ## Step count
 
-- The content file is the single source of the step count. `Slide.stepCount` is derived: `stepCount = content.steps.length`. No second number exists.
-- `render(step)` must handle every `step` in `0 .. stepCount-1`. A unit test renders every step of every slide and expects no error.
+- The slide module is the single source of the step count: `stepCount = stepIds.length`.
+- A text file has exactly the keys of `stepIds`. The compiler checks this. A unit test checks the same at runtime for every language.
+- `render(step)` must handle every step. A unit test renders every step of every slide.
 - Step 0 is the entry state. Its `speak` is what the author says on arrival.
 - A step with nothing new to say has `speak: ""`. This is allowed and explicit.
-- Adding a step means adding one entry to `steps` and handling it in `render`.
+- Adding a step means: add one id to `stepIds`, handle it in `render`, add one entry per language.
+- Inserting a step in the middle moves no text, because text is keyed by id.
 
 ## Language handling
 
 - The active language comes from `?lang=de` in the URL, default `de`.
-- Missing language -> fall back to `de` and log a console warning in dev builds.
-- A test checks that every language file has the same step count as the German one.
+- Missing language -> fall back to `de` for that slide and log a console warning in dev builds.
+- A test checks that every language file has exactly the step ids of the slide.
 - Images that contain text are avoided so that they need no translation.
 
 ## Source material
 
 - The narration for all 20 slides is already in `notes/slides.md`.
 - A one-time migration copies each narration into `speak`, verbatim.
-- After migration `notes/slides.md` is frozen history. `src/content` is the source of truth.
+- After migration `notes/slides.md` is frozen history. The slide folders are the source of truth.
 
 ## Acceptance tests
 
-- C1. Every slide has a content module in `de`.
+- C1. Every slide has a `de.ts`.
 - C2. Every step of every slide renders without error.
 - C3. No content string contains an en dash or em dash.
-- C4. Every other language has the same step counts as `de`.
+- C4. Every language file has exactly the step ids of its slide.
 - C5. No slide module under `src/slides` contains a German literal (checked by a simple lint rule or test).

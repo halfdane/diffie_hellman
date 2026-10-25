@@ -1,6 +1,6 @@
-export interface StepContent {
-  /** Named text slots that the slide module renders. */
-  show?: Record<string, string>;
+export interface StepText<Slot extends string = string> {
+  /** Named text slots that the slide renders. */
+  show?: Partial<Record<Slot, string>>;
   /** Author narration in spoken form. */
   speak: string;
   /** Written text for self-learners. */
@@ -11,7 +11,10 @@ export interface StepContent {
   cue?: string;
 }
 
-export interface SlideContent {
+export interface SlideText<Id extends string, Slot extends string> {
   title: string;
-  steps: StepContent[];
+  /** Exactly the step ids the slide declares. */
+  steps: Record<Id, StepText<Slot>>;
 }
+
+export type Lang = "de";

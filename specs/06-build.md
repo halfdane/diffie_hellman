@@ -50,8 +50,7 @@ specs/            specs, source of truth for behaviour
 notes/            walkthrough notes from the author (input for content)
 src/
   deck/           navigation state machine, overview, hash, notes
-  slides/         one module per slide
-  content/de/     German content, one file per slide
+  slides/<id>/    slide.ts (steps, drawing) and de.ts (text), one folder per slide
   math/           modPow, exponential functions, calculator, cipher
   theme/          CSS, light and dark themes
 public/           local assets

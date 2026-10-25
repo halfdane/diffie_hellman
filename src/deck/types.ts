@@ -1,4 +1,4 @@
-import type { SlideContent } from "../content/types";
+import type { StepText } from "../content/types";
 
 /** A mounted slide instance. See specs/01-navigation.md. */
 export interface Slide {
@@ -8,12 +8,14 @@ export interface Slide {
   dispose(): void;
 }
 
-export type SlideFactory = (host: HTMLElement, content: SlideContent) => Slide;
-
+/** What the deck runtime sees: a slide with its text resolved for one language. */
 export interface SlideDef {
   id: string;
-  content: SlideContent;
-  create: SlideFactory;
+  title: string;
+  stepIds: readonly string[];
+  /** Text per step, in the order of `stepIds`. */
+  steps: StepText[];
+  create(host: HTMLElement): Slide;
 }
 
-export const stepCountOf = (def: SlideDef): number => def.content.steps.length;
+export const stepCountOf = (def: SlideDef): number => def.stepIds.length;

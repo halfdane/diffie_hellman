@@ -23,7 +23,7 @@ describe("content (C2, C3)", () => {
   it("renders every step of every slide without error", () => {
     for (const def of slides) {
       const host = document.createElement("div");
-      const slide = def.create(host, def.content);
+      const slide = def.create(host);
       for (let s = 0; s < stepCountOf(def); s++) {
         expect(() => slide.render(s)).not.toThrow();
         expect(() => slide.render(s)).not.toThrow(); // idempotent
@@ -33,7 +33,7 @@ describe("content (C2, C3)", () => {
   });
 
   it("uses no en or em dashes", () => {
-    const text = JSON.stringify(slides.map((s) => s.content));
+    const text = JSON.stringify(slides.map((s) => [s.title, s.steps]));
     expect(text).not.toMatch(/[\u2013\u2014]/);
   });
 });
@@ -106,7 +106,7 @@ describe("overview (A4)", () => {
     const cells = root.querySelectorAll(".overview-cell");
     expect(cells.length).toBe(slides.length);
     slides.forEach((def, i) => {
-      expect(cells[i]?.textContent).toContain(def.content.title);
+      expect(cells[i]?.textContent).toContain(def.title);
       expect(cells[i]?.textContent).toContain(String(i + 1));
     });
     expect(root.querySelectorAll(".overview-cell .thumb").length).toBe(
@@ -149,7 +149,7 @@ describe("overview (A4)", () => {
 describe("notes (N1, N2)", () => {
   it("mode off has no note text in the DOM", () => {
     expect(root.querySelector("[data-notes]")).toBeNull();
-    const speak = slides[0]?.content.steps[0]?.speak.slice(0, 30) as string;
+    const speak = slides[0]?.steps[0]?.speak.slice(0, 30) as string;
     expect(root.textContent).not.toContain(speak);
   });
 
@@ -177,8 +177,8 @@ describe("disposal (A7)", () => {
     let disposed = 0;
     const defs = slides.map((d) => ({
       ...d,
-      create: (h: HTMLElement, c: typeof d.content) => {
-        const s = d.create(h, c);
+      create: (h: HTMLElement) => {
+        const s = d.create(h);
         return {
           render: (step: number) => s.render(step),
           dispose: () => {
@@ -194,5 +194,23 @@ describe("disposal (A7)", () => {
     new Deck(r, defs).start();
     press("ArrowRight");
     expect(disposed).toBe(1);
+  });
+});
+
+describe("text files (C1, C4)", () => {
+  it("has a German text for every step id of every slide", () => {
+    for (const def of slides) {
+      expect(def.steps.length).toBe(def.stepIds.length);
+      for (const step of def.steps) {
+        expect(step).toBeDefined();
+        expect(typeof step.speak).toBe("string");
+      }
+    }
+  });
+
+  it("step ids are unique within a slide", () => {
+    for (const def of slides) {
+      expect(new Set(def.stepIds).size).toBe(def.stepIds.length);
+    }
   });
 });

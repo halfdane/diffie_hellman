@@ -99,7 +99,7 @@ export class Deck {
       this.current?.dispose();
       const def = this.defs[pos.slide] as SlideDef;
       this.slideHost.replaceChildren();
-      this.current = def.create(this.slideHost, def.content);
+      this.current = def.create(this.slideHost);
       this.currentIndex = pos.slide;
     }
     this.pos = pos;
@@ -133,7 +133,7 @@ export class Deck {
       this.notes.setAttribute("aria-label", "Notizen");
       this.root.append(this.notes);
     }
-    const step = this.defs[this.pos.slide]?.content.steps[this.pos.step];
+    const step = this.defs[this.pos.slide]?.steps[this.pos.step];
     const parts: HTMLElement[] = [];
     const add = (cls: string, text: string | undefined) => {
       if (!text) return;
@@ -171,12 +171,12 @@ export class Deck {
 
       const label = document.createElement("span");
       label.className = "overview-label";
-      label.textContent = `${i + 1} ${def.content.title}`;
+      label.textContent = `${i + 1} ${def.title}`;
 
       cell.append(thumb, label);
       overlay.append(cell);
 
-      const slide = def.create(inner, def.content);
+      const slide = def.create(inner);
       slide.render(stepCountOf(def) - 1);
       this.thumbs.push(slide);
     });

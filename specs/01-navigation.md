@@ -57,14 +57,18 @@ Status: approved.
 
 ```ts
 interface Slide {
-  id: string;            // stable, used in tests and the hash
-  title: string;         // German, used in the overview
-  stepCount: number;     // >= 1
-  render(step: number): void;
-  dispose(): void;       // stops timers, rAF loops, listeners
+  render(step: number): void;  // pure in `step`, idempotent
+  dispose(): void;             // stops timers, rAF loops, listeners
+}
+
+interface SlideModule<Id extends string, Slot extends string> {
+  id: string;                  // stable, used in tests
+  stepIds: readonly Id[];      // the slide owns its steps, in order
+  create(host: HTMLElement, text: SlideText<Id, Slot>): Slide;
 }
 ```
 
+- `stepCount = stepIds.length`. The slide module is the only source of the step count.
 - `render` is idempotent.
 - `dispose` runs when the slide is left. Re-entry builds a fresh instance.
 - Canvas slides (2, 8) and the JSXGraph slide (17) use `render(step)` as well.
@@ -80,7 +84,7 @@ interface Slide {
 - A6. For every slide and step, drawing from scratch equals the state reached by stepping there.
 - A7. `dispose` leaves no running timer or rAF callback.
 
-## Step counts (from `notes/slides.md`, to be confirmed per slide spec)
+## Step counts (from `notes/slides.md`, each slide module owns its own)
 
 | Slide | States |
 |---|---|
