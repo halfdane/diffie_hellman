@@ -1,4 +1,4 @@
-import type { Lang } from "../content/types";
+import { DEFAULT_SHOP, type DeckOptions } from "../deck/options";
 import type { SlideDef } from "../deck/types";
 import { de as basicIdeaDe } from "./basic-idea/de";
 import { basicIdeaSlide } from "./basic-idea/slide";
@@ -45,28 +45,32 @@ import { titleSlide } from "./title/slide";
 /**
  * The fixed slide order, written by hand (see notes/slides.md for the full 20).
  */
-export function buildSlides(lang: Lang = "de"): SlideDef[] {
+export function buildSlides(
+  options: DeckOptions = { lang: "de", shop: DEFAULT_SHOP },
+): SlideDef[] {
+  const { lang } = options;
+  const vars = { shop: options.shop };
   return [
-    resolve(titleSlide, { de: titleDe }, lang), // 1
-    resolve(introSlide, { de: introDe }, lang), // 2
-    resolve(situationSlide, { de: situationDe }, lang), // 3
-    resolve(basicIdeaSlide, { de: basicIdeaDe }, lang), // 4
-    resolve(formulaPartsSlide, { de: formulaPartsDe }, lang), // 5
-    resolve(moduloSlide, { de: moduloDe }, lang), // 6
-    resolve(moduloClockSlide, { de: moduloClockDe }, lang), // 7
-    resolve(exponentialSlide, { de: exponentialDe }, lang), // 8
-    resolve(formulaOnewaySlide, { de: formulaOnewayDe }, lang), // 9
-    resolve(powerSlide, { de: powerDe }, lang), // 10
-    resolve(commutative1Slide, { de: commutative1De }, lang), // 11
-    resolve(commutative2Slide, { de: commutative2De }, lang), // 12
-    resolve(formulaCommutativeSlide, { de: formulaCommutativeDe }, lang), // 13
-    resolve(calculatorSlide, { de: calculatorDe }, lang), // 14
-    resolve(selfdoSlide, { de: selfdoDe }, lang), // 15
-    resolve(ellipticTitleSlide, { de: ellipticTitleDe }, lang), // 16
-    resolve(ellipticSlide, { de: ellipticDe }, lang), // 17
-    resolve(thanksSlide, { de: thanksDe }, lang), // 18
-    resolve(questionsSlide, { de: questionsDe }, lang), // 19
-    resolve(referencesSlide, { de: referencesDe }, lang), // 20
+    resolve(titleSlide, { de: titleDe }, lang, vars), // 1
+    resolve(introSlide, { de: introDe }, lang, vars), // 2
+    resolve(situationSlide, { de: situationDe }, lang, vars), // 3
+    resolve(basicIdeaSlide, { de: basicIdeaDe }, lang, vars), // 4
+    resolve(formulaPartsSlide, { de: formulaPartsDe }, lang, vars), // 5
+    resolve(moduloSlide, { de: moduloDe }, lang, vars), // 6
+    resolve(moduloClockSlide, { de: moduloClockDe }, lang, vars), // 7
+    resolve(exponentialSlide, { de: exponentialDe }, lang, vars), // 8
+    resolve(formulaOnewaySlide, { de: formulaOnewayDe }, lang, vars), // 9
+    resolve(powerSlide, { de: powerDe }, lang, vars), // 10
+    resolve(commutative1Slide, { de: commutative1De }, lang, vars), // 11
+    resolve(commutative2Slide, { de: commutative2De }, lang, vars), // 12
+    resolve(formulaCommutativeSlide, { de: formulaCommutativeDe }, lang, vars), // 13
+    resolve(calculatorSlide, { de: calculatorDe }, lang, vars), // 14
+    resolve(selfdoSlide, { de: selfdoDe }, lang, vars), // 15
+    resolve(ellipticTitleSlide, { de: ellipticTitleDe }, lang, vars), // 16
+    resolve(ellipticSlide, { de: ellipticDe }, lang, vars), // 17
+    resolve(thanksSlide, { de: thanksDe }, lang, vars), // 18
+    resolve(questionsSlide, { de: questionsDe }, lang, vars), // 19
+    resolve(referencesSlide, { de: referencesDe }, lang, vars), // 20
   ];
 }
 

@@ -10,11 +10,12 @@ export const de: SlideText<StepId, Slot> = {
     },
     shop: {
       show: {
-        shopAlt: "Ein Laden mit dem Schild otto.de: der Server des Shops",
-        shopSign: "otto.de",
+        shopAlt: "Ein Laden mit dem Schild {shop}: der Server des Shops",
+        shopSign: "{shop}",
       },
       speak:
         "z.B. bei Ebay, dann gibt es dabei einen Zeitpunkt, wo ich dann ebay auch sagen muss, wie ich bezahlen will.",
+      cue: "Der Laden heißt hier {shop}. Ein anderer Name für diesen Workshop: ?shop=Name in der URL.",
     },
     secret: {
       show: { secret: "7626" },

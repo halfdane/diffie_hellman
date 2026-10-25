@@ -57,10 +57,20 @@ const de: SlideText<StepId, Slot> = { title: "...", steps: { intro: {...}, "mod-
 - Adding a step means: add one id to `stepIds`, handle it in `render`, add one entry per language.
 - Inserting a step in the middle moves no text, because text is keyed by id.
 
+## Placeholders and URL options
+
+- Text fields may contain placeholders `{name}`. They are filled when a slide is bound to its text (`resolve` in `src/slides/define.ts`), in `title`, `show`, `speak`, `read`, `aside` and `cue`.
+- `{shop}`: the shop of slide 2. Default `ebay`, set per workshop with `?shop=Name` (at most 24 characters, `src/deck/options.ts`).
+  - Used on the shop sign, in its accessible name and in the visible texts of slide 3.
+  - The narration (`speak`) keeps its own words for now (author decision: it will be reworked anyway).
+  - The notes of slide 1 and slide 2 say which shop is set and how to change it, so the option is not forgotten.
+- URL options apply to the deck and to the notes window, which opens with the same URL.
+- A test checks that no placeholder stays unfilled on any slide.
+
 ## Language handling
 
-- The active language comes from `?lang=de` in the URL, default `de`.
-- Missing language -> fall back to `de` for that slide and log a console warning in dev builds.
+- The active language comes from `?lang=` in the URL, default `de`. An unknown language falls back to `de`. `<html lang>` follows the language.
+- A missing text file for a language falls back to `de` for that slide.
 - A test checks that every language file has exactly the step ids of the slide.
 - Images that contain text are avoided so that they need no translation.
 
