@@ -56,8 +56,12 @@
   fill: var(--plot-dot);
 }
 
-.elliptic-start {
+.elliptic-start--drag {
   cursor: grab;
+}
+
+.elliptic-equation[hidden] {
+  display: none;
 }
 
 .elliptic-label {

@@ -96,50 +96,24 @@ export function defaultParam(c: Curve): number {
   return Math.sqrt(Math.max(1, -largestRoot(c)));
 }
 
-const inView = (p: Pt, margin = 0.92): boolean =>
-  Math.abs(p.x) <= LIM * margin && Math.abs(p.y) <= LIM * margin;
-
-const cache = new Map<string, number>();
+export interface Start {
+  x: number;
+  half: "upper" | "lower";
+}
 
 /**
- * A start point from which as much of an n-bounce chain as possible stays in view,
- * with the numbered points as far apart as possible.
+ * The fixed curve and start point used from the step `move` on. Chosen once by a search:
+ * five bounces stay in view, land far from every earlier point, and wander around.
  */
-export function convenientParam(c: Curve, n: number): number {
-  const key = `${c.a}|${c.b}|${n}`;
-  const hit = cache.get(key);
-  if (hit !== undefined) return hit;
+export const SAFE: { curve: Curve; start: Start } = {
+  curve: { a: -2.5, b: 5 },
+  start: { x: 2, half: "upper" },
+};
 
-  let best = defaultParam(c);
-  let bestScore = -1;
-  let bestSpread = -1;
-  for (let u = -3; u <= 3; u += 0.005) {
-    const start = pointAt(c, u);
-    if (!inView(start)) continue;
-    const jumps = chain(c, start, n);
-    let score = 0;
-    for (const j of jumps) {
-      if (!inView(j.hit) || !inView(j.land)) break;
-      score++;
-    }
-    const points = [start, ...jumps.slice(0, score).map((j) => j.land)];
-    let spread = Number.POSITIVE_INFINITY;
-    for (let i = 0; i < points.length; i++) {
-      for (let k = i + 1; k < points.length; k++) {
-        const p = points[i] as Pt;
-        const q = points[k] as Pt;
-        spread = Math.min(spread, Math.hypot(p.x - q.x, p.y - q.y));
-      }
-    }
-    if (score > bestScore || (score === bestScore && spread > bestSpread)) {
-      best = u;
-      bestScore = score;
-      bestSpread = spread;
-    }
-  }
-  if (cache.size > 500) cache.clear();
-  cache.set(key, best);
-  return best;
+/** Parameter of a start point given as x and half. */
+export function startParam(c: Curve, s: Start): number {
+  const y = Math.sqrt(Math.max(0, f(c, s.x)));
+  return paramOf(c, { x: s.x, y: s.half === "upper" ? y : -y });
 }
 
 const fmt = (v: number): string => (Math.round(v * 1000) / 1000).toString();
@@ -217,7 +191,7 @@ export interface StepState {
   jumps: number;
   /** Parts of the next bounce that are already visible. */
   partial: "none" | "tangent" | "hit";
-  /** Point 0 sits at its first place (`before`) or at the convenient place (`after`). */
+  /** `before`: the curve follows the sliders. `after`: the fixed curve and start point `SAFE`. */
   phase: "before" | "after";
   sliders: boolean;
   commute: boolean;

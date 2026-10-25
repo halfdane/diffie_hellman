@@ -4,7 +4,6 @@ import { slides } from "../src/slides";
 import {
   type Curve,
   chain,
-  convenientParam,
   curvePaths,
   defaultParam,
   double,
@@ -13,6 +12,8 @@ import {
   largestRoot,
   paramOf,
   pointAt,
+  SAFE,
+  startParam,
   stateAt,
   stepIds,
 } from "../src/slides/elliptic/model";
@@ -90,28 +91,49 @@ describe("doubling", () => {
   });
 });
 
-describe("start points", () => {
-  it("the convenient start keeps a full chain of five jumps in view on the default curve", () => {
-    const start = pointAt(DEFAULT, convenientParam(DEFAULT, 5));
-    const jumps = chain(DEFAULT, start, 5);
+describe("fixed curve and start", () => {
+  const c = SAFE.curve;
+  const start = pointAt(c, startParam(c, SAFE.start));
+  const jumps = chain(c, start, 5);
+  const points = [start, ...jumps.flatMap((j) => [j.hit, j.land])];
+
+  it("is not singular", () => {
+    expect(Math.abs(4 * c.a ** 3 + 27 * c.b ** 2)).toBeGreaterThan(10);
+  });
+
+  it("starts on the curve at the given x and half", () => {
+    expect(start.x).toBeCloseTo(SAFE.start.x, 6);
+    expect(start.y > 0).toBe(SAFE.start.half === "upper");
+  });
+
+  it("keeps all five bounces in view", () => {
     expect(jumps.length).toBe(5);
-    const inView = (p: { x: number; y: number }) =>
-      Math.abs(p.x) <= LIM && Math.abs(p.y) <= LIM;
-    expect(inView(start)).toBe(true);
-    for (const j of jumps) expect(inView(j.hit) && inView(j.land)).toBe(true);
+    for (const p of points)
+      expect(Math.abs(p.x) <= LIM && Math.abs(p.y) <= LIM).toBe(true);
   });
 
-  it("the convenient start differs from the default start, so the move is visible", () => {
-    const a = pointAt(DEFAULT, defaultParam(DEFAULT));
-    const b = pointAt(DEFAULT, convenientParam(DEFAULT, 5));
-    expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(0.3);
-  });
-
-  it("always returns a finite start, for every curve", () => {
-    for (const c of grid) {
-      expect(Number.isFinite(convenientParam(c, 5))).toBe(true);
-      expect(Number.isFinite(defaultParam(c))).toBe(true);
+  it("never lands near an earlier point", () => {
+    for (let i = 0; i < points.length; i++) {
+      for (let k = i + 1; k < points.length; k++) {
+        const p = points[i] as { x: number; y: number };
+        const q = points[k] as { x: number; y: number };
+        expect(Math.hypot(p.x - q.x, p.y - q.y)).toBeGreaterThan(0.5);
+      }
     }
+  });
+
+  it("wanders: the bounces change sides of the x axis more than once", () => {
+    const seq = [start, ...jumps.map((j) => j.land)];
+    let sides = 0;
+    for (let i = 1; i < seq.length; i++) {
+      if (
+        Math.sign((seq[i] as { y: number }).y) !==
+        Math.sign((seq[i - 1] as { y: number }).y)
+      ) {
+        sides++;
+      }
+    }
+    expect(sides).toBeGreaterThanOrEqual(2);
   });
 });
 
@@ -165,17 +187,54 @@ describe("elliptic slide", () => {
     slide.dispose();
   });
 
-  it("fades every bounce arrow except the latest one", () => {
+  it("fades a jump arrow as soon as a newer tangent shows", () => {
     const def = slides.find((d) => d.id === "elliptic");
     if (!def) throw new Error("no elliptic slide");
     const host = document.createElement("div");
     const slide = def.create(host);
     for (let s = 0; s < def.stepIds.length; s++) {
       slide.render(s);
-      const arrows = host.querySelectorAll(".elliptic-jump");
-      const old = host.querySelectorAll(".elliptic-jump.elliptic-jump--old");
-      if (arrows.length > 0) expect(old.length).toBe(arrows.length - 1);
+      const tangents = host.querySelectorAll(".elliptic-tangent").length;
+      const arrows = host.querySelectorAll(".elliptic-jump").length;
+      const bright = host.querySelectorAll(
+        ".elliptic-jump:not(.elliptic-jump--old)",
+      ).length;
+      expect(bright).toBeLessThanOrEqual(1);
+      if (tangents > arrows) expect(bright).toBe(0);
     }
     slide.dispose();
+  });
+
+  it("hides the formula together with the sliders", () => {
+    const def = slides.find((d) => d.id === "elliptic");
+    if (!def) throw new Error("no elliptic slide");
+    const host = document.createElement("div");
+    const slide = def.create(host);
+    for (let s = 0; s < def.stepIds.length; s++) {
+      slide.render(s);
+      const controls = host.querySelector(".elliptic-controls") as HTMLElement;
+      const formula = host.querySelector(".elliptic-equation") as HTMLElement;
+      expect(formula.hidden).toBe(controls.hidden);
+    }
+    slide.dispose();
+  });
+
+  it("ignores the sliders once the curve is fixed", () => {
+    const def = slides.find((d) => d.id === "elliptic");
+    if (!def) throw new Error("no elliptic slide");
+    const last = def.stepIds.length - 1;
+    const fresh = document.createElement("div");
+    def.create(fresh).render(last);
+    const host = document.createElement("div");
+    const slide = def.create(host);
+    slide.render(0);
+    const [a] = [...host.querySelectorAll("input")] as HTMLInputElement[];
+    if (!a) throw new Error("slider missing");
+    a.value = "4";
+    a.dispatchEvent(new Event("input"));
+    slide.render(last);
+    expect(host.querySelector("svg")?.innerHTML).toBe(
+      fresh.querySelector("svg")?.innerHTML,
+    );
   });
 });

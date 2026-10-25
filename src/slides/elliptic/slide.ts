@@ -4,16 +4,17 @@ import { el, math } from "../dom";
 import {
   type Curve,
   chain,
-  convenientParam,
   curvePaths,
   defaultParam,
   LIM,
-  MAX_JUMPS,
   type Pt,
   paramOf,
   pointAt,
+  SAFE,
+  type Start,
   type StepId,
   type StepState,
+  startParam,
   stateAt,
   stepIds,
 } from "./model";
@@ -30,7 +31,6 @@ export type Slot =
   | "youFirst";
 
 const NS = "http://www.w3.org/2000/svg";
-const DEFAULT: Curve = { a: -3, b: 3 };
 const GLIDE_MS = 2000;
 const MOVE_INDEX = stepIds.indexOf("move");
 const fmt = (v: number): string => String(Math.round(v * 1000) / 1000);
@@ -85,6 +85,30 @@ function label(p: Pt, n: number): SVGTextElement {
   return t;
 }
 
+/**
+ * Dev only: `?curve=a,b,x,upper|lower` replaces the fixed curve and start, to try values.
+ * The slider and drag values are printed to the console in dev builds for the same reason.
+ */
+function fixedSetting(): { curve: Curve; start: Start } {
+  if (!import.meta.env.DEV) return SAFE;
+  const raw = new URLSearchParams(location.search).get("curve");
+  const [a, b, x, half] = raw?.split(",") ?? [];
+  const n = [a, b, x].map(Number);
+  if (n.length !== 3 || !n.every(Number.isFinite)) return SAFE;
+  return {
+    curve: { a: n[0] as number, b: n[1] as number },
+    start: { x: n[2] as number, half: half === "lower" ? "lower" : "upper" },
+  };
+}
+
+function logSetting(c: Curve, p: Pt): void {
+  if (!import.meta.env.DEV) return;
+  const half = p.y < 0 ? "lower" : "upper";
+  console.info(`elliptic: ?curve=${fmt(c.a)},${fmt(c.b)},${fmt(p.x)},${half}`);
+}
+
+const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
+
 /** Slide 17: bouncing along an elliptic curve. Built by hand in SVG, no graph library. */
 export const ellipticSlide: SlideModule<StepId, Slot> = {
   id: "elliptic",
@@ -92,11 +116,13 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
   create(host, text) {
     const show = text.steps.curve.show ?? {};
     const end = text.steps.commute.show ?? {};
+    const fixed = fixedSetting();
+    const fixedParam = startParam(fixed.curve, fixed.start);
 
-    // Inputs of the slide. `render` is pure in (step, inputs).
-    const curve: Curve = { ...DEFAULT };
-    let paramBefore: number | null = null; // point 0 dragged before the move
-    let paramAfter: number | null = null; // point 0 dragged after the move
+    // Inputs of the slide before `move`. `render` is pure in (step, inputs).
+    // The sliders start at the fixed curve, so nothing jumps at `move` when they were not touched.
+    const curve: Curve = { ...fixed.curve };
+    let dragged: number | null = null;
     let current = 0;
     let frame = 0;
 
@@ -106,7 +132,8 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
       role: "img",
       "aria-label": show.plotLabel ?? "",
     });
-    plot.append(root, math(show.equation ?? "", "elliptic-equation"));
+    const equation = math(show.equation ?? "", "elliptic-equation");
+    plot.append(root, equation);
 
     const legend = el("div", "elliptic-legend");
     legend.append(
@@ -128,7 +155,8 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
       input.addEventListener("input", () => {
         const v = Number(input.value);
         if (Number.isFinite(v)) curve[key] = v;
-        paint(stateAt(current), null);
+        paint(stateAt(current));
+        logSetting(curve, pointAt(curve, beforeParam()));
       });
       // After mouse use the slider gives the focus back, so the arrow keys navigate again.
       input.addEventListener("pointerup", () => input.blur());
@@ -141,25 +169,33 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
     );
     plot.append(controls);
 
-    const startParam = (s: StepState): number =>
-      s.phase === "before"
-        ? (paramBefore ?? defaultParam(curve))
-        : (paramAfter ?? convenientParam(curve, MAX_JUMPS));
+    const beforeParam = (): number => dragged ?? defaultParam(curve);
 
-    /** Draws a state. `override` replaces the parameter of point 0 (used while gliding). */
-    const paint = (s: StepState, override: number | null): void => {
+    /** Curve and point 0 of a state. `glide` overrides both while point 0 moves to its fixed place. */
+    const setting = (s: StepState, glide?: { c: Curve; u: number }) =>
+      glide ??
+      (s.phase === "before"
+        ? { c: curve, u: beforeParam() }
+        : { c: fixed.curve, u: fixedParam });
+
+    const paint = (s: StepState, glide?: { c: Curve; u: number }): void => {
+      const { c, u } = setting(s, glide);
       const nodes: SVGElement[] = [
         svg("line", "elliptic-axis", { x1: -LIM, y1: 0, x2: LIM, y2: 0 }),
         svg("line", "elliptic-axis", { x1: 0, y1: -LIM, x2: 0, y2: LIM }),
-        ...curvePaths(curve).map((d) => svg("path", "elliptic-curve", { d })),
+        ...curvePaths(c).map((d) => svg("path", "elliptic-curve", { d })),
       ];
+      // The formula belongs to the sliders: both go when the curve becomes fixed.
       controls.hidden = !s.sliders;
+      equation.hidden = !s.sliders;
       legend.dataset.shown = String(s.commute);
 
       if (s.start) {
-        const start = pointAt(curve, override ?? startParam(s));
+        const start = pointAt(c, u);
         const need = s.jumps + (s.partial === "none" ? 0 : 1);
-        const jumps = chain(curve, start, need);
+        const jumps = chain(c, start, need);
+        const newerTangent = (i: number) =>
+          i < s.jumps - 1 || s.partial !== "none";
         const front: SVGElement[] = [];
         jumps.forEach((j, i) => {
           const done = i < s.jumps;
@@ -176,9 +212,9 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
             );
           }
           if (done) {
-            // The arrow of the latest bounce stays bright. It fades once the next bounce is done.
+            // A jump arrow fades with the next key press, as soon as a newer tangent shows.
             const arrow = jumpLine(j.hit, j.land);
-            if (i < s.jumps - 1)
+            if (newerTangent(i))
               for (const n of arrow) n.classList.add("elliptic-jump--old");
             nodes.push(...arrow);
             front.push(
@@ -206,20 +242,19 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
           ring(jumps[4]?.land, "me", 0.3);
           ring(jumps[4]?.land, "you", 0.42);
         }
-        nodes.push(
-          ...front,
-          svg("circle", "elliptic-start", {
-            cx: fmt(sx(start)),
-            cy: fmt(sy(start)),
-            r: 0.16,
-          }),
-          label(start, 0),
-        );
+        const startDot = svg("circle", "elliptic-start", {
+          cx: fmt(sx(start)),
+          cy: fmt(sy(start)),
+          r: 0.16,
+        });
+        if (s.phase === "before")
+          startDot.classList.add("elliptic-start--drag");
+        nodes.push(...front, startDot, label(start, 0));
       }
       root.replaceChildren(...nodes);
     };
 
-    // Drag point 0 along the curve.
+    // Drag point 0 along the curve. Only before `move`: afterwards the start is fixed.
     let dragging = false;
     const toMaths = (e: PointerEvent): Pt | null => {
       const ctm = root.getScreenCTM?.();
@@ -232,24 +267,23 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
     root.addEventListener("pointerdown", (e) => {
       if (
         !(e.target instanceof Element) ||
-        !e.target.classList.contains("elliptic-start")
-      )
+        !e.target.classList.contains("elliptic-start--drag")
+      ) {
         return;
+      }
       dragging = true;
-      cancelAnimationFrame(frame);
       root.setPointerCapture?.(e.pointerId);
       e.preventDefault();
     });
     root.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
+      if (!dragging || stateAt(current).phase !== "before") return;
       const p = toMaths(e);
       if (!p) return;
-      const s = stateAt(current);
-      if (s.phase === "before") paramBefore = paramOf(curve, p);
-      else paramAfter = paramOf(curve, p);
-      paint(s, null);
+      dragged = paramOf(curve, p);
+      paint(stateAt(current));
     });
     const stop = () => {
+      if (dragging) logSetting(curve, pointAt(curve, beforeParam()));
       dragging = false;
     };
     root.addEventListener("pointerup", stop);
@@ -266,25 +300,30 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
         cancelAnimationFrame(frame);
         const s = stateAt(current);
 
-        // Only the forward step into `move` glides. Every other change snaps.
+        // Only the forward step into `move` glides: the curve morphs to the fixed curve
+        // and point 0 slides to its fixed place. Every other change snaps.
         if (
           current === MOVE_INDEX &&
           previous === MOVE_INDEX - 1 &&
           !reducedMotion()
         ) {
-          const from = startParam(stateAt(previous));
-          const to = startParam(s);
+          const from = setting(stateAt(previous));
+          const to = setting(s);
           const t0 = performance.now();
+          const at = (t: number) => ({
+            c: { a: lerp(from.c.a, to.c.a, t), b: lerp(from.c.b, to.c.b, t) },
+            u: lerp(from.u, to.u, t),
+          });
           const tick = (now: number): void => {
             const t = progressAt(now - t0, GLIDE_MS);
-            paint(s, from + (to - from) * easeInOut(t));
+            paint(s, t < 1 ? at(easeInOut(t)) : undefined);
             if (t < 1) frame = requestAnimationFrame(tick);
           };
-          paint(s, from);
+          paint(s, at(0));
           frame = requestAnimationFrame(tick);
           return;
         }
-        paint(s, null);
+        paint(s);
       },
       dispose() {
         cancelAnimationFrame(frame);
