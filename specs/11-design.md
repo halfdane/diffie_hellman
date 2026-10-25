@@ -102,4 +102,4 @@ The formulas of this workshop are simple, so a small markup in the text files re
 
 ## Open layout questions
 
-- Slide 2: the pictures are small (140 px). This is decided together with the new SVG pictures (author decision).
+- Slide 2: pictograms are 160 px, code books 120 px (see `08-intro.md`).

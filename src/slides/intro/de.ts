@@ -9,7 +9,10 @@ export const de: SlideText<StepId, Slot> = {
       speak: "Wenn ich im Internet Einkaufen will",
     },
     shop: {
-      show: { shopAlt: "Das Logo von ebay: der Server des Shops" },
+      show: {
+        shopAlt: "Ein Laden mit dem Schild ebay: der Server des Shops",
+        shopSign: "ebay",
+      },
       speak:
         "z.B. bei Ebay, dann gibt es dabei einen Zeitpunkt, wo ich dann ebay auch sagen muss, wie ich bezahlen will.",
     },

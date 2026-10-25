@@ -6,7 +6,7 @@ Replaces the old canvas animation `intro.js`.
 ## Behaviour
 
 - 21 steps. Narration per step is in `src/slides/intro/de.ts` (verbatim from the author). The old code had 20; the author's pauses give 21.
-- The slide is plain DOM and CSS, not a canvas. Pictures are `<img>` elements with alt text. Numbers are text, so screen readers and the notes can read them.
+- The slide is plain DOM and CSS, not a canvas. Pictures are inline SVG pictograms (`src/slides/intro/pictures.ts`) with `role="img"` and an accessible name. Numbers are text, so screen readers and the notes can read them.
 - All behaviour is a table of changes per step in `src/slides/intro/model.ts` (`CHANGES`). A step lists only what is new. Scenes are built by applying the changes in order, so `sceneAt(step)` is pure and independent of history.
 - Appearance and motion come from data attributes (`data-shown`, `data-pos`, `data-cast`, `data-snap`) and CSS transitions. A moving number slides because its `data-pos` changes.
 - The two scene changes (steps `client`, `agent` and `present`) replace everything at once without sliding (`data-snap`).
@@ -22,14 +22,14 @@ Replaces the old canvas animation `intro.js`.
 
 - Step `sum` shows `7626 + 60811 = 68437` (author decision). The short variant was removed.
 - A copy splits off the original: it appears exactly where the original is, without fading, and then moves to its target. Both positions use the same box width and alignment, so only left and top change. The render code writes the start state, forces a layout, and then writes the target.
-- The pictures are the old ones, copied into `public/img/intro/` under role names (`client`, `shop`, `hacker`, `agent`, `hq`, `villain`, `codebook`). Swapping a picture means replacing a file. `public/img/intro/SOURCES.md` records the sources. Licences are not checked (author decision).
-- The old canvas drew the pictures at fixed sizes. Now they are 140 px wide boxes with `object-fit: contain`.
+- Pictures are own pictograms, one per role (`client`, `shop`, `hacker`, `agent`, `hq`, `villain`, `codebook`), 160 px (code books 120 px). Roles are recognisable by props: the cart, the shop sign, the balaclava in front of a green glow, the suit with bow tie and raised pistol, M behind a desk with his initial, the bald villain with high collar and a cat. The old photos and logos are gone, so no licence question remains.
+- Colours come from theme tokens (`--picture-light`, `--picture-mid`, `--picture-code`, accents). In dark mode inner fills turn dark, so the light outlines stay readable. The cat is white only in the light theme.
+- The shop sign shows a word from the language file (`shopSign`, "ebay"), not a logo.
 - In the old code the code books stayed visible during the return to the present until their own step. This is kept (`present` shows them, `no-codebooks` removes them).
 - The old code had hard-coded numbers in the sequence. The numbers now live in the text file.
 
 ## Not decided
 
-- Pictures: postponed to the layout and design phase. Goal: a stylised SVG set (client, shop, hacker, agent, M, Blofeld, code book) with colours from theme variables. Recognisable portraits cannot be drawn by hand as SVG, so props carry the roles (suit and gun, white cat, bald head).
 - Final look: sizes, spacing, colours of the line (design phase).
 - The film role names in the text: agent, headquarters and villain are used in the alt texts, and the narration says "James Bond", "M" and "Blofeld".
 

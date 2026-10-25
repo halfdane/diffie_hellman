@@ -1,5 +1,5 @@
 import type { SlideModule } from "../define";
-import { asset, el } from "../dom";
+import { el } from "../dom";
 import {
   type AltKey,
   findSlot,
@@ -10,6 +10,7 @@ import {
   stepIds,
   type TextKey,
 } from "./model";
+import { type PictureId, picture } from "./pictures";
 import "./slide.css";
 
 export type { Slot, StepId };
@@ -17,26 +18,26 @@ export { stepIds };
 
 interface Role {
   name: "client" | "server" | "hacker";
-  normal: { file: string; alt: AltKey };
-  bond: { file: string; alt: AltKey };
+  normal: { picture: PictureId; alt: AltKey };
+  bond: { picture: PictureId; alt: AltKey };
 }
 
 /** Each role shows one picture per cast. Roles stay when a picture is swapped. */
 const ROLES: readonly Role[] = [
   {
     name: "client",
-    normal: { file: "client.jpg", alt: "clientAlt" },
-    bond: { file: "agent.jpg", alt: "agentAlt" },
+    normal: { picture: "client", alt: "clientAlt" },
+    bond: { picture: "agent", alt: "agentAlt" },
   },
   {
     name: "server",
-    normal: { file: "shop.png", alt: "shopAlt" },
-    bond: { file: "hq.jpg", alt: "hqAlt" },
+    normal: { picture: "shop", alt: "shopAlt" },
+    bond: { picture: "hq", alt: "hqAlt" },
   },
   {
     name: "hacker",
-    normal: { file: "hacker.jpg", alt: "hackerAlt" },
-    bond: { file: "villain.jpg", alt: "villainAlt" },
+    normal: { picture: "hacker", alt: "hackerAlt" },
+    bond: { picture: "villain", alt: "villainAlt" },
   },
 ];
 
@@ -64,20 +65,22 @@ export const introSlide: SlideModule<StepId, Slot> = {
     for (const role of ROLES) {
       const actor = el("div", `intro-actor intro-actor--${role.name}`);
       for (const cast of ["normal", "bond"] as const) {
-        const img = el("img", `intro-picture intro-picture--${cast}`);
-        img.src = asset(`img/intro/${role[cast].file}`);
-        img.alt = slot(role[cast].alt);
-        actor.append(img);
+        const pic = picture(
+          role[cast].picture,
+          slot(role[cast].alt),
+          slot("shopSign"),
+        );
+        pic.classList.add("intro-picture", `intro-picture--${cast}`);
+        actor.append(pic);
       }
       actors.set(role.name, actor);
     }
 
     const codebooks = ["left", "right"].map((side) => {
       const book = el("div", `intro-codebook intro-codebook--${side}`);
-      const img = el("img", "intro-picture");
-      img.src = asset("img/intro/codebook.jpg");
-      img.alt = slot("codebookAlt");
-      book.append(img);
+      const pic = picture("codebook", slot("codebookAlt"));
+      pic.classList.add("intro-picture");
+      book.append(pic);
       return book;
     });
 

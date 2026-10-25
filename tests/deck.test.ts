@@ -101,6 +101,14 @@ describe("every slide (invariants)", () => {
         for (const img of mountSlide(def.id, s).querySelectorAll("img")) {
           expect(img.getAttribute("alt"), `${def.id} step ${s}`).toBeTruthy();
         }
+        for (const svg of mountSlide(def.id, s).querySelectorAll(
+          'svg[role="img"]',
+        )) {
+          expect(
+            svg.getAttribute("aria-label"),
+            `${def.id} step ${s}`,
+          ).toBeTruthy();
+        }
       }
     }
   });

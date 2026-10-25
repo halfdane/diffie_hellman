@@ -47,7 +47,8 @@ export type AltKey =
   | "villainAlt"
   | "codebookAlt";
 
-export type Slot = TextKey | AltKey;
+/** `shopSign` is the word on the shop sign (a brand name, so it is text, not part of the picture). */
+export type Slot = TextKey | AltKey | "shopSign";
 
 export const TEXT_KEYS: readonly TextKey[] = [
   "secret",

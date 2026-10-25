@@ -36,6 +36,12 @@
   --mark-a: var(--accent-a);
   --mark-b: var(--accent-b);
 
+  /* pictograms (slide 2): inner fills and the "Matrix" green behind the hacker.
+     In dark mode the inner fills turn dark, so they stay apart from the light outlines. */
+  --picture-light: light-dark(#ffffff, #3a3834);
+  --picture-mid: light-dark(#b9b4aa, #6f6b64);
+  --picture-code: light-dark(#2e7d32, #4caf50);
+
   /* QR codes are black on white: the quiet zone stays light in both themes. */
   --qr-bg: light-dark(#ffffff, #ffffff);
 

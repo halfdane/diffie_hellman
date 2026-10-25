@@ -1,6 +1,6 @@
 /* Slide 2. Every class starts with `intro-`. Visibility and motion come from data attributes. */
 .intro-scene {
-  --intro-actor: 140px;
+  --intro-actor: 160px;
   --intro-line-y: 230px;
   position: relative;
   width: 1000px;
@@ -35,7 +35,7 @@
 /* actors */
 .intro-actor {
   width: var(--intro-actor);
-  height: 160px;
+  height: var(--intro-actor);
   top: 150px;
 }
 
@@ -54,7 +54,6 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
 }
 
 .intro-scene[data-cast="normal"] .intro-picture--bond,
@@ -89,8 +88,8 @@
 /* code books */
 .intro-codebook {
   top: 0;
-  width: 110px;
-  height: 100px;
+  width: 120px;
+  height: 120px;
 }
 
 .intro-codebook--left {
@@ -124,6 +123,62 @@
 .intro-msg--copy[data-pos="hacker"] {
   left: 435px;
   top: calc(var(--intro-line-y) + 70px);
+}
+
+/* Pictogram colours (src/slides/intro/pictures.ts). Shapes with a stroke take it from the class. */
+.intro-pic-ink {
+  fill: var(--text);
+}
+
+.intro-pic-line {
+  fill: none;
+  stroke: var(--text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.intro-pic-light,
+.intro-pic-mid,
+.intro-pic-surface {
+  stroke: var(--text);
+  stroke-linejoin: round;
+}
+
+.intro-pic-light {
+  fill: var(--picture-light);
+}
+
+.intro-pic-mid {
+  fill: var(--picture-mid);
+}
+
+.intro-pic-surface {
+  fill: var(--surface);
+}
+
+.intro-pic-a {
+  fill: var(--accent-a);
+}
+
+.intro-pic-b {
+  fill: var(--accent-b);
+}
+
+.intro-pic-code {
+  fill: var(--picture-code);
+}
+
+/* the "Matrix" green behind the hacker */
+.intro-pic-glow {
+  fill: var(--picture-code);
+  opacity: 0.3;
+}
+
+.intro-pic-label {
+  fill: var(--bg);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-anchor: middle;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -66,9 +66,13 @@ describe("intro slide", () => {
     return h;
   };
 
-  it("gives every actor picture alt text, even for pictures that are hidden", () => {
-    for (const img of host(0).querySelectorAll("img")) {
-      expect(img.getAttribute("alt")).toBeTruthy();
+  it("gives every picture an accessible name, even pictures that are hidden", () => {
+    const pictures = host(0).querySelectorAll(".intro-picture");
+    // three roles in two casts, plus two code books
+    expect(pictures.length).toBe(8);
+    for (const pic of pictures) {
+      expect(pic.getAttribute("role")).toBe("img");
+      expect(pic.getAttribute("aria-label")).toBeTruthy();
     }
   });
 
