@@ -43,7 +43,7 @@ function publicKey(g: bigint, p: bigint, a: bigint): bigint;   // g^a mod p
 function sharedKey(B: bigint, a: bigint, p: bigint): bigint;   // B^a mod p
 ```
 
-- Input fields hold decimal digit strings. Parsing uses `BigInt`. Empty or invalid input gives `null`, not an exception, and the UI shows a neutral state.
+- Input fields hold decimal digit strings, optionally grouped with spaces. Parsing uses `BigInt`. Empty or invalid input gives `null`, not an exception, and the UI shows a neutral state.
 - Both partners get the same `sharedKey`. A test checks this for random `g`, `p`, `a`, `b`. The test also uses non-prime `p`, because the workshop dice produce such values.
 - The form states in its text that the workshop does not rely on primes.
 
@@ -52,7 +52,7 @@ function sharedKey(B: bigint, a: bigint, p: bigint): bigint;   // B^a mod p
 - The scheme stays a byte-wise keystream cipher, same observable behaviour as `calc.html` today: byte XOR `((K + i) & 0xFF)`, output as base-36 pairs, grouped in blocks of four.
 - `K` is a `bigint`. Only the low 8 bits count, so `K` is reduced with `Number(K & 0xFFn)`. No precision loss above 2^53.
 - `decrypt(encrypt(m, K), K) === m` for any UTF-8 text and any `K`.
-- `decrypt` of invalid input returns a result object with an error, never throws and never reads `indexOf = -1`.
+- `decrypt` of invalid input returns a result object with an error code (`odd-length`, `invalid-character`, `out-of-range`), never throws and never reads `indexOf = -1`.
 - The UI heading says what the code does (XOR with a key stream) and that the scheme is naive and unsafe.
 
 ## Slide 17 (elliptic)

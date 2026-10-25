@@ -9,6 +9,11 @@ describe("parseNumber", () => {
       123456789012345678901234567890n,
     );
   });
+  it("accepts digits grouped with spaces", () => {
+    expect(parseNumber("12 345 678")).toBe(12345678n);
+    expect(parseNumber("1\u202f234")).toBe(1234n);
+  });
+
   it("returns null for empty or invalid input", () => {
     for (const s of ["", " ", "abc", "1.5", "-3", "1e5", "0x10"]) {
       expect(parseNumber(s)).toBeNull();

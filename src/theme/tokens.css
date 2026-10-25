@@ -1,0 +1,36 @@
+/* Design tokens shared by the deck and the calculator. Real palettes come with the design phase. */
+:root {
+  color-scheme: light dark;
+  --stage-w: 1280px;
+  --stage-h: 720px;
+
+  /* Plot colours. Technical defaults only: the real palette is designed with the themes later.
+     Canvas slides read these through getComputedStyle. */
+  --plot-dot: #0072b2;
+  --plot-probe: #d55e00;
+  --plot-axis: #777777;
+  --plot-curve: #222222;
+  --mark-a: #0072b2;
+  --mark-b: #d55e00;
+
+  /* Calculator fields: public and secret. The text tag next to each field carries the meaning too. */
+  --field-public-bg: #d4edda;
+  --field-public-edge: #2e7d32;
+  --field-secret-bg: #f8d7da;
+  --field-secret-edge: #b71c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --plot-dot: #56b4e9;
+    --plot-probe: #e69f00;
+    --plot-axis: #aaaaaa;
+    --plot-curve: #eeeeee;
+    --mark-a: #56b4e9;
+    --mark-b: #e69f00;
+    --field-public-bg: #1e3a24;
+    --field-public-edge: #81c784;
+    --field-secret-bg: #45201f;
+    --field-secret-edge: #ef9a9a;
+  }
+}

@@ -42,9 +42,12 @@ describe("toy cipher", () => {
   });
 
   it("returns errors for invalid input and never throws (M6)", () => {
-    expect(decrypt("zz!!", 1n).ok).toBe(false);
-    expect(decrypt("abc", 1n).ok).toBe(false); // odd length
-    expect(decrypt("zz", 1n).ok).toBe(false); // pair value above 255
+    expect(decrypt("a!", 1n)).toEqual({
+      ok: false,
+      error: "invalid-character",
+    });
+    expect(decrypt("abc", 1n)).toEqual({ ok: false, error: "odd-length" });
+    expect(decrypt("zz", 1n)).toEqual({ ok: false, error: "out-of-range" });
     expect(decrypt("", 1n)).toEqual({ ok: true, text: "" });
   });
 });

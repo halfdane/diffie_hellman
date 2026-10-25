@@ -12,9 +12,12 @@ export interface KeyOutputs {
   K: string;
 }
 
-/** Parses a non-negative decimal digit string. Returns null for anything else. */
+/**
+ * Parses a non-negative decimal number. Spaces between digits are allowed (grouping, as in
+ * "12 345"). Returns null for anything else.
+ */
 export function parseNumber(s: string): bigint | null {
-  const t = s.trim();
+  const t = s.replace(/\s/g, "");
   return /^\d+$/.test(t) ? BigInt(t) : null;
 }
 

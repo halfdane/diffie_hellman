@@ -1,0 +1,109 @@
+/* Calculator page. Every class starts with `calc`. Plain on purpose: the design comes later. */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+.calc {
+  box-sizing: border-box;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.calc-group {
+  border: 2px solid GrayText;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.calc-heading {
+  margin-top: 0;
+}
+
+.calc-field {
+  border-left: 6px solid;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+/* Colour and edge style differ, and the tag says it in words: colour is never the only cue. */
+.calc-field[data-kind="public"] {
+  background: var(--field-public-bg);
+  border-left-color: var(--field-public-edge);
+  border-left-style: solid;
+}
+
+.calc-field[data-kind="secret"] {
+  background: var(--field-secret-bg);
+  border-left-color: var(--field-secret-edge);
+  border-left-style: double;
+  border-left-width: 8px;
+}
+
+.calc-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.calc-tag {
+  font-size: 0.8em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 6px;
+  border: 1px solid currentcolor;
+  border-radius: 4px;
+}
+
+.calc-field[data-kind="secret"] .calc-tag {
+  border-style: dashed;
+}
+
+.calc-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.calc-input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 8px;
+}
+
+.calc-input:read-only {
+  background: color-mix(in srgb, Canvas 70%, transparent);
+}
+
+.calc-dice {
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.calc-hint {
+  margin: 4px 0 0;
+  font-size: 0.85em;
+}
+
+.calc-error:empty,
+.calc-status:empty {
+  display: none;
+}
+
+.calc-error,
+.calc-status {
+  margin: 4px 0 0;
+  font-weight: 700;
+}
