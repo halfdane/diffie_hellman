@@ -36,6 +36,9 @@
   --mark-a: var(--accent-a);
   --mark-b: var(--accent-b);
 
+  /* QR codes are black on white: the quiet zone stays light in both themes. */
+  --qr-bg: light-dark(#ffffff, #ffffff);
+
   /* calculator fields. The text tag next to each field carries the meaning too. */
   --field-public-bg: light-dark(#e2f0e3, #1c3021);
   --field-public-edge: light-dark(#2e7d32, #7cc488);

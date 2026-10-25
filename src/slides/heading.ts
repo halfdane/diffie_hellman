@@ -7,7 +7,7 @@ export type HeadingSlot = "heading";
 
 /**
  * A slide with one big heading and one state (title, section and closing slides).
- * `display` sets the heading in the display size, like the big formula (title slide).
+ * Centred. `display` sets the heading in the display size, like the big formula (title slide).
  */
 export function headingSlide(
   id: string,
@@ -21,7 +21,11 @@ export function headingSlide(
         render() {
           const heading = text.steps.main.show?.heading ?? text.title;
           host.replaceChildren(
-            el("h1", options.display ? "heading-display" : "", heading),
+            el(
+              "h1",
+              options.display ? "heading-display" : "heading-section",
+              heading,
+            ),
           );
         },
         dispose() {

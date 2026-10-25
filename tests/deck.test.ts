@@ -2,7 +2,7 @@
 // Tests check logic and invariants that hold for every slide. They do not pin content:
 // texts, step counts and slide order can change without touching this file.
 import { beforeEach, describe, expect, it } from "vitest";
-import { Deck } from "../src/deck/deck";
+import { Deck, NOTES_SHARE } from "../src/deck/deck";
 import { stepCountOf } from "../src/deck/types";
 import { slides } from "../src/slides";
 
@@ -419,5 +419,42 @@ describe("slide behaviour", () => {
         if (n > 0 || prev >= 0) prev = n;
       }
     }
+  });
+});
+
+describe("layout", () => {
+  const scaleOf = (el: Element | null) =>
+    Number(
+      /scale\(([\d.]+)\)/.exec(
+        (el as HTMLElement | null)?.style.transform ?? "",
+      )?.[1] ?? "NaN",
+    );
+
+  it("makes room for the notes below the slide instead of covering it", () => {
+    const stage = root.querySelector(".deck-stage");
+    const without = scaleOf(stage);
+    press("n");
+    const notes = root.querySelector("[data-notes]") as HTMLElement;
+    const withNotes = scaleOf(stage);
+    expect(withNotes).toBeLessThan(without);
+    expect(720 * withNotes).toBeLessThanOrEqual(
+      window.innerHeight * (1 - NOTES_SHARE) + 1,
+    );
+    expect(notes.style.height).not.toBe("");
+    press("n");
+    press("n");
+    expect(scaleOf(stage)).toBe(without);
+  });
+
+  it("scales overview thumbnails to the width of their cell", () => {
+    press("m");
+    const thumb = root.querySelector(".deck-thumb") as HTMLElement;
+    Object.defineProperty(thumb, "clientWidth", {
+      value: 320,
+      configurable: true,
+    });
+    window.dispatchEvent(new Event("resize"));
+    const inner = thumb.querySelector(".deck-thumb-inner");
+    expect(scaleOf(inner)).toBeCloseTo(320 / 1280, 5);
   });
 });

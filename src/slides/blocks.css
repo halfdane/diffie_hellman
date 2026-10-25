@@ -51,12 +51,16 @@
   font-size: var(--text-formula);
 }
 
-/* The title slide: the heading in the display size, centred like the big formula. */
-.deck-slide:has(> .heading-display),
-.deck-thumb-inner:has(> .heading-display) {
+/* Title, section and closing slides: one heading, centred. The title slide uses the display size. */
+.deck-slide:has(> .heading-display, > .heading-section) {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.deck-slide h1.heading-section {
+  margin: 0;
+  text-align: center;
 }
 
 .deck-slide h1.heading-display {

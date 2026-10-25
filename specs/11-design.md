@@ -89,3 +89,18 @@ The formulas of this workshop are simple, so a small markup in the text files re
 
 - Title and section slides: the heading sits at the top left.
 - Slide 8: dot size.
+
+## Layout (first pass)
+
+- Title, section and closing slides (1, 16, 18, 19) are one centred heading. Slide 1 uses the display size, the others `--text-h1`.
+- Slide 14: the links on the left, the QR code on the right (380 px). URLs never break, because participants type them. The QR code keeps a white quiet zone in both themes (`--qr-bg`), so phones can scan it from the dark theme too.
+- Slide 8: dots are 6 logical units (4.5 px on the stage) instead of 4.
+- Notes below the slide take 30 % of the window height (`NOTES_SHARE` in `src/deck/deck.ts`). The stage is fitted into the rest, so the notes never cover the slide.
+- Overview thumbnails scale to the width of their cell, also when the window changes size.
+
+## Open layout questions
+
+- Slide 8: the formula label sits in the middle of the plot, on top of the dots (as in the old deck). Alternatives: above the plot, or beside it.
+- Slide 12: the content fills only the upper half of the slide.
+- Slides 6, 10, 11: headings on the left, formula lines centred.
+- Slide 2: the pictures are small (140 px). This is decided together with the new SVG pictures.

@@ -9,11 +9,14 @@ import {
   parseHash,
   prev,
 } from "./navigation";
-import { applyFit } from "./stage";
+import { applyFit, STAGE } from "./stage";
 import { type Theme, toggleTheme } from "./theme";
 import { type Slide, type SlideDef, stepCountOf } from "./types";
 
 type NotesMode = "off" | "below" | "window";
+
+/** Share of the window height the notes below the slide take. The stage fits into the rest. */
+export const NOTES_SHARE = 0.3;
 
 export interface DeckOptions {
   /** Link to the notes window. Null disables the notes window. */
@@ -153,11 +156,29 @@ export class Deck {
   }
 
   private onResize = (): void => {
+    const notes =
+      this.notesMode === "below"
+        ? Math.round(window.innerHeight * NOTES_SHARE)
+        : 0;
+    if (this.notes) this.notes.style.height = `${notes}px`;
     applyFit(this.stage, {
       width: window.innerWidth,
-      height: window.innerHeight,
+      height: window.innerHeight - notes,
     });
+    this.fitThumbs();
   };
+
+  /** Thumbnails are the stage drawn small: scale them to the width of their cell. */
+  private fitThumbs(): void {
+    for (const thumb of this.overview?.querySelectorAll<HTMLElement>(
+      ".deck-thumb",
+    ) ?? []) {
+      const inner = thumb.firstElementChild as HTMLElement | null;
+      if (inner && thumb.clientWidth > 0) {
+        inner.style.transform = `scale(${thumb.clientWidth / STAGE.width})`;
+      }
+    }
+  }
 
   private onHash = (): void => {
     const target = parseHash(location.hash, this.counts);
@@ -248,6 +269,7 @@ export class Deck {
     this.live.textContent =
       this.notesBlocked && mode === "below" ? WORDS.blocked : WORDS.mode[mode];
     this.renderNotes();
+    this.onResize();
   }
 
   private renderNotes(): void {
@@ -315,6 +337,7 @@ export class Deck {
 
     this.overview = overlay;
     this.root.append(overlay);
+    this.fitThumbs();
   }
 
   private closeOverview(): void {

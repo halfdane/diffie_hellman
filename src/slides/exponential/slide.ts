@@ -64,7 +64,8 @@ const DURATION_MS = 1400;
 const DURATION_BY_STEP: Partial<Record<StepId, number>> = {
   "probe-mod-left": 5000,
 };
-const DOT = 4;
+/** Dot size in logical units (the canvas is drawn 800 wide and shown 600 wide). */
+const DOT = 6;
 
 interface Colors {
   dot: string;
