@@ -37,11 +37,13 @@ interface StepContent {
 - Maths in text uses KaTeX syntax between `$...$`.
 - Text uses only the minus sign `-`. No en or em dashes.
 
-## Step count contract
+## Step count
 
-- `steps.length` equals `Slide.stepCount`. A unit test checks this for every slide and language.
+- The content file is the single source of the step count. `Slide.stepCount` is derived: `stepCount = content.steps.length`. No second number exists.
+- `render(step)` must handle every `step` in `0 .. stepCount-1`. A unit test renders every step of every slide and expects no error.
 - Step 0 is the entry state. Its `speak` is what the author says on arrival.
 - A step with nothing new to say has `speak: ""`. This is allowed and explicit.
+- Adding a step means adding one entry to `steps` and handling it in `render`.
 
 ## Language handling
 
@@ -59,7 +61,7 @@ interface StepContent {
 ## Acceptance tests
 
 - C1. Every slide has a content module in `de`.
-- C2. `steps.length === stepCount` for every slide.
+- C2. Every step of every slide renders without error.
 - C3. No content string contains an en dash or em dash.
 - C4. Every other language has the same step counts as `de`.
 - C5. No slide module under `src/slides` contains a German literal (checked by a simple lint rule or test).
