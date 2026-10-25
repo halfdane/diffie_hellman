@@ -19,6 +19,8 @@ import { de as formulaOnewayDe } from "./formula-oneway/de";
 import { formulaOnewaySlide } from "./formula-oneway/slide";
 import { de as formulaPartsDe } from "./formula-parts/de";
 import { formulaPartsSlide } from "./formula-parts/slide";
+import { de as introDe } from "./intro/de";
+import { introSlide } from "./intro/slide";
 import { de as moduloDe } from "./modulo/de";
 import { moduloSlide } from "./modulo/slide";
 import { de as moduloClockDe } from "./modulo-clock/de";
@@ -40,12 +42,12 @@ import { titleSlide } from "./title/slide";
 
 /**
  * The fixed slide order, written by hand (see notes/slides.md for the full 20).
- * Still missing, to be inserted at their place: 2 intro, 17 elliptic.
+ * Still missing, to be inserted at their place: 17 elliptic.
  */
 export function buildSlides(lang: Lang = "de"): SlideDef[] {
   return [
     resolve(titleSlide, { de: titleDe }, lang), // 1
-    // 2 intro (animation, missing)
+    resolve(introSlide, { de: introDe }, lang), // 2
     resolve(situationSlide, { de: situationDe }, lang), // 3
     resolve(basicIdeaSlide, { de: basicIdeaDe }, lang), // 4
     resolve(formulaPartsSlide, { de: formulaPartsDe }, lang), // 5

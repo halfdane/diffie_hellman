@@ -1,0 +1,134 @@
+/* Slide 2. Every class starts with `intro-`. Visibility and motion come from data attributes. */
+.intro-scene {
+  --intro-actor: 140px;
+  --intro-line-y: 230px;
+  position: relative;
+  width: 1000px;
+  height: 560px;
+  margin: 0 auto;
+}
+
+.intro-scene > * {
+  position: absolute;
+  transition:
+    opacity 0.6s ease-in-out,
+    visibility 0.6s,
+    left 1.2s ease-in-out,
+    top 1.2s ease-in-out;
+}
+
+/* A new scene replaces everything at once, without sliding. */
+.intro-scene[data-snap="true"] > * {
+  transition: none;
+}
+
+.intro-scene > [data-shown="false"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-scene > [data-shown="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* actors */
+.intro-actor {
+  width: var(--intro-actor);
+  height: 160px;
+  top: 150px;
+}
+
+.intro-actor--client {
+  left: 0;
+}
+.intro-actor--server {
+  right: 0;
+}
+.intro-actor--hacker {
+  left: calc(50% - var(--intro-actor) / 2);
+  top: 390px;
+}
+
+.intro-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.intro-scene[data-cast="normal"] .intro-picture--bond,
+.intro-scene[data-cast="bond"] .intro-picture--normal {
+  display: none;
+}
+
+/* the line between client and server, the tap point and the branch to the listener */
+.intro-line {
+  left: var(--intro-actor);
+  right: var(--intro-actor);
+  top: var(--intro-line-y);
+  border-top: 4px solid CanvasText;
+}
+
+.intro-tap {
+  left: calc(50% - 8px);
+  top: calc(var(--intro-line-y) - 6px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: CanvasText;
+}
+
+.intro-tapline {
+  left: calc(50% - 2px);
+  top: var(--intro-line-y);
+  height: 160px;
+  border-left: 4px dashed CanvasText;
+}
+
+/* code books */
+.intro-codebook {
+  top: 0;
+  width: 110px;
+  height: 100px;
+}
+
+.intro-codebook--left {
+  left: 0;
+}
+.intro-codebook--right {
+  right: 0;
+}
+
+/* the numbers on their way. Positions are the centres of the 300px wide boxes. */
+.intro-msg {
+  width: 300px;
+  top: calc(var(--intro-line-y) - 66px);
+  text-align: center;
+  white-space: nowrap;
+  font-size: 40px;
+  font-variant-numeric: tabular-nums;
+}
+
+.intro-msg[data-pos="client"] {
+  left: 150px;
+}
+.intro-msg[data-pos="middle"] {
+  left: 350px;
+}
+.intro-msg[data-pos="server"] {
+  left: 550px;
+}
+/* The copy sits beside the branch line, not on top of it. */
+.intro-msg--copy[data-pos="hacker"] {
+  left: calc(50% + 28px);
+  width: 260px;
+  text-align: left;
+  top: calc(var(--intro-line-y) + 70px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-scene > * {
+    transition: none;
+  }
+}
