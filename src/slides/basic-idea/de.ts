@@ -40,8 +40,8 @@ export const de: SlideText<StepId, Slot> = {
           "Wer von uns sie zuerst ausführt ist egal, solange beide sie ausführen (kommutativ)",
       },
       speak: `
-        und außerdem soll die funktion Kommutativ sein, es soll also egal sein ob erst ebay und dann ich sie ausführe,
-        oder ob erst ich und dann ebay. Wie sowas aussehen kann schauen wir uns gleich genauer an.
+        und außerdem soll die funktion Kommutativ sein, es soll also egal sein ob erst {shop} und dann ich sie ausführe,
+        oder ob erst ich und dann {shop}. Wie sowas aussehen kann schauen wir uns gleich genauer an.
       `,
     },
   },

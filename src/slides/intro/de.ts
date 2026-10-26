@@ -14,7 +14,7 @@ export const de: SlideText<StepId, Slot> = {
         shopSign: "{shop}",
       },
       speak: `
-        z.B. bei Ebay, dann gibt es dabei einen Zeitpunkt, wo ich dann ebay auch sagen muss, wie ich bezahlen will.
+        z.B. bei {shop}, dann gibt es dabei einen Zeitpunkt, wo ich dann {shop} auch sagen muss, wie ich bezahlen will.
       `,
       cue: "Der Laden heißt hier {shop}. Ein anderer Name für diesen Workshop: ?shop=Name in der URL.",
     },
@@ -22,7 +22,7 @@ export const de: SlideText<StepId, Slot> = {
       show: { secret: "7626" },
       speak: `
         Dazu muss ich dann beispielsweise die geheimnummer meiner Kreditkarte übertragen, oder ein ähnliches Geheimnis.
-        Und das soll dann zu ebay
+        Und das soll dann zu {shop}
       `,
       cue: "7626 ist das Geheimnis, das übertragen werden soll.",
     },
@@ -46,8 +46,8 @@ export const de: SlideText<StepId, Slot> = {
     },
     leak: {
       speak:
-        "Und das Geheimnis, die eigentlich nur zu ebay sollte, landet plötzlich in den händen von Kriminellen.",
-      cue: "Eine Kopie von 7626 wandert zum Hacker, das Original zu ebay.",
+        "Und das Geheimnis, die eigentlich nur zu {shop} sollte, landet plötzlich in den händen von Kriminellen.",
+      cue: "Eine Kopie von 7626 wandert zum Hacker, das Original zu {shop}.",
     },
     agent: {
       show: {
@@ -114,12 +114,12 @@ export const de: SlideText<StepId, Slot> = {
     },
     "no-codebooks": {
       speak:
-        "Und obwohl ich nachgefragt habe, wollte mir ebay nicht so ein Codebuch schicken.",
+        "Und obwohl ich nachgefragt habe, wollte mir {shop} nicht so ein Codebuch schicken.",
     },
     key: {
       show: { withKey: "7626 + Key", key: "Key" },
       speak: `
-        also müssen ebay und ich uns auf irgendeine andere Weise auf ein und dieselbe Zahl einigen,
+        also müssen {shop} und ich uns auf irgendeine andere Weise auf ein und dieselbe Zahl einigen,
         damit mein Geheimnis nicht bei Kriminellen landet.
 
         Und übrigens: dieser Key darf natürlich nicht selbst über die Leitung geschickt werden,

@@ -10,7 +10,7 @@ export const de: SlideText<StepId, Slot> = {
         key: "Der gemeinsame Schlüssel darf nicht über die Leitung gehen",
       },
       speak:
-        "Gehen wir das nochmal durch: der key von ebay und mir darf nicht durchs Internet übertragen werden,",
+        "Gehen wir das nochmal durch: der key von {shop} und mir darf nicht durchs Internet übertragen werden,",
     },
     plaintext: {
       show: { plaintext: "weil HTTP ein Plaintext-Protokoll ist" },
@@ -53,7 +53,7 @@ export const de: SlideText<StepId, Slot> = {
         sameKey:
           "es reicht, wenn {shop} und ich uns auf den gleichen Schlüssel einigen",
       },
-      speak: "ebay und ich müssen auf jeden Fall denselben Key haben",
+      speak: "{shop} und ich müssen auf jeden Fall denselben Key haben",
     },
     "other-ways": {
       show: {
@@ -69,7 +69,7 @@ export const de: SlideText<StepId, Slot> = {
           "Das Ziel ist ein sicherer Kanal, nicht die Authentifizierung von {shop} oder mir - dazu werden Zertifikate benutzt",
       },
       speak: `
-        und ganz wichtig: hiermit kann ich nicht beweisen dass am anderen Ende auch wirklich ebay, bzw. 'M', sitzt.
+        und ganz wichtig: hiermit kann ich nicht beweisen dass am anderen Ende auch wirklich {shop}, bzw. 'M', sitzt.
         Hier geht's wirklich nur darum dass zwischendrin niemand mitlesen kann.
         Zertifikate sind damit auch verwandt, aber damit bechäftigen wir uns heute nicht.
 

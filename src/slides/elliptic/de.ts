@@ -72,29 +72,21 @@ export const de: SlideText<StepId, Slot> = {
           "Dieselbe Kurve modulo 97: verstreute Punkte, zwischen denen der Ball von 0 bis 5 wild hin und her springt",
       },
       speak: `
-        Ach, und hab ich erwähnt dass das alles auch noch im Modulo-Raum stattfindet?
-        Genau wie bei der Exponentialfunktion vorhin rechnen wir hier auch wieder alles modulo 97.
-
-        Und dann sieht dieselbe Kurve plötzlich so aus: keine schön geschwungene Linie mehr,
-        sondern nur noch so ein Haufen Punkte, wie ein Sternenhimmel.
-        Und unser Billardball springt da jetzt völlig chaotisch durch die Gegend: von 0 nach 1, nach 2, und so weiter.
-        Man kann überhaupt nicht mehr erkennen, wo der nächste Sprung landen wird.
+        Ach, und hab ich erwähnt dass das alles auch noch im Modulo-Raum stattfindet,
+        genau wie bei der Exponentialfunktion vorhin?
       `,
-      cue: "Entwurf, vom Autor zu überarbeiten.",
     },
     "mod-commute": {
       speak: `
-        Aber das Schöne ist: kommutativ ist das trotzdem noch.
+        Und kommutativ ist das trotzdem noch:
         Ob erst ich meine zwei Sprünge mache und dann X die drei, oder andersrum: wir landen wieder genau auf demselben Punkt.
 
         Und der Angreifer hat jetzt wirklich keine Chance mehr, aus Start- und Endpunkt zu erraten wie oft wir gesprungen sind.
-        Jedenfalls wenn die Modulo-Zahl richtig, richtig groß ist -
-        bei unseren 97 könnte man natürlich noch einfach alles durchprobieren.
+        Jedenfalls wenn die Modulo-Zahl richtig, richtig groß ist, nicht wie bei diesem Beispiel.
 
         Ja, und so bleiben die Grundprinzipien von Diffie und Hellman bis heute relevant und werden von euern Browsern
-        täglich benutzt, damit ihr sicher bei ebay oder sonstwo einkaufen könnt.
+        täglich benutzt, damit ihr sicher bei {shop} oder sonstwo einkaufen könnt.
       `,
-      cue: "Entwurf, vom Autor zu überarbeiten.",
       aside: `
         Modulo 97 hat diese Kurve genau 100 Punkte.
         Echte Kurven wie Curve25519 rechnen modulo einer Primzahl mit 77 Dezimalstellen.

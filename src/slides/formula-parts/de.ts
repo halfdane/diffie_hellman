@@ -16,7 +16,7 @@ export const de: SlideText<StepId, Slot> = {
         Also, das 'f' hier ist der Name der Funktion.
         Da steckt man eine Zahl rein, das ist hier das 'a' in den Klammern dahinter.
         Das ist auch das gleiche 'a' wie hinter dem Gleichheitszeichen.
-        Man steckt also eine Zahl rein, z.B. meine Geheimzahl für ebay, oder James Bond's Goldschatz-Koordinaten,
+        Man steckt also eine Zahl rein, z.B. meine Geheimzahl für {shop}, oder James Bond's Goldschatz-Koordinaten,
         und heraus kommt dann das ergebnis der Funktion.
         Und hier rechts steht dann, wie man das Ergebnis berechnet: g hoch a modulo p.
 
