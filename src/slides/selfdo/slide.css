@@ -1,16 +1,26 @@
-/* Slide 15. Every class starts with `selfdo-`. Two forms side by side, as the two partners. */
+/* Slide 15. Every class starts with `selfdo-`. Two live key exchange forms, one per partner. */
 .selfdo-forms {
   display: flex;
-  justify-content: center;
-  gap: 48px;
-  height: 540px;
+  gap: 32px;
+  height: 100%;
 }
 
-.selfdo-form {
-  height: 100%;
-  width: auto;
-  max-width: 48%;
-  object-fit: contain;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+/* The form is the calculator form unchanged, drawn smaller with one number: --selfdo-zoom.
+   0.5em brings the slide's 32px back to the page size of the calculator, so its layout holds. */
+.selfdo-partner {
+  --selfdo-zoom: 0.95;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.5em;
+  line-height: 1.4;
+  zoom: var(--selfdo-zoom);
+}
+
+/* The hints stay for screen readers (aria-describedby), only the visible line is hidden. */
+.selfdo-partner .calc-hint {
+  display: none;
+}
+
+.selfdo-partner .calc-group {
+  margin: 0;
 }

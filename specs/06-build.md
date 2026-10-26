@@ -83,7 +83,7 @@ tests/
 
 ## CSS conventions
 
-- Deck-owned classes (stage, overview, notes) start with `deck-`.
+- Deck-owned classes (stage, overview, notes) start with `deck-`. The calculator form keeps its `calc-` classes on slide 15, as a shared block.
 - Slide classes start with the slide id: `modulo-clock-mod`, `situation-plaintext`. Shared blocks use their block name: `reveal-line`, `formula-display`.
 - Each slide that needs CSS has `slide.css` in its folder, imported from `slide.ts`. Shared blocks have their own CSS file next to the block.
 - Every slide host carries `data-slide="<id>"`. Slide CSS may use it as a scope.

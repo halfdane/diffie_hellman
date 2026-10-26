@@ -61,7 +61,11 @@ describe("slide css (stage rule)", () => {
 });
 
 describe("app css (deck, calculator)", () => {
-  const files = ["src/theme/base.css", "src/calc/calc.css"];
+  const files = [
+    "src/theme/base.css",
+    "src/calc/page.css",
+    "src/calc/form.css",
+  ];
 
   it("takes colours from tokens: no hex values and no system colour keywords", () => {
     for (const f of files) {

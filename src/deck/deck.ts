@@ -319,6 +319,8 @@ export class Deck {
 
       const thumb = document.createElement("div");
       thumb.className = "deck-thumb";
+      // A thumbnail is a picture: no focus, no tab stops (slide 15 has live form fields).
+      thumb.setAttribute("inert", "");
       const inner = document.createElement("div");
       inner.className = "deck-thumb-inner deck-slide";
       thumb.append(inner);
@@ -336,6 +338,7 @@ export class Deck {
     });
 
     this.overview = overlay;
+    this.stage.setAttribute("inert", "");
     this.root.append(overlay);
     this.fitThumbs();
   }
@@ -345,5 +348,6 @@ export class Deck {
     this.thumbs = [];
     this.overview?.remove();
     this.overview = null;
+    this.stage.removeAttribute("inert");
   }
 }

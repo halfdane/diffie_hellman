@@ -41,6 +41,7 @@ Status: approved.
 - If thumbnails prove too slow (canvas and JSXGraph slides), canvas slides use a static preview image generated at build time. Standard slides stay live.
 - The list is built from the same slide list as navigation. It cannot differ from it.
 - Selecting an entry calls `jump`.
+- Thumbnails are `inert` (no focus, no tab stops), and the stage is `inert` while the overview is open.
 
 ## Keys
 

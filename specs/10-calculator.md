@@ -17,6 +17,15 @@ Replaces the old `calc.html`. Same address, so the deck, the short URL and the Q
 - Every input has a label, a hint and an error line (`aria-describedby`). Errors are announced with `aria-live="polite"`. Number fields use `inputmode="numeric"` for phone keyboards.
 - Light and dark follow the system setting. Colours come from `src/theme/tokens.css`, shared with the deck.
 
+## Embedded on slide 15
+
+- `mountCalc(root, text, prefix, { embed: true })` renders only the fields with `section: "exchange"`, from the same field list, with the same logic and CSS (`src/calc/form.css`).
+- No `<main>`, no page header, theme switch, intro, section heading or naive encryption.
+- Page styles (body, page width, header, theme switch) are in `src/calc/page.css`, so the deck does not import them.
+- `mountCalc` returns a function that removes the form and stops its listeners.
+- The calculator words come from `calcText(lang)` (`src/calc/texts.ts`), shared by the page and the slide.
+- Keys typed in a field stay in the field. The deck navigates again after the field loses focus (click on the background). No special clicker handling (author decision).
+
 ## Text
 
 - German, in `src/calc/de.ts`. The shape is `CalcText` (`src/calc/text.ts`). A second language is one more file, selected with `?lang=`.
@@ -33,7 +42,7 @@ Replaces the old `calc.html`. Same address, so the deck, the short URL and the Q
 
 - The old repository had `domainparms.sh`, a script for the paper forms. Its finding: with random 4 to 5 digit numbers, a result is sometimes "strange" (equal to g, p or a, or below 10), which confuses participants. The script is gone. A hint in the calculator for strange results is a possible later feature, not planned.
 
-- Slide 15 still shows a screenshot of the old page (`public/img/DH-Form.png`). It needs a new screenshot after the design phase.
+- Slide 15 embeds the form itself (see below), so it cannot drift from this page.
 - Whether grouping helps in practice: the author tries it in the next workshop.
 
 ## Tests

@@ -27,6 +27,10 @@ function mountDeck(defs = slides): HTMLElement {
   return r;
 }
 
+/** Element ids differ between slide instances (they must be unique in the document). */
+const sameIds = (html: string) =>
+  html.replace(/\b(id|for|aria-describedby)="[^"]*"/g, '$1="*"');
+
 /** Renders a slide at a step into a fresh host and returns the host. */
 function mountSlide(id: string, step: number): HTMLElement {
   const def = slides[idx(id)];
@@ -68,7 +72,9 @@ describe("every slide (invariants)", () => {
       const order = [n - 1, 0, Math.floor(n / 2), n - 1, 0];
       for (const s of order) {
         slide.render(s);
-        expect(host.innerHTML, `${def.id} step ${s}`).toBe(fresh(s));
+        expect(sameIds(host.innerHTML), `${def.id} step ${s}`).toBe(
+          sameIds(fresh(s)),
+        );
       }
     }
   });
@@ -90,7 +96,10 @@ describe("every slide (invariants)", () => {
   it("shows no raw formula markup or TeX on any slide", () => {
     for (const def of slides) {
       for (let s = 0; s < stepCountOf(def); s++) {
-        const text = mountSlide(def.id, s).textContent ?? "";
+        const host = mountSlide(def.id, s);
+        // The embedded calculator labels are plain text on purpose ("A = g^a mod p").
+        for (const form of host.querySelectorAll(".calc")) form.remove();
+        const text = host.textContent ?? "";
         expect(text, `${def.id} step ${s}`).not.toMatch(/[\\^{}]|\[[ab]:/);
       }
     }
@@ -115,7 +124,7 @@ describe("every slide (invariants)", () => {
   });
 
   it("marks the host with data-slide and prefixes every class (slide id or shared block)", () => {
-    const shared = ["reveal", "formula", "heading"];
+    const shared = ["reveal", "formula", "heading", "calc"];
     for (const def of slides) {
       const host = document.createElement("div");
       const slide = def.create(host);
@@ -265,10 +274,22 @@ describe("overview (A4)", () => {
       ".deck-overview-cell .deck-thumb-inner",
     );
     slides.forEach((def, i) => {
-      expect(thumbs[i]?.innerHTML).toBe(
-        mountSlide(def.id, stepCountOf(def) - 1).innerHTML,
+      expect(sameIds(thumbs[i]?.innerHTML ?? "")).toBe(
+        sameIds(mountSlide(def.id, stepCountOf(def) - 1).innerHTML),
       );
     });
+  });
+
+  it("keeps thumbnails and the stage behind the overview out of the tab order", () => {
+    press("m");
+    for (const thumb of root.querySelectorAll(".deck-thumb")) {
+      expect(thumb.hasAttribute("inert")).toBe(true);
+    }
+    expect(root.querySelector(".deck-stage")?.hasAttribute("inert")).toBe(true);
+    press("Escape");
+    expect(root.querySelector(".deck-stage")?.hasAttribute("inert")).toBe(
+      false,
+    );
   });
 
   it("jumps on click and closes", () => {

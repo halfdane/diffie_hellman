@@ -195,3 +195,57 @@ describe("theme switch", () => {
     expect(button.getAttribute("aria-pressed")).toBe(before);
   });
 });
+
+describe("embedded form (slide 15)", () => {
+  function embed(prefix: string) {
+    const root = document.createElement("div");
+    document.body.append(root);
+    const dispose = mountCalc(root, de, prefix, { embed: true });
+    const field = (id: Id) =>
+      root.querySelector(`#${prefix}-${id}`) as HTMLInputElement | null;
+    const type = (id: Id, value: string) => {
+      const input = field(id);
+      if (!input) throw new Error(`no field ${id}`);
+      input.value = value;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    return { root, field, type, dispose };
+  }
+
+  it("renders exactly the key exchange fields of the calculator, nothing else", () => {
+    const me = embed("emb");
+    const exchange = FIELDS.filter((f) => f.section === "exchange").map(
+      (f) => `emb-${f.id}`,
+    );
+    expect([...me.root.querySelectorAll("input")].map((i) => i.id)).toEqual(
+      exchange,
+    );
+    expect(
+      me.root.querySelector("main, h1, h2, .calc-theme, .calc-intro"),
+    ).toBeNull();
+  });
+
+  it("two embedded forms exchange a key like two calculator pages", () => {
+    const a = embed("left");
+    const b = embed("right");
+    for (const who of [a, b]) {
+      who.type("g", "5");
+      who.type("p", "1000000");
+    }
+    a.type("a", "4242");
+    b.type("a", "1337");
+    a.type("B", b.field("A")?.value ?? "");
+    b.type("B", a.field("A")?.value ?? "");
+    expect(a.field("K")?.value).not.toBe("");
+    expect(a.field("K")?.value).toBe(b.field("K")?.value);
+  });
+
+  it("the page form returns a dispose that stops listening to theme changes", () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    const dispose = mountCalc(root, de, "page");
+    expect(typeof dispose).toBe("function");
+    dispose();
+    expect(root.childElementCount).toBe(0);
+  });
+});

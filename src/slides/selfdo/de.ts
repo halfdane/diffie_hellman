@@ -5,11 +5,7 @@ export const de: SlideText<StepId, Slot> = {
   title: "Selber machen",
   steps: {
     main: {
-      show: {
-        heading: "Selber machen",
-        formAlt:
-          "Formular für den Schlüsseltausch mit grünen öffentlichen und roten geheimen Feldern",
-      },
+      show: { partnerA: "Partner A", partnerB: "Partner B" },
       speak: `
         Ich geh das ganze jetzt einmal langsam durch.
         Hört bitte noch einen moment zu bevor ihr anfangt, sonst klappts gleich nicht.

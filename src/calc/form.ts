@@ -1,6 +1,7 @@
 import { currentTheme, onThemeChange, setTheme } from "../deck/theme";
 import { computeKeys, parseNumber } from "../math/calculator";
 import { decrypt, encrypt } from "../math/cipher";
+import "./form.css";
 import { formatDigits, regroupDigits } from "./format";
 import type { CalcText, FieldId } from "./text";
 
@@ -118,43 +119,58 @@ function randomDigit(): string {
   return String((buf[0] as number) % 10);
 }
 
+export interface MountOptions {
+  /**
+   * Embedded in a slide: only the key exchange fields, without page header, theme switch,
+   * intro, section heading and the naive encryption. The fields are the same.
+   */
+  embed?: boolean;
+}
+
 /**
  * Builds the stateless key exchange form into `root`. Every output is a pure function of the
  * inputs, so several windows (for example for the man-in-the-middle game) never interfere.
  * `prefix` keeps ids unique when more than one form is on a page.
+ * Returns a function that removes the form and stops its listeners.
  */
 export function mountCalc(
   root: HTMLElement,
   text: CalcText,
   prefix = "calc",
-): void {
+  options: MountOptions = {},
+): () => void {
+  const embed = options.embed === true;
   const inputs = new Map<FieldId, HTMLInputElement>();
   const errors = new Map<FieldId, HTMLElement>();
   const id = (f: FieldId) => `${prefix}-${f}`;
 
-  const main = el("main", "calc");
+  const main = el(embed ? "div" : "main", "calc");
+  let stopTheme = (): void => {};
 
-  // Light or dark: starts with the system setting, not stored (the page is stateless).
-  const theme = el("button", "calc-theme", text.darkTheme);
-  theme.type = "button";
-  const showTheme = () =>
-    theme.setAttribute("aria-pressed", String(currentTheme() === "dark"));
-  theme.addEventListener("click", () => {
-    setTheme(currentTheme() === "dark" ? "light" : "dark");
+  if (!embed) {
+    // Light or dark: starts with the system setting, not stored (the page is stateless).
+    const theme = el("button", "calc-theme", text.darkTheme);
+    theme.type = "button";
+    const showTheme = () =>
+      theme.setAttribute("aria-pressed", String(currentTheme() === "dark"));
+    theme.addEventListener("click", () => {
+      setTheme(currentTheme() === "dark" ? "light" : "dark");
+      showTheme();
+    });
+    stopTheme = onThemeChange(showTheme);
     showTheme();
-  });
-  onThemeChange(showTheme);
-  showTheme();
 
-  const head = el("header", "calc-head");
-  head.append(el("h1", "calc-title", text.title), theme);
-  main.append(head, el("p", "calc-intro", text.intro));
+    const head = el("header", "calc-head");
+    head.append(el("h1", "calc-title", text.title), theme);
+    main.append(head, el("p", "calc-intro", text.intro));
+  }
 
   const sections = {
     exchange: el("section", "calc-group"),
     cipher: el("section", "calc-group"),
   };
-  sections.exchange.append(el("h2", "calc-heading", text.exchangeHeading));
+  if (!embed)
+    sections.exchange.append(el("h2", "calc-heading", text.exchangeHeading));
   sections.cipher.append(
     el("h2", "calc-heading", text.cipherHeading),
     el("p", "calc-intro", text.cipherIntro),
@@ -164,6 +180,7 @@ export function mountCalc(
   cipherStatus.setAttribute("aria-live", "polite");
 
   for (const f of FIELDS) {
+    if (embed && f.section !== "exchange") continue;
     const words = text.fields[f.id];
     const box = el("div", "calc-field");
     box.dataset.kind = f.kind;
@@ -231,7 +248,8 @@ export function mountCalc(
     }
   }
   sections.cipher.append(cipherStatus);
-  main.append(sections.exchange, sections.cipher);
+  if (embed) main.append(sections.exchange);
+  else main.append(sections.exchange, sections.cipher);
   root.replaceChildren(main);
 
   const value = (f: FieldId): string => inputs.get(f)?.value ?? "";
@@ -284,4 +302,9 @@ export function mountCalc(
   }
 
   update();
+
+  return () => {
+    stopTheme();
+    root.replaceChildren();
+  };
 }

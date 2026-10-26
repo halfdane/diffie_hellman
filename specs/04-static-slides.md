@@ -64,7 +64,7 @@ All 20 slides exist. The animated slides have their own specs: 2 (`08-intro.md`)
 - Slide 11: lines use bracketed powers, `(8^2)^4` and `(8^4)^2`, instead of the old `8^{2^4}`. Reason: the old form reads as 8^(2^4). Author said the old form is acceptable. Revert in `de.ts` if the old look is wanted.
 - Slide 13: the "modulo and commutativity" remark is an `aside`.
 - Slide 14: the URL is the old GitHub Pages URL. It changes with the hosting decision.
-- Slide 15: two images stand in for the live windows. The stage directions (two prepared windows, the Man-in-the-Middle option) are in `cue`. The closing "never roll your own crypto" is part of the narration.
+- Slide 15: two live key exchange forms side by side, without a heading (author decision). They are the calculator form itself (`mountCalc` with `embed: true`): only the key exchange fields, without page header, theme switch, intro, section heading and naive encryption. The hint lines are hidden visually, but stay for screen readers. The form is drawn with `zoom: var(--selfdo-zoom)` (0.95, measured: 649 px at zoom 1, 624 px available). Both forms start empty on every visit. Each form is a `role="group"` named "Partner A" and "Partner B". The stage directions and the Man-in-the-Middle option stay in `cue` unchanged. The closing "never roll your own crypto" is part of the narration.
 - Slide 20: the licence block is dropped (author decision). Link data lives in `slide.ts`, group labels in the text file.
 - Slide 15's `aside` records that the workshop does not rely on primes.
 
