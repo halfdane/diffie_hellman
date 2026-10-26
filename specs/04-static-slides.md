@@ -16,7 +16,7 @@ Texts and narration come verbatim from `notes/slides.md`. This file fixes ids, s
 | # | Id | Block | Step ids |
 |---|---|---|---|
 | 1 | `title` | heading | `main` |
-| 3 | `situation` | own | `intro`, `plaintext`, `screenshot`, `same-key`, `other-ways`, `scope` |
+| 3 | `situation` | own | `intro`, `plaintext`, `request`, `decoded`, `same-key`, `other-ways`, `scope` |
 | 4 | `basic-idea` | own | `intro`, `one-way`, `commutative` |
 | 5 | `formula-parts` | formula | `main` |
 | 6 | `modulo` | reveal lines | `intro`, `mod-4-3` .. `mod-8-3` |
@@ -56,7 +56,7 @@ All 20 slides exist. The animated slides have their own specs: 2 (`08-intro.md`)
 
 ## Decisions applied
 
-- Slide 3: the Wireshark screenshot is a placeholder box with an accessible label until a new, neutral screenshot exists (G20).
+- Slide 3: instead of the Wireshark screenshot, an HTTP login request is set as text (monospace, on a surface): request line, host and `Authorization: Basic ...`. One step later the Base64 is decoded to `jbond:goldfinger`. The Base64 is computed from the credentials in `de.ts`, so both always match (a test decodes the header). The request is staged, not a real capture (the cue says so). The author's narration of the old screenshot step is split over the two steps.
 - Slide 4: spelling "Hellman". The word "Trapdoor" is not used. The quote looks like the original deck: a bar on the left, italic text, the two points appear one by one, and the author line stays at the bottom (it never moves).
 - Slide 1: the title is set in the display size (144 px) and centred.
 - Slide 5, 9, 13: three slides, one block. Titles in the overview differ: "Die Formel", "Die Formel (Einwegfunktion)", "Die Formel (gemeinsamer Schlüssel)". These titles are new and can be changed.

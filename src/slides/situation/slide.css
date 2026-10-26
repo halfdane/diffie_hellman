@@ -1,19 +1,40 @@
 /* Slide 3. Every class starts with `situation-`. */
-.situation-screenshot {
+.situation-wire-item {
   list-style: none;
-  margin: 12px 0;
+  margin: 10px 0 14px;
 }
 
-/* Placeholder until the new screenshot exists (see specs/04-static-slides.md). */
-.situation-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 200px;
-  padding: 0 24px;
-  border: 3px dashed var(--line);
-  border-radius: 8px;
-  color: var(--text-muted);
-  font-style: italic;
-  text-align: center;
+/* An HTTP request as it travels over the wire: monospace, on a surface, readable from afar. */
+.situation-request {
+  margin: 0;
+  padding: 14px 22px;
+  border-left: 6px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.situation-wire {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: 1.35;
+  white-space: pre;
+}
+
+/* The secret: in the header it looks like gibberish, decoded it is plain text. */
+.situation-secret {
+  color: var(--accent-b);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.situation-decoded {
+  margin: 10px 0 0;
+  font-size: var(--text-body);
+}
+
+.situation-plain {
+  font-family: var(--font-mono);
 }

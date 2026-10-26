@@ -5,7 +5,8 @@ import "./slide.css";
 export const stepIds = [
   "intro",
   "plaintext",
-  "screenshot",
+  "request",
+  "decoded",
   "same-key",
   "other-ways",
   "scope",
@@ -15,17 +16,64 @@ export type Slot =
   | "heading"
   | "key"
   | "plaintext"
-  | "screenshotAlt"
+  | "requestLine"
+  | "host"
+  | "credentials"
+  | "decodedLabel"
+  | "requestLabel"
   | "sameKey"
   | "otherWays"
   | "scope";
 
-/** Slide 3: starting situation. Bullets appear one by one, the screenshot after the first. */
+/** Base64 of a text, as the browser puts it into the Authorization header. UTF-8 safe. */
+export function base64(text: string): string {
+  let bin = "";
+  for (const byte of new TextEncoder().encode(text))
+    bin += String.fromCharCode(byte);
+  return btoa(bin);
+}
+
+/**
+ * Slide 3: starting situation. Bullets appear one by one. After the first, an HTTP request
+ * shows a login in plain text; one step later its Basic header is decoded.
+ */
 export const situationSlide: SlideModule<StepId, Slot> = {
   id: "situation",
   stepIds,
   create(host, text) {
     const show = (id: StepId) => text.steps[id].show ?? {};
+    const at = (id: StepId) => stepIds.indexOf(id);
+
+    /** The request as it travels over the wire. Protocol words stay as they are. */
+    const request = (decoded: boolean): HTMLElement => {
+      const r = show("request");
+      const credentials = r.credentials ?? "";
+      const box = el("figure", "situation-request");
+      box.setAttribute("aria-label", r.requestLabel ?? "");
+      const pre = el("pre", "situation-wire");
+      const auth = el("span", "situation-auth");
+      auth.append(
+        "Authorization: Basic ",
+        el("span", "situation-secret", base64(credentials)),
+      );
+      pre.append(`${r.requestLine ?? ""}\n`, `Host: ${r.host ?? ""}\n`, auth);
+      box.append(pre);
+      if (decoded) {
+        const out = el("p", "situation-decoded");
+        out.append(
+          el(
+            "span",
+            "situation-decoded-label",
+            show("decoded").decodedLabel ?? "",
+          ),
+          " ",
+          el("span", "situation-secret situation-plain", credentials),
+        );
+        box.append(out);
+      }
+      return box;
+    };
+
     return {
       render(step) {
         const nodes: HTMLElement[] = [
@@ -34,7 +82,7 @@ export const situationSlide: SlideModule<StepId, Slot> = {
         const list = el("ul");
 
         const first = el("li", "", show("intro").key ?? "");
-        if (step >= 1) {
+        if (step >= at("plaintext")) {
           first.append(
             " ",
             el(
@@ -46,21 +94,17 @@ export const situationSlide: SlideModule<StepId, Slot> = {
         }
         list.append(first);
 
-        if (step >= 2) {
-          const figure = el("li", "situation-screenshot");
-          // Until the new screenshot exists, a visible box shows what will be there.
-          const alt = show("screenshot").screenshotAlt ?? "";
-          const placeholder = el("div", "situation-placeholder", alt);
-          placeholder.setAttribute("role", "img");
-          placeholder.setAttribute("aria-label", alt);
-          figure.append(placeholder);
-          list.append(figure);
+        if (step >= at("request")) {
+          const item = el("li", "situation-wire-item");
+          item.append(request(step >= at("decoded")));
+          list.append(item);
         }
-        if (step >= 3)
+        if (step >= at("same-key"))
           list.append(el("li", "", show("same-key").sameKey ?? ""));
-        if (step >= 4)
+        if (step >= at("other-ways"))
           list.append(el("li", "", show("other-ways").otherWays ?? ""));
-        if (step >= 5) list.append(el("li", "", show("scope").scope ?? ""));
+        if (step >= at("scope"))
+          list.append(el("li", "", show("scope").scope ?? ""));
 
         nodes.push(list);
         host.replaceChildren(...nodes);

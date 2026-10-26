@@ -32,7 +32,7 @@ The deck uses no analogies except the postcard (slide 3) and the billiard table 
 - G17. Entropy claim on slide 8: removed (author decision). Slide 8 (period) and slide 17 (modulo view) now show the point instead of claiming it.
 - G18. Slide 2 step 13 renders with and without "= 68437". A config flag selects the variant. The author decides after seeing both.
 - G19. Replace the intro pictures with a stylised SVG set (client, shop, hacker, agent, M, Blofeld, code book). Done: own pictograms with props, colours from theme variables (see `08-intro.md`). The old photos are removed.
-- G20. New neutral screenshot for slide 3.
+- G20. New neutral screenshot for slide 3: replaced by a staged HTTP request in text (see `04-static-slides.md`), pending author approval.
 - G21. Real modular arithmetic on slide 8 (BigInt) and fix of `17 + x mod 97`.
 - G22. Second language for slides, speaker notes and self-learner text should be prepared.
 

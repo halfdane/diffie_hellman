@@ -55,6 +55,8 @@
   --font-sans:
     "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next",
     system-ui, sans-serif;
+  --font-mono:
+    ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
   --leading: 1.35;
   --text-small: 24px;
   --text-body: 32px;

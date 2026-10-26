@@ -17,14 +17,24 @@ export const de: SlideText<StepId, Slot> = {
       speak:
         'weil alle Leute das dann mitlesen könnten. Das Wort "Plaintext" heißt genau das: die Daten werden wie mit einer Postkarte verschickt, und an jeder Zwischenstation können sie dann auch gelesen werden.',
     },
-    screenshot: {
+    request: {
       show: {
-        screenshotAlt:
-          "Wireshark-Mitschnitt eines Login-Requests mit Benutzername und Passwort im Klartext",
+        requestLabel:
+          "Eine HTTP-Anfrage beim Einloggen, so wie sie über die Leitung geht",
+        requestLine: "POST /login HTTP/1.1",
+        host: "unsichere-seite.example",
+        credentials: "jbond:goldfinger",
       },
       speak:
-        "Ich hab mal den Netzwerk-Traffic von meinem Rechner mitgeschnitten, während ich mich auf einer unsicheren Seite eingeloggt habe. Hier sieht man also meinen Benutzernamen, und daneben auch mein Password. Und genauso könnte das auch jeder andere sehen.",
-      cue: "Platzhalter: der Screenshot wird neu erstellt (neutraler Benutzername, besser lesbar).",
+        "Ich hab mal den Netzwerk-Traffic von meinem Rechner mitgeschnitten, während ich mich auf einer unsicheren Seite eingeloggt habe.",
+      cue: "Nachgestellte Anfrage, kein echter Mitschnitt. Das Kauderwelsch hinter Basic sieht verschlüsselt aus, ist es aber nicht.",
+    },
+    decoded: {
+      show: { decodedLabel: "Base64 dekodiert:" },
+      speak:
+        "Hier sieht man also meinen Benutzernamen, und daneben auch mein Password. Und genauso könnte das auch jeder andere sehen.",
+      aside:
+        "Base64 ist keine Verschlüsselung, sondern nur eine andere Schreibweise. Jeder kann es ohne Schlüssel zurückverwandeln.",
     },
     "same-key": {
       show: {
