@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // Notes modes and the notes window. Texts are not pinned: they are read from the slide data.
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { renderText } from "../src/content/render";
 import { Deck } from "../src/deck/deck";
 import { mountNotesView } from "../src/deck/notes-view";
 import { stepCountOf } from "../src/deck/types";
@@ -22,11 +23,8 @@ const multi = (() => {
   throw new Error("no multi-paragraph narration");
 })();
 
-const paragraphs = (t: string) =>
-  t
-    .split(/\n\s*\n/)
-    .map((s) => s.trim())
-    .filter(Boolean);
+/** The paragraphs as the notes show them (the renderer is tested on its own). */
+const paragraphs = (t: string) => renderText(t).map((p) => p.textContent ?? "");
 
 let audience: HTMLElement;
 let notesRoot: HTMLElement;

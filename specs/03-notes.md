@@ -29,7 +29,7 @@ The author controls the speaker notes with key `n`. The mode cycles `off -> belo
 
 ## Text structure
 
-- A blank line in `speak`, `cue` or `aside` starts a new paragraph. A single line break stays a line break.
+- Like Markdown paragraphs: a blank line in `speak`, `cue` or `aside` starts a new paragraph. A single line break counts as a space, so texts can be wrapped freely in the editor, also in indented template literals. A line that ends in two spaces or a backslash keeps a hard line break.
 - The text is rendered as text, never as markup (`src/content/render.ts`). One renderer serves the notes below the slide, the notes window and, later, the self-learner view.
 
 ## Self-learner view (later)

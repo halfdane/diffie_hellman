@@ -9,10 +9,32 @@ describe("renderText", () => {
     for (const p of ps) expect(p.className).toBe("x");
   });
 
-  it("keeps a single line break inside a paragraph", () => {
+  it("joins single line breaks into one flowing paragraph (wrap freely in the editor)", () => {
     const [p] = renderText("Zeile 1\nZeile 2");
-    expect(p?.querySelectorAll("br").length).toBe(1);
-    expect(p?.textContent).toBe("Zeile 1Zeile 2");
+    expect(p?.querySelectorAll("br").length).toBe(0);
+    expect(p?.textContent).toBe("Zeile 1 Zeile 2");
+  });
+
+  it("ignores the indentation of a template literal", () => {
+    const text = `Ach, und hab ich erwähnt
+        dass das alles auch noch
+        im Modulo-Raum stattfindet?
+
+        Genau wie vorhin.`;
+    const ps = renderText(text);
+    expect(ps.map((p) => p.textContent)).toEqual([
+      "Ach, und hab ich erwähnt dass das alles auch noch im Modulo-Raum stattfindet?",
+      "Genau wie vorhin.",
+    ]);
+  });
+
+  it("keeps a hard line break where a line ends in two spaces or a backslash", () => {
+    const [a] = renderText("erste Zeile  \nzweite Zeile");
+    expect(a?.querySelectorAll("br").length).toBe(1);
+    expect(a?.textContent).toBe("erste Zeilezweite Zeile");
+    const [b] = renderText("erste Zeile\\\n   zweite Zeile");
+    expect(b?.querySelectorAll("br").length).toBe(1);
+    expect(b?.textContent).toBe("erste Zeilezweite Zeile");
   });
 
   it("renders text, never markup", () => {

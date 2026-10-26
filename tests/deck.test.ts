@@ -2,6 +2,7 @@
 // Tests check logic and invariants that hold for every slide. They do not pin content:
 // texts, step counts and slide order can change without touching this file.
 import { beforeEach, describe, expect, it } from "vitest";
+import { renderText } from "../src/content/render";
 import { Deck, NOTES_SHARE } from "../src/deck/deck";
 import { stepCountOf } from "../src/deck/types";
 import { slides } from "../src/slides";
@@ -317,11 +318,8 @@ describe("notes (N1, N2)", () => {
     let step = 0;
     for (let i = 0; i < total; i++) {
       const speak = slides[slide]?.steps[step]?.speak ?? "";
-      for (const part of speak
-        .split(/\n\s*\n/)
-        .map((t) => t.trim())
-        .filter(Boolean)) {
-        expect(notes.textContent ?? "").toContain(part);
+      for (const p of renderText(speak)) {
+        expect(notes.textContent ?? "").toContain(p.textContent ?? "");
       }
       press("ArrowRight");
       step++;
