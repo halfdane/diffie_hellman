@@ -51,3 +51,67 @@ body {
 .calc-theme[aria-pressed="true"]::before {
   background: currentcolor;
 }
+
+/* Print: the paper form. Only the key exchange, filled in by hand, no controls, one A4 page.
+   Selectors start with .calc, so they win over form.css, which is loaded after this file. */
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: none;
+  }
+
+  .calc {
+    max-width: none;
+    padding: 0;
+  }
+
+  .calc [data-section="cipher"],
+  .calc .calc-dice,
+  .calc .calc-theme {
+    display: none;
+  }
+
+  .calc .calc-title {
+    margin: 0 0 0.2em;
+  }
+
+  .calc .calc-intro {
+    margin: 0 0 0.6em;
+  }
+
+  .calc .calc-group {
+    margin: 0;
+    padding: 10px 12px;
+  }
+
+  .calc .calc-heading {
+    margin: 0 0 0.4em;
+  }
+
+  /* Browsers drop backgrounds when printing; the public and secret colours must stay. */
+  .calc .calc-field,
+  .calc .calc-input {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .calc .calc-field {
+    break-inside: avoid;
+    margin-bottom: 6px;
+    padding: 6px 10px;
+  }
+
+  /* Room to write numbers by hand. */
+  .calc .calc-input {
+    min-height: 10mm;
+    background: var(--bg);
+  }
+}

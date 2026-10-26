@@ -169,6 +169,8 @@ export function mountCalc(
     exchange: el("section", "calc-group"),
     cipher: el("section", "calc-group"),
   };
+  sections.exchange.dataset.section = "exchange";
+  sections.cipher.dataset.section = "cipher";
   if (!embed)
     sections.exchange.append(el("h2", "calc-heading", text.exchangeHeading));
   sections.cipher.append(

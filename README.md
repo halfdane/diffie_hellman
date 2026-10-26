@@ -28,8 +28,7 @@ Um den Workshop vernünftig durchführen zu können brauchst du:
 - DH-Rechner: 
   - https://halfdane.github.io/diffie_hellman/calc.html
   - https://tinyurl.com/y4mua3o8
-- Formulare für den Workshop zum Ausdrucken
-  - https://halfdane.github.io/diffie_hellman/materials/DH-Form.odt
+- Formulare für den Workshop zum Ausdrucken: den DH-Rechner im Browser drucken (die Druckansicht zeigt nur den Schlüsseltausch)
 - 10 bis 20 W10
 - kleine Zettel, die als Plaintext-Protokoll benutzt werden können
 - Stifte, um die verschlüsselten Nachrichten aufs Plaintext-Protokoll zu schreiben

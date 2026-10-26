@@ -72,11 +72,42 @@
   background: color-mix(in srgb, var(--bg) 70%, transparent);
 }
 
+/* The dice: a square button as tall as the field, in the field's own look. */
 .calc-dice {
-  font-size: 1.5rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 2.6em;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.15rem;
   line-height: 1;
-  padding: 0 10px;
   cursor: pointer;
+  transition: transform 0.15s ease-out;
+}
+
+.calc-dice:hover {
+  border-color: var(--text);
+}
+
+.calc-dice:focus-visible {
+  outline: 3px solid var(--accent-a);
+  outline-offset: 2px;
+}
+
+/* a small roll on click */
+.calc-dice:active {
+  transform: rotate(-20deg) scale(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calc-dice {
+    transition: none;
+  }
 }
 
 .calc-hint {

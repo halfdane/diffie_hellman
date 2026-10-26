@@ -17,6 +17,17 @@ Replaces the old `calc.html`. Same address, so the deck, the short URL and the Q
 - Every input has a label, a hint and an error line (`aria-describedby`). Errors are announced with `aria-live="polite"`. Number fields use `inputmode="numeric"` for phone keyboards.
 - Light and dark follow the system setting. Colours come from `src/theme/tokens.css`, shared with the deck.
 
+## Print view
+
+- Printing `calc.html` gives the paper form (the old `DH-Form.odt` is gone, author decision).
+- Only the key exchange is printed: the naive encryption, the dice and the theme switch are hidden. It fits one A4 page.
+- It always prints in the light colours, and keeps the public and secret field colours (`print-color-adjust: exact`).
+- Each section carries `data-section` (`exchange`, `cipher`), so print styles can pick them.
+
+## Dice button
+
+- A square button in the look of the fields, with the dice emoji (author's choice), a small roll on click, a focus ring, and no motion with `prefers-reduced-motion`.
+
 ## Embedded on slide 15
 
 - `mountCalc(root, text, prefix, { embed: true })` renders only the fields with `section: "exchange"`, from the same field list, with the same logic and CSS (`src/calc/form.css`).
