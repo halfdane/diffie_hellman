@@ -20,6 +20,18 @@ describe("intro model", () => {
     expect(() => sceneAt(Number.NaN)).not.toThrow();
   });
 
+  it("lets a copy split off only where it appears next to a visible original", () => {
+    for (let i = 1; i < scenes.length; i++) {
+      const cur = scenes[i];
+      const before = scenes[i - 1];
+      if (!cur?.split) continue;
+      expect(cur.copy.show).toBe(true);
+      expect(before?.copy.show).toBe(false);
+      expect(before?.message.show).toBe(true);
+    }
+    expect(scenes.some((s) => s.split)).toBe(true);
+  });
+
   it("changes the cast only in a step that starts a new scene", () => {
     for (let i = 1; i < scenes.length; i++) {
       const prev = scenes[i - 1];
@@ -113,5 +125,37 @@ describe("intro slide", () => {
     expect(copy().dataset.shown).toBe("true");
     expect(copy().dataset.pos).toBe(scenes[i]?.copy.pos);
     expect(copy().style.transition).toBe("");
+  });
+
+  it("a copy that does not split off appears in place: it never passes the original's position", () => {
+    // Regression: the key on the server side flew from the client to the server, which says the
+    // opposite of the slide ("the key does not travel the wire").
+    const d = def();
+    if (!d) throw new Error("no intro slide");
+    for (let i = 1; i < scenes.length; i++) {
+      const cur = scenes[i];
+      const before = scenes[i - 1];
+      if (!cur || !before || cur.split || !cur.copy.show || before.copy.show)
+        continue;
+      const h = document.createElement("div");
+      const slide = d.create(h);
+      slide.render(i - 1);
+      const copy = h.querySelector(".intro-msg--copy") as HTMLElement;
+      // Every position the copy takes during the step, including where it waited while hidden.
+      const watch = new MutationObserver(() => {});
+      watch.observe(copy, {
+        attributes: true,
+        attributeFilter: ["data-pos"],
+        attributeOldValue: true,
+      });
+      slide.render(i);
+      const seen = [
+        ...watch.takeRecords().map((r) => r.oldValue ?? ""),
+        copy.dataset.pos ?? "",
+      ];
+      watch.disconnect();
+      for (const pos of seen)
+        expect(pos, `step ${d.stepIds[i]}`).toBe(cur.copy.pos);
+    }
   });
 });

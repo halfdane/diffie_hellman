@@ -120,16 +120,23 @@ export const introSlide: SlideModule<StepId, Slot> = {
         actors.get("server")?.setAttribute("data-shown", flag(s.server));
         actors.get("hacker")?.setAttribute("data-shown", flag(s.hacker));
         for (const book of codebooks) book.dataset.shown = flag(s.codebooks);
-        // A copy splits off the original: it appears exactly where the original is, without fading,
-        // and only then moves to its target. Forcing a layout between the two writes makes the
-        // browser treat them as two states, so the transition starts at the original's place.
+        // A copy that splits off the original (the model says so) appears exactly where the
+        // original is, without fading, and only then moves to its target. Forcing a layout
+        // between the two writes makes the browser treat them as two states, so the transition
+        // starts at the original's place. Any other copy appears in its own place.
         const splitFrom =
-          !s.snap &&
-          s.copy.show &&
+          s.split &&
           copy.dataset.shown !== "true" &&
           message.dataset.shown === "true"
             ? message.dataset.pos
             : undefined;
+        if (!s.split && s.copy.show && copy.dataset.shown !== "true") {
+          // not moving while fading in: take the target place before it becomes visible
+          copy.style.transition = "none";
+          copy.dataset.pos = s.copy.pos;
+          void copy.offsetWidth;
+          copy.style.removeProperty("transition");
+        }
         moving(message, s.message);
         if (splitFrom) {
           copy.style.transition = "none";

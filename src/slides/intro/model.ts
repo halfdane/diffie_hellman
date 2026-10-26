@@ -72,6 +72,12 @@ export interface Scene {
   copy: Moving;
   /** The step starts a new scene: everything changes at once, without sliding. */
   snap: boolean;
+  /**
+   * The copy splits off the message in this step: it appears where the message is and moves
+   * from there (a listener copies the data). Without it, a copy appears in its own place
+   * (the key on the shop side does not travel the wire).
+   */
+  split: boolean;
 }
 
 type Change = Omit<Partial<Scene>, "message" | "copy"> & {
@@ -91,6 +97,7 @@ const EMPTY: Scene = {
   message: { show: false, text: "secret", pos: "client" },
   copy: { show: false, text: "secret", pos: "middle" },
   snap: false,
+  split: false,
 };
 
 /** A new scene replaces everything. Used for the two scene changes. */
@@ -111,7 +118,11 @@ const CHANGES: Record<StepId, Change> = {
   "to-middle": { message: { pos: "middle" } },
   tap: { tap: true },
   hacker: { tapLine: true, hacker: true },
-  leak: { message: { pos: "server" }, copy: { show: true, pos: "hacker" } },
+  leak: {
+    message: { pos: "server" },
+    copy: { show: true, pos: "hacker" },
+    split: true,
+  },
   // The agent story with a code book.
   agent: FRESH({ cast: "bond", client: true, snap: true }),
   hq: { server: true, line: true, message: { show: true } },
@@ -123,6 +134,7 @@ const CHANGES: Record<StepId, Change> = {
   "enc-leak": {
     message: { pos: "server" },
     copy: { show: true, pos: "hacker" },
+    split: true,
   },
   decrypt: { message: { text: "decrypt" } },
   decrypted: { message: { text: "secret" } },
@@ -153,6 +165,7 @@ function apply(prev: Scene, change: Change): Scene {
     message: { ...prev.message, ...change.message },
     copy: { ...prev.copy, ...change.copy },
     snap: change.snap ?? false,
+    split: change.split ?? false,
   } as Scene;
 }
 
