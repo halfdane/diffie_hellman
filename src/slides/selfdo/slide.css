@@ -8,7 +8,6 @@
 /* The form is the calculator form unchanged, drawn smaller with one number: --selfdo-zoom.
    0.5em brings the slide's 32px back to the page size of the calculator, so its layout holds. */
 .selfdo-partner {
-  --selfdo-zoom: 0.95;
   flex: 1;
   min-width: 0;
   font-size: 0.5em;
