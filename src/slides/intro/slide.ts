@@ -136,6 +136,7 @@ export const introSlide: SlideModule<StepId, Slot> = {
           copy.dataset.pos = s.copy.pos;
           void copy.offsetWidth;
           copy.style.removeProperty("transition");
+          if (copy.getAttribute("style") === "") copy.removeAttribute("style");
         }
         moving(message, s.message);
         if (splitFrom) {
@@ -145,6 +146,7 @@ export const introSlide: SlideModule<StepId, Slot> = {
           copy.textContent = textOf(s.copy.text);
           void copy.offsetWidth;
           copy.style.removeProperty("transition");
+          if (copy.getAttribute("style") === "") copy.removeAttribute("style");
         }
         moving(copy, s.copy);
       },
