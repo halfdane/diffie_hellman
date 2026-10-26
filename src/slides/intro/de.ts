@@ -13,14 +13,17 @@ export const de: SlideText<StepId, Slot> = {
         shopAlt: "Ein Laden mit dem Schild {shop}: der Server des Shops",
         shopSign: "{shop}",
       },
-      speak:
-        "z.B. bei Ebay, dann gibt es dabei einen Zeitpunkt, wo ich dann ebay auch sagen muss, wie ich bezahlen will.",
+      speak: `
+        z.B. bei Ebay, dann gibt es dabei einen Zeitpunkt, wo ich dann ebay auch sagen muss, wie ich bezahlen will.
+      `,
       cue: "Der Laden heißt hier {shop}. Ein anderer Name für diesen Workshop: ?shop=Name in der URL.",
     },
     secret: {
       show: { secret: "7626" },
-      speak:
-        "Dazu muss ich dann beispielsweise die geheimnummer meiner Kreditkarte übertragen, oder ein ähnliches Geheimnis. Und das soll dann zu ebay",
+      speak: `
+        Dazu muss ich dann beispielsweise die geheimnummer meiner Kreditkarte übertragen, oder ein ähnliches Geheimnis.
+        Und das soll dann zu ebay
+      `,
       cue: "7626 ist das Geheimnis, das übertragen werden soll.",
     },
     line: {
@@ -37,8 +40,9 @@ export const de: SlideText<StepId, Slot> = {
         hackerAlt:
           "Ein Hacker mit Sturmhaube vor einem grünen Hintergrund, der die Leitung abhört",
       },
-      speak:
-        "zum Beispiel auch von Hackern. Die erkennt man ja bekanntermaßen daran dass sie mit Maske am Computer sitzen.",
+      speak: `
+        zum Beispiel auch von Hackern. Die erkennt man ja bekanntermaßen daran dass sie mit Maske am Computer sitzen.
+      `,
     },
     leak: {
       speak:
@@ -68,8 +72,11 @@ export const de: SlideText<StepId, Slot> = {
     },
     codebooks: {
       show: { codebookAlt: "Ein kleines Codebuch mit Zahlenkolonnen" },
-      speak:
-        "dann hätte ich von 'M' im vorfeld ein kleines Codebuch bekommen, und er hätte eine identische Kopie behalten.\n\nUnd damit könnte ich die richtige zahl für den heutigen Tag da heraussuchen und zu den koordinaten drauf-addieren",
+      speak: `
+        dann hätte ich von 'M' im vorfeld ein kleines Codebuch bekommen, und er hätte eine identische Kopie behalten.
+
+        Und damit könnte ich die richtige zahl für den heutigen Tag da heraussuchen und zu den koordinaten drauf-addieren
+      `,
     },
     sum: {
       show: { sum: "7626 + 60811 = 68437" },
@@ -78,13 +85,18 @@ export const de: SlideText<StepId, Slot> = {
     },
     encrypted: {
       show: { encrypted: "68437" },
-      speak:
-        "Die Verschlüsselte Zahl ist dann 68437. Und nur diese Verschlüsselte Zahl schicke ich dann auch tatsächlich über die Leitung zu 'M'",
+      speak: `
+        Die Verschlüsselte Zahl ist dann 68437. Und nur diese Verschlüsselte Zahl schicke ich dann auch tatsächlich über
+        die Leitung zu 'M'
+      `,
     },
     "enc-middle": { speak: "Und wenn blofeld das jetzt abhört" },
     "enc-leak": {
-      speak:
-        "dann hat er ja im gegensatz zu 'M' kein geheimes Codebuch, aus dem er die richtige Zahl für den heutigen Tag raussuchen kann. 'M' macht das aber, und führt die umgekehrte Operation aus, also eine Subtraktion",
+      speak: `
+        dann hat er ja im gegensatz zu 'M' kein geheimes Codebuch,
+        aus dem er die richtige Zahl für den heutigen Tag raussuchen kann.
+        'M' macht das aber, und führt die umgekehrte Operation aus, also eine Subtraktion
+      `,
     },
     decrypt: {
       show: { decrypt: "68437 - 60811" },
@@ -106,8 +118,13 @@ export const de: SlideText<StepId, Slot> = {
     },
     key: {
       show: { withKey: "7626 + Key", key: "Key" },
-      speak:
-        "also müssen ebay und ich uns auf irgendeine andere Weise auf ein und dieselbe Zahl einigen, damit mein Geheimnis nicht bei Kriminellen landet.\n\nUnd übrigens: dieser Key darf natürlich nicht selbst über die Leitung geschickt werden, denn sonst würde der Hacker den ja auch wieder kennen.",
+      speak: `
+        also müssen ebay und ich uns auf irgendeine andere Weise auf ein und dieselbe Zahl einigen,
+        damit mein Geheimnis nicht bei Kriminellen landet.
+
+        Und übrigens: dieser Key darf natürlich nicht selbst über die Leitung geschickt werden,
+        denn sonst würde der Hacker den ja auch wieder kennen.
+      `,
       cue: "Danach direkt weiter zur Folie 'Ausgangssituation'.",
     },
   },

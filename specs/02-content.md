@@ -37,6 +37,13 @@ export const stepIds = ["intro", "mod-4-3", "mod-5-3", "mod-6-3", "mod-7-3", "mo
 const de: SlideText<StepId, Slot> = { title: "...", steps: { intro: {...}, "mod-4-3": {...}, ... } };
 ```
 
+## Writing long texts
+
+- `speak`, `cue` and `aside` that do not fit on one code line are template literals, wrapped near column 120.
+- Lines break at sentence ends where possible; a sentence is split only when it alone is far too long.
+- A blank line starts a new paragraph. Single line breaks and indentation do not show (see `03-notes.md`).
+- Short texts stay normal strings.
+
 ## Field rules
 
 - `show` holds what the audience sees. Slots are named per slide. The slide module decides layout.

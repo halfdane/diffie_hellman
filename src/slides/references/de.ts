@@ -12,8 +12,13 @@ export const de: SlideText<StepId, Slot> = {
         rfcs: "RFCs",
         more: "Mehr",
       },
-      speak:
-        "Falls ihr den Workshop mal selbst durchführen wollt, oder nachlesen möchtet wie's wirklich ist, ganz ohne vereinfachung.\n\nUnd das war's. Das ist der Workshop.\n\nEindrücke? Fragen?",
+      speak: `
+        Falls ihr den Workshop mal selbst durchführen wollt, oder nachlesen möchtet wie's wirklich ist, ganz ohne vereinfachung.
+
+        Und das war's. Das ist der Workshop.
+
+        Eindrücke? Fragen?
+      `,
     },
   },
 };

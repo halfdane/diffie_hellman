@@ -14,8 +14,11 @@ export const de: SlideText<StepId, Slot> = {
     },
     plaintext: {
       show: { plaintext: "weil HTTP ein Plaintext-Protokoll ist" },
-      speak:
-        'weil alle Leute das dann mitlesen könnten. Das Wort "Plaintext" heißt genau das: die Daten werden wie mit einer Postkarte verschickt, und an jeder Zwischenstation können sie dann auch gelesen werden.',
+      speak: `
+        weil alle Leute das dann mitlesen könnten.
+        Das Wort "Plaintext" heißt genau das: die Daten werden wie mit einer Postkarte verschickt,
+        und an jeder Zwischenstation können sie dann auch gelesen werden.
+      `,
     },
     request: {
       show: {
@@ -25,16 +28,25 @@ export const de: SlideText<StepId, Slot> = {
         host: "unsichere-seite.example",
         credentials: "jbond:goldfinger",
       },
-      speak:
-        "Ich hab mal den Netzwerk-Traffic von meinem Rechner mitgeschnitten, während ich mich auf einer unsicheren Seite eingeloggt habe.",
-      cue: "Nachgestellte Anfrage, kein echter Mitschnitt. Das Kauderwelsch hinter Basic sieht verschlüsselt aus, ist es aber nicht.",
+      speak: `
+        Ich hab mal den Netzwerk-Traffic von meinem Rechner mitgeschnitten,
+        während ich mich auf einer unsicheren Seite eingeloggt habe.
+      `,
+      cue: `
+        Nachgestellte Anfrage, kein echter Mitschnitt.
+        Das Kauderwelsch hinter Basic sieht verschlüsselt aus, ist es aber nicht.
+      `,
     },
     decoded: {
       show: { decodedLabel: "Base64 dekodiert:" },
-      speak:
-        "Hier sieht man also meinen Benutzernamen, und daneben auch mein Password. Und genauso könnte das auch jeder andere sehen.",
-      aside:
-        "Base64 ist keine Verschlüsselung, sondern nur eine andere Schreibweise. Jeder kann es ohne Schlüssel zurückverwandeln.",
+      speak: `
+        Hier sieht man also meinen Benutzernamen, und daneben auch mein Password.
+        Und genauso könnte das auch jeder andere sehen.
+      `,
+      aside: `
+        Base64 ist keine Verschlüsselung, sondern nur eine andere Schreibweise.
+        Jeder kann es ohne Schlüssel zurückverwandeln.
+      `,
     },
     "same-key": {
       show: {
@@ -56,8 +68,14 @@ export const de: SlideText<StepId, Slot> = {
         scope:
           "Das Ziel ist ein sicherer Kanal, nicht die Authentifizierung von {shop} oder mir - dazu werden Zertifikate benutzt",
       },
-      speak:
-        "und ganz wichtig: hiermit kann ich nicht beweisen dass am anderen Ende auch wirklich ebay, bzw. 'M', sitzt. Hier geht's wirklich nur darum dass zwischendrin niemand mitlesen kann. Zertifikate sind damit auch verwandt, aber damit bechäftigen wir uns heute nicht.\n\nOhne Zertifikate sind dann so spannende Angriffe wie Man-In-The-Middle möglich - vielleicht haben wir später genug zeit das einmal gemeinsam durchzuspielen.",
+      speak: `
+        und ganz wichtig: hiermit kann ich nicht beweisen dass am anderen Ende auch wirklich ebay, bzw. 'M', sitzt.
+        Hier geht's wirklich nur darum dass zwischendrin niemand mitlesen kann.
+        Zertifikate sind damit auch verwandt, aber damit bechäftigen wir uns heute nicht.
+
+        Ohne Zertifikate sind dann so spannende Angriffe wie Man-In-The-Middle möglich -
+        vielleicht haben wir später genug zeit das einmal gemeinsam durchzuspielen.
+      `,
     },
   },
 };

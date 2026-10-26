@@ -299,12 +299,16 @@ describe("overview (A4)", () => {
 });
 
 describe("notes (N1, N2)", () => {
+  /** The first narration as the notes would show it (raw texts start with indentation). */
   const firstSpeak = () =>
-    slides.map((d) => d.steps[0]?.speak ?? "").find((t) => t.length > 20);
+    slides
+      .map((d) => renderText(d.steps[0]?.speak ?? "")[0]?.textContent ?? "")
+      .find((t) => t.length > 20) ?? "";
 
   it("mode off has no note element and no narration text in the DOM", () => {
     expect(root.querySelector("[data-notes]")).toBeNull();
-    const speak = firstSpeak() as string;
+    const speak = firstSpeak();
+    expect(speak.length).toBeGreaterThan(20);
     expect(root.textContent).not.toContain(speak.slice(0, 30));
   });
 

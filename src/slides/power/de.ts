@@ -6,8 +6,10 @@ export const de: SlideText<StepId, Slot> = {
   steps: {
     intro: {
       show: { heading: "Potenzrechnung" },
-      speak:
-        "Machen wir mal weiter mit dem anderen Teil, nämlich der Potenzrechnung. So nennt man das, wenn eine Zahl mit sich selber malgenommen wird",
+      speak: `
+        Machen wir mal weiter mit dem anderen Teil, nämlich der Potenzrechnung.
+        So nennt man das, wenn eine Zahl mit sich selber malgenommen wird
+      `,
     },
     "power-2": {
       show: { line: "8^2 = 8 * 8" },
