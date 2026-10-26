@@ -1,6 +1,6 @@
 # 02 Content format
 
-Status: draft, awaiting author review.
+Status: approved.
 
 ## Principles
 

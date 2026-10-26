@@ -1,6 +1,6 @@
 # 04 Static slides (steps revealed by content only)
 
-Status: draft, awaiting author review.
+Status: approved.
 Texts and narration come verbatim from `notes/slides.md`. This file fixes ids, slots and behaviour.
 
 ## Reusable building blocks

@@ -1,6 +1,6 @@
 # 03 Notes and self-learner view
 
-Status: draft, awaiting author review.
+Status: approved.
 
 ## Modes
 
@@ -32,7 +32,7 @@ The author controls the speaker notes with key `n`. The mode cycles `off -> belo
 - Like Markdown paragraphs: a blank line in `speak`, `cue` or `aside` starts a new paragraph. A single line break counts as a space, so texts can be wrapped freely in the editor, also in indented template literals. A line that ends in two spaces or a backslash keeps a hard line break.
 - The text is rendered as text, never as markup (`src/content/render.ts`). One renderer serves the notes below the slide, the notes window and, later, the self-learner view.
 
-## Self-learner view (later)
+## Self-learner view (deferred)
 
 - The author decided to defer this. This spec only reserves the shape.
 - Route: `?view=read`. It shows all steps of a slide in one scroll, each with `show`, then `read`, then `aside`.
@@ -58,6 +58,6 @@ The author controls the speaker notes with key `n`. The mode cycles `off -> belo
 - N5. Paragraphs in the text show as paragraphs.
 - N6. Keys in the notes window navigate the audience window. Closing the notes window turns the notes off.
 
-## Open (later)
+## Possible later
 
 - Light markup (for example Markdown) if the self-learner view needs it. It goes into the shared renderer, so the speaker notes get it too.

@@ -1,6 +1,6 @@
 # 08 Slide 2: intro (shopping on the internet)
 
-Status: draft, awaiting author review.
+Status: approved.
 Replaces the old canvas animation `intro.js`.
 
 ## Behaviour
@@ -14,7 +14,7 @@ Replaces the old canvas animation `intro.js`.
 
 ## Story
 
-1. Plain internet: client, shop (eBay), the secret 7626, the line, a tap point and a listener (hacker). The secret goes to the shop, and a copy goes to the hacker.
+1. Plain internet: client, shop (`{shop}`, default ebay), the secret 7626, the line, a tap point and a listener (hacker). The secret goes to the shop, and a copy goes to the hacker.
 2. Agent story: agent, headquarters (M), the villain (Blofeld) and a code book on both sides. The sum 7626 + 60811 travels as 68437. The villain gets 68437, headquarters subtracts and reads 7626.
 3. Back in the present: no code book from the shop. A key is needed: `7626 + Key` on one side, `Key` on the other. The key must not travel the wire.
 
@@ -28,10 +28,9 @@ Replaces the old canvas animation `intro.js`.
 - In the old code the code books stayed visible during the return to the present until their own step. This is kept (`present` shows them, `no-codebooks` removes them).
 - The old code had hard-coded numbers in the sequence. The numbers now live in the text file.
 
-## Not decided
+## Notes
 
-- Final look: sizes, spacing, colours of the line (design phase).
-- The film role names in the text: agent, headquarters and villain are used in the alt texts, and the narration says "James Bond", "M" and "Blofeld".
+- The film roles are named "agent", "headquarters" and "villain" in the alt texts. The narration says "James Bond", "M" and "Blofeld".
 
 ## Tests
 

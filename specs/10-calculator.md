@@ -1,6 +1,6 @@
 # 10 Calculator page (`calc.html`)
 
-Status: draft, awaiting author review.
+Status: approved.
 Replaces the old `calc.html`. Same address, so the deck, the short URL and the QR code on slide 14 keep working once this branch becomes the main branch.
 
 ## Behaviour
@@ -38,12 +38,11 @@ Replaces the old `calc.html`. Same address, so the deck, the short URL and the Q
 - `decrypt` returns language-neutral error codes (`odd-length`, `invalid-character`, `out-of-range`).
 - Design tokens moved from `src/theme/base.css` to `src/theme/tokens.css`.
 
-## Open
+## Possible later
 
 - The old repository had `domainparms.sh`, a script for the paper forms. Its finding: with random 4 to 5 digit numbers, a result is sometimes "strange" (equal to g, p or a, or below 10), which confuses participants. The script is gone. A hint in the calculator for strange results is a possible later feature, not planned.
 
 - Slide 15 embeds the form itself (see below), so it cannot drift from this page.
-- Whether grouping helps in practice: the author tries it in the next workshop.
 
 ## Tests
 

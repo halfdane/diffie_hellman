@@ -1,6 +1,6 @@
 # 07 Slide 8: exponential graphs
 
-Status: draft, awaiting author review.
+Status: approved.
 
 ## Behaviour
 
@@ -19,10 +19,10 @@ Status: draft, awaiting author review.
 - The equation label is a formula in the DOM (readable by screen readers through its aria-label), the canvas is hidden from assistive technology. The label of a step is the nearest label at or before it.
 - No axis ticks (author decision).
 - The probe is dashed and thick. Colour is not the only cue.
-- Colours come from the theme variables `--plot-dot`, `--plot-probe`, `--plot-axis`. The defaults are technical placeholders. The palette is decided in the design phase.
+- Colours come from the theme tokens `--plot-dot`, `--plot-probe`, `--plot-axis` (see `11-design.md`). The canvas repaints when the theme changes.
 - The canvas stays sharp: its backing store is sized from the css size, the device pixel ratio and the stage scale (`src/slides/canvas.ts`).
 
-## Decisions pending
+## Decisions
 
 - G17: the "Diffie and Hellman proved entropy" sentence is removed for good (author decision).
 

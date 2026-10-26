@@ -1,6 +1,6 @@
 # 05 Maths modules
 
-Status: draft, awaiting author review.
+Status: approved.
 All functions are pure, DOM-free and unit tested. They live in `src/math/`.
 
 ## modPow
@@ -34,7 +34,7 @@ powerMod(x) = modPow(g, x, p)    // real residues, no float rounding
 - `power(x)` is plotted from `Number(g ** x)` only for small x. Above a cap the plot clips at the view bound.
 - `powerMod` is exact for any x.
 - The period of `powerMod` divides `p - 1 = 96`. A test asserts `powerMod(x) === powerMod(x + 96)`.
-- Open: the old plots drew fractional x too. The new plots draw integer points only.
+- The old plots drew fractional x too. The new plots draw integer points only (plain `17^x` is a dense curve only when zoomed out, see `07-exponential.md`).
 
 ## Calculator (calc.html successor)
 
@@ -57,8 +57,7 @@ function sharedKey(B: bigint, a: bigint, p: bigint): bigint;   // B^a mod p
 
 ## Slide 17 (elliptic)
 
-- Curve maths for the JSXGraph slide stays inside JSXGraph. A small pure helper computes the demo start point `x = -1.26` on the curve for the default `a = -3`, `b = 3`.
-- If the sliders leave the default values, the glider moves onto the curve at the nearest valid x. It never sits off the curve.
+- Own SVG code, no graph library. The curve maths, doubling, the fixed curve and start, and the curve modulo 97 are pure functions (`src/slides/elliptic/model.ts`, `modular.ts`). See `09-elliptic.md`.
 
 ## Acceptance tests
 

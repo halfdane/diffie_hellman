@@ -1,6 +1,6 @@
 # 09 Slide 17: elliptic curve as a billiard table
 
-Status: draft, awaiting author review.
+Status: approved.
 Replaces the old JSXGraph slide `elliptic2.js`. Built by hand in SVG (author decision). JSXGraph is the fallback, and switching needs a talk with the author first.
 
 ## Behaviour
@@ -31,13 +31,13 @@ Replaces the old JSXGraph slide `elliptic2.js`. Built by hand in SVG (author dec
 
 ## Text
 
-- The narration of the old ten steps is kept. Steps `jump-4`, `tangent-5` and `jump-5` are new and have no narration yet (`cue` says so).
+- The narration of the old ten steps is kept. The author wrote the narration of the new steps.
 - The closing talk sits on `commute`. An `aside` says that each bounce doubles the point, and that real ECDH also needs chords.
 
-## Not decided
+## Notes
 
-- Whether the end state is too busy (author: "let us see"). Options: fewer old tangents, or hide hollow dots after their jump.
-- Narration for the three new real steps. Narration for `mod-space` and `mod-commute` is a draft by the assistant in the author's style (`cue` says so). The old line "das hab ich bei der Visualisierung weggelassen" is replaced: the modulo view now shows it.
+- Older tangents and jump arrows fade, which keeps the end state readable (author decision).
+- The old line "das hab ich bei der Visualisierung weggelassen" is replaced: the modulo view now shows it.
 
 ## Tests
 
