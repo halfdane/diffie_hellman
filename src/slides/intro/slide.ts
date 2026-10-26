@@ -86,6 +86,11 @@ export const introSlide: SlideModule<StepId, Slot> = {
 
     const message = el("div", "intro-msg intro-msg--message");
     const copy = el("div", "intro-msg intro-msg--copy");
+    // Fixed attribute order, so the DOM of a step never depends on how it was reached.
+    for (const node of [message, copy]) {
+      node.dataset.shown = "false";
+      node.dataset.pos = "client";
+    }
 
     scene.append(
       line,
