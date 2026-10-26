@@ -214,7 +214,7 @@ export function mountCalc(
     const row = el("div", "calc-row");
     row.append(input);
     if (f.dice) {
-      const dice = el("button", "calc-dice", "\u2684");
+      const dice = el("button", "calc-dice", "🎲");
       dice.type = "button";
       dice.id = `${id(f.id)}-dice`;
       dice.title = text.diceLabel;
