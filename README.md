@@ -112,6 +112,8 @@ They run in any current browser and need no server and no third-party host at ru
 | `m` | Overview of all slides |
 | `n` | Notes: read text below the slide (start), speaker notes in a second window, everything off, and again |
 | `t` | Switch between light and dark (default: system setting) |
+| `?` | Help: keys, URL parameters and more (also the button in the top right corner) |
+| Esc | Close the help or the overview |
 
 - The URL hash holds the position, for example `#7.3` is slide 7, step 3. A reload keeps the position.
 - The deck starts with the `read` text below the slide. `?notes=below` starts with the speaker notes below the slide instead.

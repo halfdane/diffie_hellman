@@ -1,5 +1,6 @@
 import { renderText } from "../content/render";
 import { broadcastChannel, type Channel, type DeckMessage } from "./channel";
+import { type Help, mountHelp } from "./help";
 import { type Action, actionForKey, FORWARDED } from "./keys";
 import {
   formatHash,
@@ -91,6 +92,7 @@ export class Deck {
   private readonly openNotes: () => Window | null;
   private unlisten: (() => void) | null = null;
   private readonly live: HTMLElement;
+  private readonly help: Help;
   private overview: HTMLElement | null = null;
   private thumbs: Slide[] = [];
 
@@ -113,6 +115,7 @@ export class Deck {
     this.live.className = "deck-live";
     this.live.setAttribute("aria-live", "polite");
     this.root.replaceChildren(this.stage, this.live);
+    this.help = mountHelp(this.root);
   }
 
   start(): void {
@@ -214,9 +217,12 @@ export class Deck {
   };
 
   private perform(action: Action): void {
+    if (action === "help") return this.help.toggle();
+    if (action === "close")
+      return this.help.isOpen() ? this.help.close() : this.closeOverview();
+    if (this.help.isOpen()) return; // the open help has the keys to itself
     if (action === "overview")
       return this.overview ? this.closeOverview() : this.openOverview();
-    if (action === "close") return this.closeOverview();
     if (action === "notes") return this.toggleNotes();
     if (action === "theme") return this.switchTheme();
     if (this.overview) return; // no navigation while the overview is open

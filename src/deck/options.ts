@@ -7,6 +7,10 @@ export interface DeckOptions {
   shop: string;
 }
 
+/** The URL parameters of the deck. The help describes each of them. */
+export const URL_PARAMS = ["shop", "lang", "notes"] as const;
+export type UrlParam = (typeof URL_PARAMS)[number];
+
 export const DEFAULT_SHOP = "ebay";
 const LANGS: readonly Lang[] = ["de"];
 const MAX_SHOP = 24;

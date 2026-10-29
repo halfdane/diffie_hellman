@@ -51,9 +51,10 @@ Status: approved.
 | Left, Up, PageUp | prev |
 | Home, End | first and last slide |
 | m | overview |
-| n | cycle notes mode (below, window, off) |
+| n | cycle notes mode (read, window, off), see `03-notes.md` |
 | t | switch between light and dark theme |
-| Escape | close overview |
+| ? | show or hide the help, see `13-help.md` |
+| Escape | close the help, or else the overview |
 
 ## Slide contract
 

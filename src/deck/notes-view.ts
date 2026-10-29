@@ -1,5 +1,6 @@
 import { renderText } from "../content/render";
 import type { Channel } from "./channel";
+import { mountHelp } from "./help";
 import { actionForKey, FORWARDED } from "./keys";
 import type { Position } from "./navigation";
 import { createNoteStream, flatIndex, flattenSteps } from "./note-stream";
@@ -59,6 +60,8 @@ export function mountNotesView(
 
   const extras = el("section", "deck-note-extras");
   root.replaceChildren(head, extras, stream.element);
+  // The help of this window only: its key is not passed on, so it never shows on the projector.
+  const help = mountHelp(root);
   document.title = WORDS.pageTitle;
 
   function render(): void {
@@ -87,6 +90,17 @@ export function mountNotesView(
     const k = e as KeyboardEvent;
     if (k.ctrlKey || k.metaKey || k.altKey) return;
     const action = actionForKey(k.key);
+    if (action === "help" || (action === "close" && help.isOpen())) {
+      k.preventDefault();
+      k.stopPropagation();
+      if (action === "help") help.toggle();
+      else help.close();
+      return;
+    }
+    if (help.isOpen()) {
+      k.stopPropagation();
+      return;
+    }
     if (!action || !FORWARDED.includes(action)) return;
     k.preventDefault();
     k.stopPropagation();

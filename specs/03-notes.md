@@ -27,7 +27,7 @@ The deck starts with the `read` text of the current step below the slide. The au
 - A blocked popup raises no permission prompt. `window.open` returns `null` and the browser shows a small icon in the address bar. The code checks for `null` and falls back to mode `below` with a visible hint. The next `n` turns everything off, so the cycle never gets stuck.
 - The window shows: slide number and title, step number, `cue` and `aside` of the current step, the narration stream (see "Note stream"), and a timer with a restart button. It has no preview of the next step: the stream already shows it.
 - The two windows stay in sync through `BroadcastChannel` (`src/deck/channel.ts`). Messages: `hello` (notes window asks for the position), `pos` (audience window sends the position after every change), `action` (navigation key pressed in the notes window), `bye` (notes window closes).
-- Navigation keys work in both windows. The notes window sends every key action to the audience window: next, prev, first, last, overview (`m`), notes (`n`), theme (`t`) and close (`Escape`). The list is `FORWARDED` in `src/deck/keys.ts`, used by both windows.
+- Navigation keys work in both windows. The notes window sends every key action to the audience window: next, prev, first, last, overview (`m`), notes (`n`), theme (`t`) and close (`Escape`). The list is `FORWARDED` in `src/deck/keys.ts`, used by both windows. The help (`?`) is not passed on: the notes window has its own help button and dialog, and while it is open it keeps all keys to itself (`13-help.md`).
 - Closing the notes window switches the mode to `off`. Leaving the mode `window` with `n` closes the notes window and also switches to `off`.
 - The audience window never depends on the notes window being open.
 
