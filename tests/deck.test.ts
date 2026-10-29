@@ -326,16 +326,64 @@ describe("notes (N1, N2)", () => {
       .map((d) => renderText(d.steps[0]?.speak ?? "")[0]?.textContent ?? "")
       .find((t) => t.length > 20) ?? "";
 
-  it("mode off has no note element and no narration text in the DOM", () => {
-    expect(root.querySelector("[data-notes]")).toBeNull();
+  /** First step that has a `read` text, as (slide, step). */
+  const withRead = (() => {
+    for (let s = 0; s < slides.length; s++) {
+      const steps = slides[s]?.steps ?? [];
+      for (let k = 0; k < steps.length; k++) {
+        if ((steps[k]?.read ?? "").trim() !== "") return { slide: s, step: k };
+      }
+    }
+    throw new Error("no step with a read text");
+  })();
+
+  it("starts with the read text below the slide and none of the narration", () => {
+    const panel = root.querySelector("[data-notes]") as HTMLElement;
+    expect(panel.dataset.kind).toBe("read");
+    expect(panel.getAttribute("role")).toBe("complementary");
     const speak = firstSpeak();
     expect(speak.length).toBeGreaterThan(20);
     expect(root.textContent).not.toContain(speak.slice(0, 30));
   });
 
-  it("mode below shows exactly the current step's narration and follows steps", () => {
+  it("mode read shows the read text of the current step", () => {
+    history.replaceState(null, "", `#${withRead.slide + 1}.${withRead.step}`);
+    root = mountDeck();
+    const read = slides[withRead.slide]?.steps[withRead.step]?.read ?? "";
+    const panel = root.querySelector("[data-notes]") as HTMLElement;
+    for (const p of renderText(read))
+      expect(panel.textContent).toContain(p.textContent ?? "@@@");
+  });
+
+  it("mode read shows a placeholder for a step without read text", () => {
+    const empty = slides.flatMap((d, s) =>
+      d.steps.map((t, k) => ({ s, k, empty: (t.read ?? "").trim() === "" })),
+    );
+    const target = empty.find((e) => e.empty);
+    if (!target) return;
+    history.replaceState(null, "", `#${target.s + 1}.${target.k}`);
+    root = mountDeck();
+    const panel = root.querySelector("[data-notes]") as HTMLElement;
+    expect(panel.querySelector(".deck-note-empty")).not.toBeNull();
+  });
+
+  it("mode off has no note element and no note text in the DOM", () => {
+    history.replaceState(null, "", `#${withRead.slide + 1}.${withRead.step}`);
+    root = mountDeck();
+    press("n"); // popup blocked: below, with a hint
+    press("n"); // off
+    expect(root.querySelector("[data-notes]")).toBeNull();
+    const read = renderText(
+      slides[withRead.slide]?.steps[withRead.step]?.read ?? "",
+    )[0]?.textContent;
+    expect(root.textContent).not.toContain(read ?? "@@@");
+    expect(root.textContent).not.toContain(firstSpeak().slice(0, 30));
+  });
+
+  it("mode below shows the current step's narration and follows steps", () => {
     press("n");
     const notes = root.querySelector("[data-notes]") as HTMLElement;
+    expect(notes.dataset.kind).toBe("stream");
     expect(notes.getAttribute("role")).toBe("complementary");
     // walk the whole deck and compare the notes with the step the deck is on
     const total = slides.reduce((n, d) => n + stepCountOf(d), 0);
@@ -355,12 +403,17 @@ describe("notes (N1, N2)", () => {
     }
   });
 
-  it("n cycles back to off and removes the text (popup blocked: below, below with hint, off)", () => {
+  it("n cycles read, below (popup blocked), off, read", () => {
+    const kind = () =>
+      (root.querySelector("[data-notes]") as HTMLElement | null)?.dataset.kind;
+    expect(kind()).toBe("read");
     press("n");
+    expect(kind()).toBe("stream");
+    expect(root.querySelector(".deck-note-blocked")).not.toBeNull();
     press("n");
-    expect(root.querySelector("[data-notes]")).not.toBeNull();
+    expect(kind()).toBeUndefined();
     press("n");
-    expect(root.querySelector("[data-notes]")).toBeNull();
+    expect(kind()).toBe("read");
   });
 });
 
@@ -463,18 +516,18 @@ describe("layout", () => {
 
   it("makes room for the notes below the slide instead of covering it", () => {
     const stage = root.querySelector(".deck-stage");
-    const without = scaleOf(stage);
-    press("n");
     const notes = root.querySelector("[data-notes]") as HTMLElement;
     const withNotes = scaleOf(stage);
-    expect(withNotes).toBeLessThan(without);
     expect(720 * withNotes).toBeLessThanOrEqual(
       window.innerHeight * (1 - NOTES_SHARE) + 1,
     );
     expect(notes.style.height).not.toBe("");
-    press("n");
-    press("n");
-    expect(scaleOf(stage)).toBe(without);
+    press("n"); // below, popup blocked
+    press("n"); // off
+    const without = scaleOf(stage);
+    expect(withNotes).toBeLessThan(without);
+    press("n"); // read
+    expect(scaleOf(stage)).toBe(withNotes);
   });
 
   it("scales overview thumbnails to the width of their cell", () => {

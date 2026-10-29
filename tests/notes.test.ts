@@ -72,22 +72,25 @@ afterEach(() => {
 });
 
 describe("notes in the audience window", () => {
-  it("cycles off -> below -> window -> off with n", () => {
+  it("cycles read -> window -> off -> read with n", () => {
     startDeck();
-    expect(audience.querySelector("[data-notes]")).toBeNull();
-    keyOn(document, "n");
-    expect(audience.querySelector("[data-notes]")).not.toBeNull();
+    expect(
+      audience.querySelector("[data-notes]")?.getAttribute("data-kind"),
+    ).toBe("read");
     keyOn(document, "n");
     expect(opened.length).toBe(1);
     expect(audience.querySelector("[data-notes]")).toBeNull();
     keyOn(document, "n");
     expect(opened[0]?.closed).toBe(true);
     expect(audience.querySelector("[data-notes]")).toBeNull();
+    keyOn(document, "n");
+    expect(
+      audience.querySelector("[data-notes]")?.getAttribute("data-kind"),
+    ).toBe("read");
   });
 
   it("keeps the audience window free of note text while the notes window is open (N1)", () => {
     startDeck();
-    keyOn(document, "n");
     keyOn(document, "n");
     const speak = slides[0]?.steps[0]?.speak ?? "";
     expect(audience.textContent).not.toContain(paragraphs(speak)[0] ?? "@@@");
@@ -114,7 +117,6 @@ describe("notes in the audience window", () => {
     blockPopup = true;
     startDeck();
     keyOn(document, "n");
-    keyOn(document, "n");
     const notes = audience.querySelector("[data-notes]");
     expect(notes).not.toBeNull();
     expect(notes?.querySelector(".deck-note-blocked")).not.toBeNull();
@@ -140,7 +142,6 @@ describe("notes in the audience window", () => {
 describe("notes window", () => {
   function openWindow() {
     const ends = startDeck();
-    keyOn(document, "n");
     keyOn(document, "n");
     return ends;
   }
@@ -210,7 +211,7 @@ describe("notes window", () => {
     disposeView?.();
     disposeView = null;
     expect(audience.querySelector("[data-notes]")).toBeNull();
-    // the next n starts the cycle again with notes below
+    // the next n starts the cycle again with the read text
     keyOn(document, "n");
     expect(audience.querySelector("[data-notes]")).not.toBeNull();
   });

@@ -20,7 +20,7 @@ import { applyFit, STAGE } from "./stage";
 import { type Theme, toggleTheme } from "./theme";
 import { type Slide, type SlideDef, stepCountOf } from "./types";
 
-type NotesMode = "off" | "below" | "window";
+type NotesMode = "read" | "below" | "window" | "off";
 
 /** Share of the window height the notes below the slide take. The stage fits into the rest. */
 export const NOTES_SHARE = 0.3;
@@ -35,11 +35,14 @@ export interface DeckOptions {
 /** Words of the deck itself. Kept here because they belong to the deck, not to a slide. */
 const WORDS = {
   notesLabel: "Notizen",
+  readLabel: "Text zum Nachlesen",
+  noText: "(kein Text)",
   overviewLabel: "Übersicht",
   blocked:
     "Das Notizfenster wurde vom Browser blockiert. Bitte Popups für diese Seite erlauben und n erneut drücken.",
   theme: { light: "Helles Design", dark: "Dunkles Design" },
   mode: {
+    read: "Lesetext unter der Folie",
     off: "Notizen aus",
     below: "Notizen unter der Folie",
     window: "Notizen im eigenen Fenster",
@@ -70,7 +73,7 @@ export class Deck {
   private notes: HTMLElement | null = null;
   private notesExtras: HTMLElement | null = null;
   private stream: NoteStream | null = null;
-  private notesMode: NotesMode = "off";
+  private notesMode: NotesMode = "read";
   private notesBlocked = false;
   /** Set once `t` was pressed. Until then the system setting applies. */
   private theme: Theme | null = null;
@@ -166,10 +169,7 @@ export class Deck {
   }
 
   private onResize = (): void => {
-    const notes =
-      this.notesMode === "below"
-        ? Math.round(window.innerHeight * NOTES_SHARE)
-        : 0;
+    const notes = this.notes ? Math.round(window.innerHeight * NOTES_SHARE) : 0;
     if (this.notes) this.notes.style.height = `${notes}px`;
     applyFit(this.stage, {
       width: window.innerWidth,
@@ -257,10 +257,16 @@ export class Deck {
     this.channel?.post({ type: "theme", theme: this.theme });
   }
 
-  /** n: off -> below -> window -> off. A blocked popup falls back to below, the next n turns off. */
+  /**
+   * n: read -> window -> off -> read. A blocked popup falls back to `below` (the narration under
+   * the slide, with a hint). `?notes=below` starts there, and n tries the popup from there too.
+   */
   private toggleNotes(): void {
-    if (this.notesMode === "off") return this.setNotesMode("below");
-    if (this.notesMode === "below" && !this.notesBlocked) {
+    if (this.notesMode === "off") return this.setNotesMode("read");
+    if (
+      this.notesMode === "read" ||
+      (this.notesMode === "below" && !this.notesBlocked)
+    ) {
       const w = this.openNotes();
       if (!w) {
         this.notesBlocked = true;
@@ -275,7 +281,7 @@ export class Deck {
   }
 
   private setNotesMode(mode: NotesMode): void {
-    if (mode === "off") this.notesBlocked = false;
+    if (mode !== "below") this.notesBlocked = false;
     this.notesMode = mode;
     this.live.textContent =
       this.notesBlocked && mode === "below" ? WORDS.blocked : WORDS.mode[mode];
@@ -283,25 +289,70 @@ export class Deck {
     this.onResize();
   }
 
+  /** Removes the panel below the slide, if there is one. The stage gets the room back. */
+  private removeNotes(): void {
+    if (!this.notes) return;
+    this.notes.remove();
+    this.notes = null;
+    this.notesExtras = null;
+    this.stream = null;
+    this.onResize();
+  }
+
+  /** The panel below the slide: `read` text or the narration stream, depending on the mode. */
   private renderNotes(): void {
     // `off` and `window`: no note text in the audience DOM at all.
-    if (this.notesMode !== "below") {
-      this.notes?.remove();
-      this.notes = null;
-      this.notesExtras = null;
-      this.stream = null;
-      return;
+    const kind =
+      this.notesMode === "read"
+        ? "read"
+        : this.notesMode === "below"
+          ? "stream"
+          : null;
+    if (kind === null || this.notes?.dataset.kind !== kind) this.removeNotes();
+    if (kind === "read") return this.renderRead();
+    if (kind === "stream") this.renderStream();
+  }
+
+  private createPanel(kind: "read" | "stream", label: string): HTMLElement {
+    const panel = document.createElement("aside");
+    panel.dataset.notes = "";
+    panel.dataset.kind = kind;
+    panel.setAttribute("role", "complementary");
+    panel.setAttribute("aria-label", label);
+    return panel;
+  }
+
+  /** `read`: the text for self-learners. Nothing of the narration. */
+  private renderRead(): void {
+    if (!this.notes) {
+      this.notes = this.createPanel("read", WORDS.readLabel);
+      this.root.append(this.notes);
+      this.onResize();
     }
+    const step = this.defs[this.pos.slide]?.steps[this.pos.step];
+    const body = document.createElement("div");
+    body.className = "deck-note-read";
+    const text = renderText(step?.read ?? "", "deck-note-read-text");
+    if (text.length > 0) body.append(...text);
+    else {
+      const empty = document.createElement("p");
+      empty.className = "deck-note-empty";
+      empty.textContent = WORDS.noText;
+      body.append(empty);
+    }
+    this.notes.replaceChildren(body);
+  }
+
+  /** `below`: the narration stream and the `cue` and `aside` of the current step. */
+  private renderStream(): void {
     if (!this.notes || !this.notesExtras || !this.stream) {
-      this.notes = document.createElement("aside");
-      this.notes.dataset.notes = "";
-      this.notes.setAttribute("role", "complementary");
-      this.notes.setAttribute("aria-label", WORDS.notesLabel);
+      this.notes = this.createPanel("stream", WORDS.notesLabel);
       this.notesExtras = document.createElement("div");
       this.notesExtras.className = "deck-note-extras";
       this.stream = createNoteStream(this.flat);
       this.notes.append(this.notesExtras, this.stream.element);
       this.root.append(this.notes);
+      this.onResize();
     }
     const step = this.defs[this.pos.slide]?.steps[this.pos.step];
     const parts: HTMLElement[] = [];

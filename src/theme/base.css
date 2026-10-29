@@ -178,6 +178,13 @@ body {
   flex: none;
 }
 
+/* The `read` text below the slide: scrolls when it is longer than the panel. */
+.deck-note-read {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
 .deck-note-stream {
   flex: 1;
   min-height: 0;

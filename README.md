@@ -110,14 +110,14 @@ They run in any current browser and need no server and no third-party host at ru
 | Left, Up, PageUp | Previous step |
 | Home, End | First and last slide |
 | `m` | Overview of all slides |
-| `n` | Notes: off, below the slide, in a second window, off |
+| `n` | Notes: read text below the slide (start), speaker notes in a second window, everything off, and again |
 | `t` | Switch between light and dark (default: system setting) |
 
 - The URL hash holds the position, for example `#7.3` is slide 7, step 3. A reload keeps the position.
-- `?notes=below` starts with the notes below the slide.
+- The deck starts with the `read` text below the slide. `?notes=below` starts with the speaker notes below the slide instead.
 - `?shop=Name` sets the shop of slide 2 (default: ebay), for example `?shop=otto.de`. The notes of slide 1 show the current name.
 - `?lang=` selects the language (only `de` exists for now).
-- The notes window needs popups for this page. If the browser blocks it, the notes show below the slide.
+- The notes window needs popups for this page. If the browser blocks it, the speaker notes show below the slide.
 
 ## Changing content
 
