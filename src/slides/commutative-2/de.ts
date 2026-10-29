@@ -6,41 +6,58 @@ export const de: SlideText<StepId, Slot> = {
   steps: {
     intro: {
       show: {
-        heading: "Kommutativ",
+        heading: "Kommutativ -> Idee für Schlüsseltausch",
         headAlice: "ALICE (4)",
         headBob: "BOB (5)",
       },
       speak: `
-        Nur um mal zu zeigen dass das auch mit anderen Zahlen funktioniert....
-        Nein, jetzt schauen wir mal was die Kommutativität für eine Bedeutung im Schlüsselaustausch hat.
-
-        da wir für die drei und die vier und die fünf den gleichen Beweisansatz wie eben durchspielen könnten,
-        heißt dass, das dies hier gleich ist.
+        - Diesen Beweisansatz kann man auch mit 3, 4 und 5 machen
+        - das sind also zwei gleiche Zahlen
+        - wie kann man das zum Schlüsseltausch nutzen?
       `,
+      read: ``,
     },
     heads: {
       speak: `
-        Und wenn wir jetzt sagen, dass 4 der key von Alice ist, und 5 der key von Bob, dann ist das ziel ja immer noch,
-        dass die beiden sich auf denselben gemeinsamen schlüssel einigen.
+        - Alice wählt die geheime Zahl **4**, Bob die geheime Zahl **5**
+        - Die **3** ist die gemeinsame Ausgangszahl
+        - die hat sich einer von beiden ausgesucht
+        - Ziel bleibt: ein gemeinsamer Schlüssel
+      `,
+      read: `      `,
+    },
+    alice: {
+      speak: `
+        - Alice wendet ihre geheime Zahl an: **3 hoch 4**
+        - Dieses **Zwischenergebnis** gibt sie später weiter
+      `,
+      read: `
       `,
     },
-    alice: { speak: "wenn alice jetzt mit ihrem key 3 hoch 4 rechnet" },
-    bob: { speak: "und bob mit seinem key 3 hoch 5" },
+    bob: {
+      speak: `
+        - Bob macht dasselbe mit seiner geheimen Zahl: **3 hoch 5**
+        - Auch dieses **Zwischenergebnis** wird weitergegeben
+        - Die Zwischenergebnisse sind verschieden 
+      `,
+      read: `      `,
+    },
     swap: {
       speak: `
-        und die tauschen nur das ergebnis aus, dann müssen die das jeweils mit ihrem key nur nochmal potenzieren.
-        Also alice hoch 4 und bob hoch 5
+        - Sie tauschen **Zwischenergebnisse**, nicht ihre geheimen Zahlen
+        - Jede Seite potenziert das erhaltene Ergebnis mit der eigenen geheimen Zahl
+        - Alice rechnet hoch 4, Bob hoch 5
       `,
-      cue: "Die beiden Ergebnisse wandern jeweils auf die andere Seite.",
+      read: `      `,
     },
     result: {
       speak: `
-        dann ergibt das auf bei Alice drei hoch fünf hoch vier und bei bob drei hoch vier hoch fünf.
-        Und das ist, wie wir oben ja schon gesehen haben, genau das gleiche.
-
-        Die beiden haben sich also jetzt auf denselben gemeinsamen Key geeinigt,
-        ohne dass dieser exakte Key ausgetauscht werden musste.
+        - Alice: **(3 hoch 5) hoch 4**; Bob: **(3 hoch 4) hoch 5**
+        - Gleicher Wert: die Reihenfolge von 4 und 5 ändert das Produkt nicht
+        - Gemeinsamer Schlüssel berechnet, aber nicht direkt übertragen
+        - So ist das unsicher, aber wie eben gesehen: modulo kann die Potenzierung sicher machen
       `,
+      read: `      `,
     },
   },
 };

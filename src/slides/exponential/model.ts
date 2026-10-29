@@ -1,13 +1,14 @@
-import { G, modPow, P } from "../../math/modpow";
+import { G, LARGE_P, modPow, P } from "../../math/modpow";
 
-/** The six functions of the slide. All use g = 17 and p = 97 (see src/math/modpow.ts). */
+/** The functions of the slide. */
 export type FnId =
   | "plus"
   | "plusMod"
   | "times"
   | "timesMod"
   | "power"
-  | "powerMod";
+  | "powerMod"
+  | "veryLargePowerMod";
 
 export interface View {
   maxX: number;
@@ -66,6 +67,8 @@ export function valueAt(fn: FnId, x: number): number {
       return Number((G * n) % P);
     case "powerMod":
       return Number(modPow(G, n, P));
+    case "veryLargePowerMod":
+      return Number(modPow(G, n, LARGE_P));
   }
 }
 

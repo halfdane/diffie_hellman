@@ -8,18 +8,25 @@ export const de: SlideText<StepId, Slot> = {
       cue: "Laden in diesem Workshop: {shop}. Ändern mit ?shop=Name in der URL (zum Beispiel ?shop=otto.de).",
       show: { heading: 'Das "S" in HTTPS' },
       speak: `
-        Ich möchte mit euch heute gerne über das "S" in HTTPS sprechen.
-        Ja, das steht albernerweise tatsächlich für "sicher", weil es mit Verschlüsselung zu tun hat.
+        - Thema: das **"S"** in HTTPS = "sicher" = Verschlüsselung
+        - Mein Ärgernis: wirkt unnahbar und hoch-mathematisch, nichts ohne Algebra-Vorlesung
+        - These: **stimmt nicht**, der Beweis folgt heute
+        - Keine Metaphern nötig (Farbtöpfe, Zahnpastatuben): **Schulmathe reicht**
+        - Schulzeit lange her? Wir gehen alles gemeinsam in Ruhe durch
+      `,
+      read: `
+        Das "S" in HTTPS steht für "Secure", also "sicher".
+        Es bedeutet: Die Verbindung zwischen deinem Browser und einer Website ist **verschlüsselt**.
 
-        Ich habe mich immer ein bisschen geärgert, dass verschlüsselung dargestellt wird als wäre es ein unnahbares
-        hoch-mathematisches konzept, bei dem es für normale Menschen keine hoffnung gibt es jemals zu verstehen ohne
-        eine Vorlesung in Algebra oder so zu besuchen.
+        Verschlüsselung wirkt oft wie ein hoch-mathematisches Thema, das man ohne eine Vorlesung 
+        in Algebra niemals verstehen kann, aber das stimmt nicht.
 
-        Das stimmt nämlich nicht, und gemeinsam werden wir heute den Beweis dazu antreten: es ist nicht nötig das ganze
-        so weit zu abstrahieren, dass man über Farbtöpfe oder Zahnpastatuben spricht.
-        Wenn es nur darum geht die grundlegenden Mechanismen zu verstehen, reicht aus was ihr in der Schule gelernt habt.
-        Und weil das bei den ein oder anderen vielleicht auch nicht gerade gestern war,
-        gehen wir die sachen auch nochmal gemeinsam in aller ruhe durch.
+        Um die grundlegenden Mechanismen zu verstehen, reicht **Mathematik aus der Schule**.
+        Du brauchst weder Gruppentheorie noch Vergleiche mit Farbtöpfen oder Zahnpastatuben.
+        Wir rechnen mit echten Zahlen und sehen selbst, wie es funktioniert.
+
+        Dein Mathe-Unterricht ist schon länger her? Kein Problem.
+        Wir gehen alle Grundlagen Schritt für Schritt durch.
       `,
     },
   },

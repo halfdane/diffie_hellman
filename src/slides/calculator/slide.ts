@@ -17,14 +17,13 @@ export const calculatorSlide: SlideModule<StepId, Slot> = {
         const img = el("img", "calculator-qr");
         img.src = asset("img/qrcode.png");
         img.alt = show.qrAlt ?? "";
-        const links = el("div", "calculator-links");
-        links.append(
-          el("p", "calculator-link", show.url ?? ""),
-          el("p", "calculator-link", show.shortUrl ?? ""),
-        );
         const body = el("div", "calculator-body");
-        body.append(links, img);
-        host.replaceChildren(el("h2", "", show.heading ?? text.title), body);
+        body.append(img);
+        host.replaceChildren(
+          el("h2", "", show.url ?? ""),
+          el("h2", "", show.shortUrl ?? ""),
+          body,
+        );
       },
       dispose() {
         host.replaceChildren();

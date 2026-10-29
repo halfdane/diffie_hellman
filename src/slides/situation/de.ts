@@ -10,14 +10,23 @@ export const de: SlideText<StepId, Slot> = {
         key: "Der gemeinsame Schlüssel darf nicht über die Leitung gehen",
       },
       speak:
-        "Gehen wir das nochmal durch: der key von {shop} und mir darf nicht durchs Internet übertragen werden,",
+        "Der Key von {shop} und mir darf **nicht durchs Internet** übertragen werden.",
+      read: `
+        Fassen wir die Ausgangslage zusammen.
+        Du und {shop} brauchen einen gemeinsamen Schlüssel, aber dieser Schlüssel darf nicht durchs Internet übertragen werden.
+      `,
     },
     plaintext: {
       show: { plaintext: "weil HTTP ein Plaintext-Protokoll ist" },
       speak: `
-        weil alle Leute das dann mitlesen könnten.
-        Das Wort "Plaintext" heißt genau das: die Daten werden wie mit einer Postkarte verschickt,
-        und an jeder Zwischenstation können sie dann auch gelesen werden.
+        - Sonst könnten alle Leute **mitlesen**.
+        - "Plaintext" heißt: wie eine **Postkarte** und sind an jeder Zwischenstation lesbar.
+      `,
+      read: `
+        Der Grund: HTTP ist ein **Plaintext-Protokoll**.
+        Die Daten werden wie auf einer Postkarte verschickt.
+        An jeder Zwischenstation kann sie jemand lesen.
+        Ein Schlüssel, der so übertragen wird, ist kein Geheimnis mehr.
       `,
     },
     request: {
@@ -26,22 +35,27 @@ export const de: SlideText<StepId, Slot> = {
           "Eine HTTP-Anfrage beim Einloggen, so wie sie über die Leitung geht",
         requestLine: "POST /login HTTP/1.1",
         host: "unsichere-seite.example",
-        credentials: "jbond:goldfinger",
+        credentials: "tvollert:streng_geheim",
       },
       speak: `
-        Ich hab mal den Netzwerk-Traffic von meinem Rechner mitgeschnitten,
-        während ich mich auf einer unsicheren Seite eingeloggt habe.
+        - Netzwerk-Traffic beim Login auf einer **unsicheren Seite**.
+        - base64 ist trotzdem Klartext
       `,
-      cue: `
-        Nachgestellte Anfrage, kein echter Mitschnitt.
-        Das Kauderwelsch hinter Basic sieht verschlüsselt aus, ist es aber nicht.
+      read: `
+        Hier siehst du eine HTTP-Anfrage, wie sie beim Einloggen über die Leitung geht.
+        Hinter "Authorization: Basic" steht eine Zeichenfolge, die verschlüsselt aussieht.
       `,
     },
     decoded: {
       show: { decodedLabel: "Base64 dekodiert:" },
       speak: `
-        Hier sieht man also meinen Benutzernamen, und daneben auch mein Password.
-        Und genauso könnte das auch jeder andere sehen.
+        Hier steht mein **Benutzername** und daneben mein **Passwort**.
+        Jeder andere könnte das genauso sehen.
+      `,
+      read: `
+        Sie ist es aber nicht.
+        Dekodiert ergibt sie den Benutzernamen und das Passwort.
+        Jeder, der die Anfrage unterwegs mitliest, kann das ebenfalls.
       `,
       aside: `
         Base64 ist keine Verschlüsselung, sondern nur eine andere Schreibweise.
@@ -53,7 +67,10 @@ export const de: SlideText<StepId, Slot> = {
         sameKey:
           "es reicht, wenn {shop} und ich uns auf den gleichen Schlüssel einigen",
       },
-      speak: "{shop} und ich müssen auf jeden Fall denselben Key haben",
+      speak: "{shop} und ich müssen auf jeden Fall **denselben Key** haben.",
+      read: `
+        Was wir brauchen, ist einfach: Du und {shop} müsst am Ende denselben Schlüssel haben.
+      `,
     },
     "other-ways": {
       show: {
@@ -61,7 +78,11 @@ export const de: SlideText<StepId, Slot> = {
           "auch wenn wir auf verschiedenen Wegen zum selben Ziel kommen",
       },
       speak:
-        "aber wir müssen nicht denselben Weg benutzen um diesen Key zu bekommen",
+        "Aber wir müssen nicht **denselben Weg** benutzen, um ihn zu bekommen.",
+      read: `
+        Ihr müsst nicht beide denselben Rechenweg gehen.
+        Wichtig ist nur, dass am Ende bei beiden derselbe Schlüssel herauskommt.
+      `,
     },
     scope: {
       show: {
@@ -69,12 +90,20 @@ export const de: SlideText<StepId, Slot> = {
           "Das Ziel ist ein sicherer Kanal, nicht die Authentifizierung von {shop} oder mir - dazu werden Zertifikate benutzt",
       },
       speak: `
-        und ganz wichtig: hiermit kann ich nicht beweisen dass am anderen Ende auch wirklich {shop}, bzw. 'M', sitzt.
-        Hier geht's wirklich nur darum dass zwischendrin niemand mitlesen kann.
-        Zertifikate sind damit auch verwandt, aber damit bechäftigen wir uns heute nicht.
+        - Wichtig: Damit kann ich **nicht beweisen**, dass am anderen Ende wirklich {shop} (bzw. 'M') sitzt.
+        Es geht nur darum, dass **niemand mitliest**.
+        - Zertifikate sind verwandt, aber heute kein Thema.
+        - Ohne Zertifikate sind Angriffe wie **Man-in-the-Middle** möglich.
+        Vielleicht spielen wir das später gemeinsam durch, wenn die Zeit reicht.
+      `,
+      read: `
+        Das Ziel ist ein **sicherer Kanal**, in dem niemand mitlesen kann.
+        Du kannst damit nicht beweisen, dass am anderen Ende wirklich {shop} sitzt.
+        Dafür werden Zertifikate benutzt.
+        Mit ihnen beschäftigen wir uns hier nicht.
 
-        Ohne Zertifikate sind dann so spannende Angriffe wie Man-In-The-Middle möglich -
-        vielleicht haben wir später genug zeit das einmal gemeinsam durchzuspielen.
+        Ohne Zertifikate sind Angriffe wie *Man-in-the-Middle* möglich.
+        Dabei schaltet sich ein Angreifer zwischen euch und gibt sich jeweils als der andere aus.
       `,
     },
   },

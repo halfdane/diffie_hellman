@@ -9,6 +9,13 @@ import {
   parseHash,
   prev,
 } from "./navigation";
+import {
+  createNoteStream,
+  type FlatStep,
+  flatIndex,
+  flattenSteps,
+  type NoteStream,
+} from "./note-stream";
 import { applyFit, STAGE } from "./stage";
 import { type Theme, toggleTheme } from "./theme";
 import { type Slide, type SlideDef, stepCountOf } from "./types";
@@ -53,6 +60,7 @@ const defaultOpenNotes = (): Window | null =>
 /** Runtime that connects slides, navigation, hash, overview and notes. */
 export class Deck {
   private readonly counts: number[];
+  private readonly flat: FlatStep[];
   private pos: Position = { slide: 0, step: 0 };
   private current: Slide | null = null;
   private currentIndex = -1;
@@ -60,6 +68,8 @@ export class Deck {
   private stage: HTMLElement;
   private slideHost: HTMLElement;
   private notes: HTMLElement | null = null;
+  private notesExtras: HTMLElement | null = null;
+  private stream: NoteStream | null = null;
   private notesMode: NotesMode = "off";
   private notesBlocked = false;
   /** Set once `t` was pressed. Until then the system setting applies. */
@@ -81,6 +91,7 @@ export class Deck {
       options.channel === undefined ? broadcastChannel() : options.channel;
     this.openNotes = options.openNotes ?? defaultOpenNotes;
     this.counts = defs.map(stepCountOf);
+    this.flat = flattenSteps(defs);
     this.stage = document.createElement("div");
     this.stage.className = "deck-stage";
     this.slideHost = document.createElement("div");
@@ -165,6 +176,7 @@ export class Deck {
       width: window.innerWidth,
       height: window.innerHeight - notes,
     });
+    this.stream?.recenter();
     this.fitThumbs();
   };
 
@@ -277,13 +289,19 @@ export class Deck {
     if (this.notesMode !== "below") {
       this.notes?.remove();
       this.notes = null;
+      this.notesExtras = null;
+      this.stream = null;
       return;
     }
-    if (!this.notes) {
+    if (!this.notes || !this.notesExtras || !this.stream) {
       this.notes = document.createElement("aside");
       this.notes.dataset.notes = "";
       this.notes.setAttribute("role", "complementary");
       this.notes.setAttribute("aria-label", WORDS.notesLabel);
+      this.notesExtras = document.createElement("div");
+      this.notesExtras.className = "deck-note-extras";
+      this.stream = createNoteStream(this.flat);
+      this.notes.append(this.notesExtras, this.stream.element);
       this.root.append(this.notes);
     }
     const step = this.defs[this.pos.slide]?.steps[this.pos.step];
@@ -296,10 +314,10 @@ export class Deck {
     }
     parts.push(
       ...renderText(step?.cue ?? "", "deck-note-cue"),
-      ...renderText(step?.speak ?? "", "deck-note-speak"),
       ...renderText(step?.aside ?? "", "deck-note-aside"),
     );
-    this.notes.replaceChildren(...parts);
+    this.notesExtras.replaceChildren(...parts);
+    this.stream.update(flatIndex(this.counts, this.pos));
   }
 
   private openOverview(): void {

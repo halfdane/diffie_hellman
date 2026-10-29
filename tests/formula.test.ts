@@ -33,6 +33,18 @@ describe("formula markup", () => {
       "2",
       "4",
     ]);
+    expect(f.querySelector("sup sup")).toBeNull();
+  });
+
+  it("nests a chain of unbracketed exponents from right to left", () => {
+    const f = html("8^2^4");
+    const outer = f.querySelector("sup");
+    expect(f.innerHTML).toBe("8<sup>2<sup>4</sup></sup>");
+    expect(outer?.firstChild?.textContent).toBe("2");
+    expect(outer?.querySelector("sup")?.textContent).toBe("4");
+    expect(html("8^2^4^5").innerHTML).toBe(
+      "8<sup>2<sup>4<sup>5</sup></sup></sup>",
+    );
   });
 
   it("writes * as a centred dot", () => {

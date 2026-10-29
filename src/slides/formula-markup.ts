@@ -1,7 +1,7 @@
 /**
  * A tiny formula markup, rendered as HTML in the text font (no KaTeX). See specs/11-design.md.
  *
- *   g^a         exponent: a number, a letter run, or a {group}
+ *   g^a         exponent: a number, a letter run, or a {group}; chained exponents nest right to left
  *   ZZ_{/11}    subscript; ZZ is the set of integers
  *   8 * 8       * is the centred multiplication dot
  *   mod         an operator word; letters are set upright, like the text (author decision)
@@ -39,6 +39,16 @@ function parse(src: string): Node[] {
     return words(m[0]);
   }
 
+  /** Exponents without braces associate to the right: `2^3^4` means `2^(3^4)`. */
+  function powerAtom(): Node[] {
+    const children = atom();
+    if (src[i] === "^" && i + 1 < src.length) {
+      i++;
+      children.push({ kind: "sup", children: powerAtom() });
+    }
+    return children;
+  }
+
   function words(run: string): Node[] {
     if (OPERATOR_WORDS.has(run)) return [{ kind: "op", value: run }];
     return [{ kind: "text", value: run }];
@@ -56,7 +66,10 @@ function parse(src: string): Node[] {
       if ((c === "^" || c === "_") && i + 1 < src.length) {
         flush();
         i++;
-        out.push({ kind: c === "^" ? "sup" : "sub", children: atom() });
+        out.push({
+          kind: c === "^" ? "sup" : "sub",
+          children: c === "^" ? powerAtom() : atom(),
+        });
       } else if (c === "{") {
         flush();
         out.push(...atom());

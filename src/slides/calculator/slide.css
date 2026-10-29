@@ -2,19 +2,9 @@
 .calculator-body {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 40px;
   height: 540px;
-}
-
-.calculator-links {
-  flex: 1;
-  min-width: 0;
-}
-
-/* A URL must not break: participants type it. */
-.calculator-link {
-  white-space: nowrap;
 }
 
 /* A QR code must stay sharp. On a dark background it keeps a light quiet zone (scanners need it). */

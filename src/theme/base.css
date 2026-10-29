@@ -89,7 +89,9 @@ body {
   right: 0;
   bottom: 0;
   box-sizing: border-box;
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   padding: 12px 24px;
   background: var(--surface);
   border-top: 1px solid var(--line);
@@ -154,8 +156,96 @@ body {
   white-space: nowrap;
 }
 
-[data-notes] p {
+[data-notes] p,
+[data-notes] ul {
   margin: 0 0 0.6em;
+}
+
+[data-notes] ul {
+  padding-left: 1.2em;
+}
+
+[data-notes] li {
+  margin-bottom: 0.2em;
+}
+
+[data-notes] li::marker {
+  color: var(--text-muted);
+}
+
+/* The narration of the whole deck as one scrolling list. See specs/12-notes-stream.md. */
+.deck-note-extras {
+  flex: none;
+}
+
+.deck-note-stream {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+}
+
+/* Spacers: the first and the last step can reach the middle of the box too. */
+.deck-note-stream::before,
+.deck-note-stream::after {
+  content: "";
+  flex: 0 0 50%;
+}
+
+.deck-note-stream-item {
+  flex: none;
+  padding: 0.2em 0.6em;
+  border-left: 4px solid transparent;
+  border-radius: 3px;
+  transition: opacity 0.3s ease;
+}
+
+.deck-note-stream-item:not(.note-current) {
+  font-size: 80%;
+}
+
+.deck-note-stream-item.note-current {
+  border-left-color: var(--accent-a);
+  background: color-mix(in srgb, var(--accent-a) 14%, transparent);
+}
+
+.deck-note-stream-divider {
+  flex: none;
+  height: 0;
+  margin: 0.5em 0;
+  border-top: 2px solid var(--slide-divider);
+  transition: opacity 0.3s ease;
+}
+
+.deck-note-stream-item > :last-child {
+  margin-bottom: 0;
+}
+
+.deck-note-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-note-stream-item,
+  .deck-note-stream-divider {
+    transition: none;
+  }
 }
 
 .deck-note-cue {
@@ -172,10 +262,10 @@ body {
   font-weight: 700;
 }
 
-/* The notes window (?view=notes): a normal scrolling page, not a scaled stage. */
+/* The notes window (?view=notes): a normal page, not a scaled stage. The stream fills the rest. */
 .deck-notes-page #app {
-  height: auto;
-  overflow: visible;
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
   max-width: 900px;
   margin: 0 auto;
@@ -185,6 +275,7 @@ body {
 }
 
 .deck-notes-head {
+  flex: none;
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
@@ -201,18 +292,4 @@ body {
 .deck-notes-restart {
   font: inherit;
   font-size: 0.8em;
-}
-
-.deck-notes-label {
-  font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  margin: 1.2em 0 0.4em;
-}
-
-.deck-notes-next {
-  color: var(--text-muted);
-  border-top: 1px solid var(--line);
-  margin-top: 1em;
 }

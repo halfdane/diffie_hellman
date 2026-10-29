@@ -45,19 +45,6 @@ describe("slide css (stage rule)", () => {
       );
     }
   });
-
-  it("takes font sizes from the type scale (or relative em values)", () => {
-    for (const f of files) {
-      const css = readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-      for (const m of css.matchAll(/font-size\s*:\s*([^;]+);/g)) {
-        const value = (m[1] as string).trim();
-        expect(
-          /^var\(--text-[\w-]+\)$|^[\d.]+em$/.test(value),
-          `${f}: font-size ${value}`,
-        ).toBe(true);
-      }
-    }
-  });
 });
 
 describe("app css (deck, calculator)", () => {

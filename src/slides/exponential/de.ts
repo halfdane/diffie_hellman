@@ -7,90 +7,164 @@ export const de: SlideText<StepId, Slot> = {
     plus: {
       show: { label: "f(x) = 17 + x" },
       speak: `
-        Lasst uns mal anschauen welchen Effekt diese Modulo-Rechnungen auf verschiedene Operationen hat.
-
-        Hier haben wir wieder eine Funktion.
-        Ich stecke das x rein, also die position hier unten auf der X-Achse,
-        und ich bekomme 17 plus diese Position wieder raus, und das ist dann die Position hier auf der Y-Achse.
-        Man kann also sehen, das hier ganz links, da wo die X-Achse anfängt, also 17 plus 0 berechnet wurde,
-        und deswegen fängt der graph auch erst etwas weiter oben an.
-        Aber dann geht's ganz simpel weiter: jedes mal wenn ich ein bisschen nach rechts gehe,
-        geht der graph auch genauso nach oben. Ganz einfach, und auch vorhersagbar.
-
-        Sowas lieben Hacker natürlich: wenn die funktion vorhersagbar ist, dann können sie ganz leicht raten,
-        wie's weitergeht: ein stück nach rechts, ein stück nach oben.
+        - Was bewirkt **modulo** bei verschiedenen Operationen?
+        - Wieder eine Funktion: x rein (X-Achse), 17 + x raus (Y-Achse)
+        - Ganz links: 17 + 0, darum startet der Graph etwas höher
+        - Dann: jeder Schritt nach rechts = ein Schritt nach oben. **Vorhersagbar**
+        - Das lieben **Hacker**: sie raten leicht, wie es weitergeht
       `,
-      cue: "Jeweils auf X- und Y-Achse zeigen.",
+      read: `
+        Sehen wir uns an, was Modulo mit verschiedenen Rechenarten macht.
+        Wir beginnen mit der Funktion f(x) = 17 + x.
+
+        Du steckst eine Zahl x hinein, sie steht auf der X-Achse.
+        Heraus kommt 17 + x, das ist die Höhe auf der Y-Achse.
+        Ganz links ist x = 0, dort startet der Graph also bei 17.
+        Jeder Schritt nach rechts bringt den Graphen genau einen Schritt nach oben.
+
+        Das ist sehr **vorhersagbar**.
+        Wer ein Stück des Graphen kennt, kann leicht raten, wie er weitergeht.
+        Genau das wollen wir für einen Schlüssel nicht.
+      `,
     },
     "plus-mod": {
       show: { label: "f(x) = 17 + x mod 97" },
       speak: `
-        Und kombiniert mit modulo sieht das dann so aus.
-        Also immer noch für jeden schritt nach rechts einen schritt nach oben,
-        nur dass jetzt da oben abgeschnitten wird, und es hier unten weitergeht.
-        Halt genauso wie das bei dieser Modulo-Uhr eben auch war.
-
-        halt immer nach oben, bis zur 97, und dann geht's unten wieder weiter.
-        Für Hacker jetzt auch echt nicht so schwer zu erraten wie's weitergeht.
+        - Mit modulo: weiter ein Schritt nach rechts = ein Schritt nach oben
+        - Oben bei 97 wird **abgeschnitten**, unten geht es weiter (wie bei der Modulo-Uhr)
+        - Für Hacker immer noch leicht zu erraten
       `,
-      cue: "Mit dem Finger zeigen, wie der Graph nach oben steigt und unten weitergeht.",
+      read: `
+        Jetzt rechnen wir 17 + x und nehmen das Ergebnis modulo 97.
+        Es geht weiterhin für jeden Schritt nach rechts einen Schritt nach oben.
+        Aber bei 97 wird abgeschnitten, und der Graph geht unten wieder von vorne los.
+        Das kennst du von der Modulo-Uhr.
+
+        Das Muster ist immer noch leicht zu durchschauen.
+        Auch für einen Hacker ist es einfach zu erraten, wie es weitergeht.
+      `,
     },
     times: {
       show: { label: "f(x) = 17 * x" },
-      speak: `
-        Wenn die Operation jetzt nicht plus ist sondern Mal, dann sieht's eigentlich ganz ähnlich aus,
-        nur dass der Graph jetzt steiler nach oben geht.
+      speak: "Mit **Mal** statt Plus sieht es ähnlich aus: nur **steiler**.",
+      read: `
+        Jetzt ersetzen wir Plus durch Mal: f(x) = 17 * x.
+        Der Graph sieht ähnlich aus, steigt aber steiler an.
       `,
     },
     "times-mod": {
       show: { label: "f(x) = 17 * x mod 97" },
       speak: `
-        und mit modulo wird wieder oben bei der 97 abgeschnitten und es geht unten weiter.
-        Ja, sind jetzt zwar keine richtigen Linien, aber schon noch ein klar erkennbares Muster.
-        Und für Hacker auch immer noch richtig leicht zu erraten.
+        - Mit modulo: oben bei 97 abgeschnitten, unten geht es weiter
+        - Keine richtigen Linien mehr, aber ein klar erkennbares **Muster**
+        - Für Hacker immer noch leicht zu erraten
+      `,
+      read: `
+        Mit Modulo 97 wird der Graph wieder oben abgeschnitten und geht unten weiter.
+        Es sind jetzt keine geraden Linien mehr, aber man erkennt noch ein klares Muster.
+        Auch das ist für einen Hacker leicht zu erraten.
       `,
     },
     power: {
       show: { label: "f(x) = 17^x" },
       speak: `
-        Ja und mit Potenzierung, also 17 hoch x, da geht's jetzt so schnell nach oben, dass man fast gar nichts mehr erkennt.
-        Moment, ich zoome mal raus, dann sieht man's besser
+        - Mit Potenzierung (17 hoch x) geht es so schnell nach oben, dass man fast nichts mehr erkennt
+        - Ich zoome raus
+      `,
+      read: `
+        Nun kommt die Potenz: f(x) = 17^x, also 17 hoch x.
+        Der Graph steigt so schnell nach oben, dass man in diesem Ausschnitt fast nichts mehr erkennt.
+        Wir zoomen heraus.
       `,
     },
     "zoom-out": {
       speak: `
-        Das ist nämlich diese typische Hockey-Schläger-Form, die Exponentielle Funktionen normalerweise haben: links ist
-        das erstmal noch ganz flach, aber wenn's dann losgeht wird die Funktion ganz schnell sehr, sehr groß.
-        Ist in dieser Form für Hacker aber immer noch sehr leicht zu erraten.
+        - Typische **Hockeyschläger-Form** exponentieller Funktionen
+        - Links erst flach, dann wird sie sehr schnell sehr, sehr groß
+        - Für Hacker immer noch leicht zu erraten
+      `,
+      read: `
+        So sieht eine Exponentialfunktion normalerweise aus: wie ein **Hockeyschläger**.
+        Links ist sie zuerst ganz flach.
+        Dann geht es los, und die Werte werden sehr schnell sehr, sehr groß.
+
+        Auch diese Form ist für einen Hacker noch leicht zu erraten.
       `,
     },
     probe: {
       speak: `
-        Schau mal, der Zusammenhang von "ein schritt zur seite" und "ein schritt nach oben oder unten" ist ganz klar zu
-        sehen: wenn ich jetzt hier die x-achse nach links gehe, bewegt sich der zugehörige Wert auf der y-achse immer
-        noch total vorhersagbar
+        - Zusammenhang "ein Schritt zur Seite" und "ein Schritt nach oben oder unten" ist klar zu sehen
+        - Gehe ich auf der x-Achse nach links, bewegt sich y **vorhersagbar** mit
+      `,
+      read: `
+        Zwei Linien markieren eine Stelle auf der X-Achse und den zugehörigen Wert auf der Y-Achse.
+        Der Zusammenhang zwischen einem Schritt zur Seite und der Änderung nach oben oder unten ist gut zu erkennen.
       `,
     },
-    "probe-left": { speak: "So ich zoome mal wieder rein" },
+    "probe-left": {
+      speak: "Ich zoome wieder rein.",
+      read: `
+        Gehst du auf der X-Achse nach links, bewegt sich der Wert auf der Y-Achse vorhersagbar mit.
+        Die Funktion verhält sich gleichmäßig.
+      `,
+    },
     "zoom-in": {
-      speak: "Aber mit modulo sieht das ganze dann schon ganz anders aus",
+      speak: "Mit **modulo** sieht das ganz anders aus.",
+      read: `
+        Jetzt zoomen wir wieder in den Bereich bis 100.
+        Dann kommt Modulo dazu.
+      `,
     },
     "power-mod": {
       show: { label: "f(x) = 17^x mod 97" },
-      speak: "und da ist der zusammenhang dann plötzlich gar nicht mehr klar",
+      speak: "Der Zusammenhang ist plötzlich **gar nicht mehr klar**.",
+      read: `
+        Das ist die Funktion f(x) = 17^x mod 97.
+        Die Punkte verteilen sich scheinbar wild.
+      `,
     },
-    "probe-mod": { speak: "" },
+    "probe-mod": {
+      speak:
+        "Der Zusammenhang zwischen x und dem Ergebnis ist nicht mehr zu erkennen.",
+      read: `
+        Wieder markieren zwei Linien eine Stelle auf der X-Achse und den zugehörigen Wert.
+      `,
+    },
     "probe-mod-left": {
       speak: `
-        Das bedeutet eben, dass es ganz und gar nicht einfach ist zu erraten welcher wert aus der Funktion herauskommt.
-        Nicht mal für Computer.
+        - Gehe ich auf der x-Achse nach links, springt y scheinbar wild
+        - Es ist ganz und gar nicht einfach zu erraten, was herauskommt
+        - Bei großen Modulo-Zahlen gilt das sogar für **Computer**
+      `,
+      read: `
+        Gehst du jetzt auf der X-Achse nach links, springt der Wert auf der Y-Achse scheinbar wild hin und her.
+        Es ist nicht einfach zu erraten, welcher Wert herauskommt.
+        Bei einer sehr großen Zahl statt 97 gilt das sogar für Computer.
       `,
     },
     period: {
       speak: `
-        zumindest so lange wir uns auf den Bereich bis zur modulo-Zahl, also 97, beschränken.
-        Außerhalb wiederholt sich dieses Chaos, und es entstehen wieder Muster.
-        Das ist der Grund, warum der Modulo-Teil gerne sehr, sehr groß sein soll
+        - Das gilt nur im Bereich bis zur Modulo-Zahl (97)
+        - Danach wiederholt sich das Chaos, und es entstehen wieder **Muster** (nach 96 Schritten)
+        - Darum soll die Modulo-Zahl **sehr, sehr groß** sein
+      `,
+      read: `
+        Das Chaos gibt es nur in einem begrenzten Bereich.
+        Bei 17^x mod 97 wiederholt sich das Muster nach 96 Schritten, danach sieht man wieder Regelmäßigkeit.
+
+        Deshalb soll die Zahl hinter "mod" sehr, sehr groß sein.
+        Dann dauert es extrem lange, bis sich die Werte wiederholen, und in der Praxis lässt sich nichts erraten.
+      `,
+    },
+    very_large: {
+      show: { label: "f(x) = 17^x mod 1867" },
+      speak: "so sieht es mit einer sehr großen Modulo-Zahl aus",
+      read: `
+        Das Chaos gibt es nur in einem begrenzten Bereich.
+        Bei 17^x mod 97 wiederholt sich das Muster nach 96 Schritten, danach sieht man wieder Regelmäßigkeit.
+
+        Deshalb soll die Zahl hinter "mod" sehr, sehr groß sein.
+        Dann dauert es extrem lange, bis sich die Werte wiederholen, und in der Praxis lässt sich nichts erraten.
       `,
     },
   },

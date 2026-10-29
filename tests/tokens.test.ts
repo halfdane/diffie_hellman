@@ -80,6 +80,8 @@ const PAIRS: [string, string, number][] = [
   ["--text", "--field-secret-bg", 7],
   ["--field-public-edge", "--bg", 3],
   ["--field-secret-edge", "--bg", 3],
+  ["--slide-divider", "--bg", 3],
+  ["--slide-divider", "--surface", 3],
 ];
 
 describe("design tokens", () => {

@@ -6,23 +6,36 @@ export const de: SlideText<StepId, Slot> = {
   steps: {
     intro: {
       show: { heading: "Potenzrechnung" },
-      speak: `
-        Machen wir mal weiter mit dem anderen Teil, nämlich der Potenzrechnung.
-        So nennt man das, wenn eine Zahl mit sich selber malgenommen wird
+      speak:
+        "**Potenzieren**: eine Zahl mehrfach mit sich selbst multiplizieren.",
+      read: `
+        Eine Potenz ist eine kurze Schreibweise für wiederholte Multiplikation.
+        Statt dieselbe Zahl immer wieder aufzuschreiben, notierst du, wie oft sie als Faktor vorkommt.
       `,
     },
     "power-2": {
       show: { line: "8^2 = 8 * 8" },
-      speak:
-        "Wenn da hoch zwei steht, hat man also zwei achten, die miteinander multipliziert werden",
+      speak: "**8 hoch 2** bedeutet: zwei Achten miteinander multiplizieren.",
+      read: `
+        Bei 8 hoch 2 ist die 8 zweimal ein Faktor: 8 * 8.
+        Die kleine hochgestellte 2 gibt an, wie oft die 8 mit sich selbst multipliziert wird.
+      `,
     },
     "power-3": {
       show: { line: "8^3 = 8 * 8 * 8" },
-      speak: "bei hoch drei sind das schon drei achten und",
+      speak: "Bei **hoch 3** sind es drei Achten",
+      read: `
+        Bei 8 hoch 3 kommt eine dritte 8 als Faktor dazu: 8 * 8 * 8.
+        Die Hochzahl zählt die Faktoren.
+      `,
     },
     "power-4": {
       show: { line: "8^4 = 8 * 8 * 8 * 8" },
-      speak: "so weiter",
+      speak: "Und bei **hoch 4** sind es vier Achten.",
+      read: `
+        Das Muster geht weiter: 8 hoch 4 bedeutet vier Achten miteinander zu multiplizieren.
+        Allgemein steht die Hochzahl dafür, wie oft die Basis als Faktor vorkommt.
+      `,
     },
   },
 };

@@ -11,8 +11,12 @@ export const de: SlideText<StepId, Slot> = {
         cite: "Whitfield Diffie und Martin Hellman 1976",
       },
       speak: `
-        In den siebziger Jahren des letzten Jahrhunderts haben zwei Mathematiker, Diffie und Hellman,
-        sich mit genau diesem Problem beschäftigt. Und eine Lösung gefunden, die diese zwei Eigenschaften hat:
+        In den **70ern** haben Diffie und Hellman genau dieses Problem gelöst.
+        Ihre Lösung ist eine Funktion mit **zwei Eigenschaften**.
+      `,
+      read: `
+        Genau dieses Problem haben Whitfield Diffie und Martin Hellman 1976 gelöst.
+        Ihre Idee: Man benutzt eine Funktion mit zwei besonderen Eigenschaften.
       `,
     },
     "one-way": {
@@ -21,18 +25,21 @@ export const de: SlideText<StepId, Slot> = {
           "In die eine Richtung ist sie einfach, in die andere Richtung sehr, sehr schwer (Einweg-Funktion)",
       },
       speak: `
-        sie soll in die eine Richtung leicht sein, und in die andere Richtung sehr, sehr schwer.
-        Für mich ist beispielsweise Addition, also Plus-Rechnen, nicht so schwer, und die andere Richtung, als Minus,
-        ist auch nicht so wahnsinnig schwer.
-        Anders sieht's aus beim Mal-Rechnen: das bekomme ich auch noch ganz gut hin,
-        aber Teilen ist schon richtig schwer - das konnte ich nie so richtig.
-
-        Für Computer ist das natürlich beides ganz leicht, aber es gibt Sachen, die sind auch für Computer schwer,
-        und genau darum geht's gleich.
-        Das nennt sich dann Einwegfunktion, und offenbar gibt's sogar einige Bundesländer wo sowas schon in der Schule
-        drankommt - davon war mein Mathe-Unterricht jedenfalls weit entfernt.
+        - Plus und Minus: beide nicht so schwer. Mal: geht noch. **Teilen**: für viele schon richtig schwer
+        - Für Computer ist das alles leicht, aber es gibt Aufgaben, die auch für sie schwer sind
       `,
-      cue: "Das Wort 'Trapdoor' wird nicht mehr benutzt (Entscheidung des Autors).",
+      read: `
+        Die erste Eigenschaft: Die Funktion ist in die eine Richtung **leicht** und in die andere Richtung **sehr, sehr schwer**.
+
+        Ein Beispiel aus der Schule: Addieren und Subtrahieren sind in beide Richtungen leicht.
+        Multiplizieren ist auch noch leicht.
+        Dividieren von Hand ist schon mühsamer.
+
+        Für Computer ist das alles leicht.
+        Es gibt aber Rechnungen, die auch für Computer in die eine Richtung leicht und in die andere Richtung so aufwendig sind, dass man sie praktisch nicht lösen kann.
+        Solche Funktionen heißen **Einwegfunktionen**.
+        Genau so eine brauchen wir.
+      `,
     },
     commutative: {
       show: {
@@ -40,8 +47,15 @@ export const de: SlideText<StepId, Slot> = {
           "Wer von uns sie zuerst ausführt ist egal, solange beide sie ausführen (kommutativ)",
       },
       speak: `
-        und außerdem soll die funktion Kommutativ sein, es soll also egal sein ob erst {shop} und dann ich sie ausführe,
-        oder ob erst ich und dann {shop}. Wie sowas aussehen kann schauen wir uns gleich genauer an.
+        - Außerdem **kommutativ**: egal, ob erst {shop} und dann ich, oder erst ich und dann {shop}
+        - Wie das aussieht, schauen wir uns gleich genauer an
+      `,
+      read: `
+        Die zweite Eigenschaft: Die Funktion ist **kommutativ**.
+        Es ist egal, wer von euch sie zuerst ausführt, solange beide sie ausführen.
+        Du und {shop} kommt zum selben Ergebnis, ob erst du dran bist oder erst {shop}.
+
+        Wie das aussehen kann, schauen wir uns gleich genauer an.
       `,
     },
   },

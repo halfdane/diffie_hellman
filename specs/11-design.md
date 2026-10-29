@@ -53,6 +53,7 @@ The formulas of this workshop are simple, so a small markup in the text files re
 | Markup | Result |
 |---|---|
 | `g^a`, `2^10`, `3^{4 * 5}` | exponent: a letter run, a number, or a `{group}` |
+| `8^2^4` | chained exponents nest right to left: `8<sup>2<sup>4</sup></sup>` |
 | `ZZ_{/11}` | subscript; `ZZ` is a bold Z (the font has no double-struck Z) |
 | `8 * 8` | centred multiplication dot |
 | `mod` | an operator word. All letters are upright, like the text (author decision: no italics in formulas) |

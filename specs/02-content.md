@@ -39,16 +39,17 @@ const de: SlideText<StepId, Slot> = { title: "...", steps: { intro: {...}, "mod-
 
 ## Writing long texts
 
-- `speak`, `cue` and `aside` that do not fit on one code line are template literals, wrapped near column 120.
+- `speak`, `read`, `cue` and `aside` that do not fit on one code line are template literals, wrapped near column 120.
 - Lines break at sentence ends where possible; a sentence is split only when it alone is far too long.
 - A blank line starts a new paragraph. Single line breaks and indentation do not show (see `03-notes.md`).
+- Lists (`- `), `**bold**` and `*italic*` are available (see `03-notes.md`).
 - Short texts stay normal strings.
 
 ## Field rules
 
 - `show` holds what the audience sees. Slots are named per slide. The slide module decides layout.
-- `speak` is the author's narration. It keeps spoken style (fillers, pointing words).
-- `read` is written prose without pointing gestures and without live moments. If missing, the self-learner view falls back to the title and `show` only. It never shows `speak`.
+- `speak` is the author's speaker note: a memory aid for orientation and structure, not a transcript. Short bullet points and key phrases, with `**bold**` for the words to hit. No fillers.
+- `read` is written prose for self-learners. It leads the reader in, then explains clearly. It addresses the reader with "du". It has no pointing gestures and no live moments. If missing, the self-learner view falls back to the title and `show` only. It never shows `speak`.
 - `aside` is shown in both the speaker view and the self-learner view.
 - `cue` is for the author only. Examples: "wait until everybody has the form open", "point at the participant by name".
 - Formulas in `show` slots use the formula markup of `11-design.md` (`^`, `_`, `*`, `mod`, `[a:...]`, `[b:...]`).

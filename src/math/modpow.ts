@@ -18,6 +18,7 @@ export function modPow(base: bigint, exp: bigint, mod: bigint): bigint {
 /** Fixed parameters of the slide 8 "exponential" animation. */
 export const G = 17n;
 export const P = 97n;
+export const LARGE_P = 1867n;
 
 export const plus = (x: bigint): bigint => G + x;
 export const plusMod = (x: bigint): bigint => (G + x) % P;

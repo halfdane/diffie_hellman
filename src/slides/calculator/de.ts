@@ -12,15 +12,13 @@ export const de: SlideText<StepId, Slot> = {
         qrAlt: "QR-Code zur Kurz-URL des Taschenrechners",
       },
       speak: `
-        So, jetzt geht's gleich los mit dem interaktiven Teil.
-        Dazu muss die Formel durchgerechnet werden, und eigentlich sollte man meinen,
-        dass die Taschenrechner-App auf euerm Handy dazu geeignet ist, aber die kann leider kein modulo.
-        Nein, auch nicht die vom iPhone.
-
-        Deswegen habe ich ein kleines Internetformular vorbereitet, dass euch dabei hilft,
-        mit euren Sitznachbarn diesen Schlüsseltausch einmal auszuprobieren.
-        Ihr müsst euch also auch paarweise zusammentun.
+        - QR-Code oder Kurz-URL öffnen lassen; **Internetzugang** nötig
+        - Optional: Man-in-the-Middle-Angriff auf der vorigen Folie ausprobieren
+        - Abschluss: Das zeigt nur den **Wirkmechanismus**, keine sichere Verschlüsselung
+        - z.B. keine Primzahlen
+        - **Never roll your own crypto**: echte Kryptografie nicht selbst implementieren
       `,
+      read: ``,
       cue: "Warten, bis alle das Formular geöffnet haben. Vielleicht herumgehen und helfen.",
     },
   },

@@ -13,84 +13,103 @@ export const de: SlideText<StepId, Slot> = {
           "Eine elliptische Kurve in einem Koordinatensystem ohne Achsenbeschriftung",
       },
       speak: `
-        So sieht eine elliptische Kurve aus: hier sind zwei Parameter, a und b, die die Form der Kurve beeinflussen.
-
-        Und die haben eine interessante Eigenschaft
+        - Form zeigen: **y^2 = x^3 + ax + b**
+        - Schieberegler **a** und **b** verändern die Form
+        - Eigenschaft: (über mehrere Schritte erklären)
       `,
-      cue: "Mit den Schiebereglern demonstrieren.",
+      read: ``,
     },
-    point: { speak: "an jedem Punkt kann man eine Tangente durchziehen" },
+    point: {
+      speak: "an jedem Punkt kann man eine Tangente durchziehen",
+      read: ``,
+    },
     tangent: {
       speak: `
-        und diese Tangente schneidet die Kurve noch genau ein weiteres mal
-
-        die Funktion heißt jetzt: vom zweiten schnittpunkt aus
+        - Tangente trifft die Kurve noch genau ein zweites Mal
+        - die kommutative Einwegfunktion: vom zweiten Schnittpunkt aus 
+        - (über mehrere Schritte erklären)
       `,
-      cue: `
-        Den Punkt mit der Maus hin und her bewegen, um die Eigenschaft zu zeigen.
-        Die Ausnahmen bei Wendepunkten und am Schnitt mit der x-Achse nur erklären, wenn jemand fragt.
-      `,
+      read: ``,
     },
-    "hit-1": { speak: "wird auf die andere Seite gesprungen" },
-    "jump-1": { speak: "und dort wird wieder eine Tangente durchgezogen" },
+    "hit-1": {
+      speak: `wird auf die andere Seite gesprungen`,
+      read: ``,
+    },
+    "jump-1": {
+      speak: `
+        - das ist der zweite Punkt
+        - Startpunkt gleitet an eine günstige Stelle
+      ·`,
+      read: ``,
+    },
     move: {
-      speak:
-        "Ah, von hier aus funktioniert es besser. Also an diesem Punkt wird wieder eine Tangente gezogen",
-      cue: "Der Punkt gleitet an eine günstige Stelle. Die Schieberegler verschwinden.",
+      speak: `dort eine weitere Tangente ziehen`,
+      read: ``,
     },
     "tangent-2": {
-      speak:
-        "und hier am zweiten Schnittpunkt wird wieder auf die andere Seite gesprungen",
+      speak: `Am zweiten Schnittpunkt zum nächsten Punkt springen (Nr 3)`,
+      read: ``,
     },
-    "jump-2": { speak: "und dort auch wieder eine Tangente gezogen" },
-    "tangent-3": { speak: "und" },
-    "jump-3": { speak: "so" },
-    "tangent-4": { speak: "weiter." },
-    "jump-4": { speak: "Wie ein wahnsinniges Billardspiel" },
+    "jump-2": {
+      speak: `dort eine weitere Tangente ziehen`,
+      read: ``,
+    },
+    "tangent-3": {
+      speak: `und so weiter`,
+      read: ``,
+    },
+    "jump-3": {
+      speak: `Punkt 4`,
+      read: ``,
+    },
+    "tangent-4": {
+      speak: ``,
+      read: ``,
+    },
+    "jump-4": {
+      speak: `
+        - Punkt 5
+        - wie ein verrücktes Billardspiel
+      `,
+      read: ``,
+    },
     "tangent-5": {
-      speak: "bei dem der Ball an einer gekrümmten Wand abgeprallt wird.",
+      speak: `bei dem der Ball an einer gekrümmten Wand abgeprallt wird.`,
+      read: ``,
     },
-    "jump-5": { speak: "", cue: "das ist der letzte Sprung." },
+    "jump-5": {
+      speak: `
+        - Punkt 6
+        - letzter Sprung
+      `,
+      read: ``,
+    },
     commute: {
       speak: `
-        Und das ist schon alles: um an den letzten Punkt zu kommen, ist es egal,
-        ob erst ich zweimal den Ball an die Bande schleudere und dann X hier noch dreimal.
-        Oder ob X erstmal dreimal den Ball abprallt, und ich danach noch meine zweimal. Der Endpunkt bleibt gleich.
-
-        Und die Aufgabe des Angreifers ist es dann, nur mit der Krümmung der Wand und dem Start- und Endpunkt zu
-        erraten, wie oft X und ich den Ball abgeprallt haben.
+        - Angreifer kennt Start und Ende, soll erraten wer wie oft gesprungen ist
+        - Zwei Sprünge von mir, drei vom Gegenüber - oder umgekehrt: **derselbe Endpunkt**
+        - 2 + 3 Sprünge = 3 + 2 Sprünge = 5 Sprünge insgesamt
+        - Präzisieren: bei echter ECDH wird nicht nur einmal gesprungen
       `,
-      cue: "Bei 'X hier' auf eine Teilnehmerin oder einen Teilnehmer zeigen und den richtigen Namen benutzen.",
-      aside: `
-        Jeder Sprung verdoppelt den Punkt: Punkt n ist das 2^n-fache von Punkt 0. Echtes ECDH multipliziert mit
-        beliebigen Geheimzahlen und braucht dafür auch Sekanten, also die Addition zweier verschiedener Punkte.
-      `,
+      read: ``,
     },
     "mod-space": {
       show: {
         modLabel:
-          "Dieselbe Kurve modulo 97: verstreute Punkte, zwischen denen der Ball von 0 bis 5 wild hin und her springt",
+          "Dieselbe Kurve modulo 97: verstreute Punkte, zwischen denen Linien von den Punkten 0 bis 5 wild hin und her springen",
       },
       speak: `
-        Ach, und hab ich erwähnt dass das alles auch noch im Modulo-Raum stattfindet,
-        genau wie bei der Exponentialfunktion vorhin?
+        - Jetzt Modulo dazunehmen - wie bei der Exponentialfunktion
+        - Die glatte Kurve wird eine **endliche Punktmenge**
       `,
+      read: ``,
     },
     "mod-commute": {
       speak: `
-        Und kommutativ ist das trotzdem noch:
-        Ob erst ich meine zwei Sprünge mache und dann X die drei, oder andersrum: wir landen wieder genau auf demselben Punkt.
-
-        Und der Angreifer hat jetzt wirklich keine Chance mehr, aus Start- und Endpunkt zu erraten wie oft wir gesprungen sind.
-        Jedenfalls wenn die Modulo-Zahl richtig, richtig groß ist, nicht wie bei diesem Beispiel.
-
-        Ja, und so bleiben die Grundprinzipien von Diffie und Hellman bis heute relevant und werden von euern Browsern
-        täglich benutzt, damit ihr sicher bei {shop} oder sonstwo einkaufen könnt.
+        - Auch modulo bleibt die Reihenfolge egal: gleicher **Endpunkt**
+        - Abschluss: Browser nutzen elliptischen Schlüsseltausch; Zertifikate prüfen weiterhin die Gegenstelle
       `,
-      aside: `
-        Modulo 97 hat diese Kurve genau 100 Punkte.
-        Echte Kurven wie Curve25519 rechnen modulo einer Primzahl mit 77 Dezimalstellen.
-      `,
+      read: ``,
     },
   },
 };

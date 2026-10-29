@@ -101,7 +101,11 @@ describe("notes in the audience window", () => {
     deck.start();
     keyOn(document, "n");
     const speak = slides[multi.slide]?.steps[multi.step]?.speak ?? "";
-    const ps = [...audience.querySelectorAll("[data-notes] .deck-note-speak")];
+    const ps = [
+      ...audience.querySelectorAll(
+        "[data-notes] .note-current .deck-note-speak",
+      ),
+    ];
     expect(ps.map((p) => p.textContent)).toEqual(paragraphs(speak));
   });
 
@@ -148,7 +152,7 @@ describe("notes window", () => {
     for (let i = 0; i < Math.min(total, 40); i++) {
       const speak = slides[slide]?.steps[step]?.speak ?? "";
       const current =
-        notesRoot.querySelector(".deck-notes-current")?.textContent ?? "";
+        notesRoot.querySelector(".note-current")?.textContent ?? "";
       for (const p of paragraphs(speak)) expect(current).toContain(p);
       expect(notesRoot.textContent).toContain(slides[slide]?.title ?? "@@@");
       keyOn(document, "ArrowRight");
@@ -160,15 +164,18 @@ describe("notes window", () => {
     }
   });
 
-  it("previews the next step", () => {
+  it("shows the steps around the current one, the current one marked", () => {
     openWindow();
     const nextSpeak =
       slides[0]?.steps.length === 1
         ? slides[1]?.steps[0]?.speak
         : slides[0]?.steps[1]?.speak;
-    const preview =
-      notesRoot.querySelector(".deck-notes-next")?.textContent ?? "";
-    for (const p of paragraphs(nextSpeak ?? "")) expect(preview).toContain(p);
+    const stream = notesRoot.querySelector(".deck-note-stream");
+    for (const p of paragraphs(nextSpeak ?? "")) {
+      expect(stream?.textContent).toContain(p);
+    }
+    expect(notesRoot.querySelectorAll(".note-current").length).toBe(1);
+    expect(notesRoot.querySelector(".deck-notes-next")).toBeNull();
   });
 
   it("navigates the audience window with the keys of the notes window", () => {

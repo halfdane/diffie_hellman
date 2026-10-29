@@ -24,6 +24,7 @@ const MATH = {
   chain: `(3^{${A("4")}})^{${B("5")}} = (3^{${B("5")}})^{${A("4")}}`,
   ownAlice: `3^{${A("4")}}`,
   ownBob: `3^{${B("5")}}`,
+  nequals: "≠",
   finalAlice: `(3^{${B("5")}})^{${A("4")}}`,
   finalBob: `(3^{${A("4")}})^{${B("5")}}`,
   equals: "=",
@@ -35,6 +36,7 @@ type Part =
   | "head-bob"
   | "own-alice"
   | "own-bob"
+  | "own-not-equals"
   | "recv-alice"
   | "recv-bob"
   | "final-alice"
@@ -46,7 +48,14 @@ const VISIBLE: Record<StepId, readonly Part[]> = {
   intro: ["chain"],
   heads: ["chain", "head-alice", "head-bob"],
   alice: ["chain", "head-alice", "head-bob", "own-alice"],
-  bob: ["chain", "head-alice", "head-bob", "own-alice", "own-bob"],
+  bob: [
+    "chain",
+    "head-alice",
+    "head-bob",
+    "own-alice",
+    "own-not-equals",
+    "own-bob",
+  ],
   swap: [
     "chain",
     "head-alice",
@@ -62,6 +71,7 @@ const VISIBLE: Record<StepId, readonly Part[]> = {
     "head-bob",
     "own-alice",
     "own-bob",
+    "own-not-equals",
     "final-alice",
     "final-equals",
     "final-bob",
@@ -95,6 +105,7 @@ export const commutative2Slide: SlideModule<StepId, Slot> = {
       part("head-bob", el("div", "commutative-2-head", show.headBob ?? "")),
       formulaPart("own-alice", MATH.ownAlice),
       formulaPart("own-bob", MATH.ownBob),
+      formulaPart("own-not-equals", MATH.nequals),
       formulaPart("recv-alice", MATH.ownBob),
       formulaPart("recv-bob", MATH.ownAlice),
       formulaPart("final-alice", MATH.finalAlice),

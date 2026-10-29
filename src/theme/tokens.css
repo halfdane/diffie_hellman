@@ -51,6 +51,9 @@
   --field-secret-bg: light-dark(#f7e3e1, #3a1d1c);
   --field-secret-edge: light-dark(#b3261e, #f0968f);
 
+  /* the line between two slides in the note stream */
+  --slide-divider: var(--field-secret-edge);
+
   /* type. Sizes are stage pixels (the stage is 1280 x 720 and scaled as a whole). */
   --font-sans:
     "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next",

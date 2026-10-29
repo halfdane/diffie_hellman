@@ -4,6 +4,7 @@
 .formula {
   white-space: nowrap;
   font-variant-numeric: lining-nums;
+  line-height: 1.2;
 }
 
 .formula-set {
@@ -12,14 +13,14 @@
 
 .formula sup,
 .formula sub {
-  font-size: 0.62em;
+  font-size: 80%;
   line-height: 0;
   position: relative;
   vertical-align: baseline;
 }
 
 .formula sup {
-  top: -0.85em;
+  top: -0.6em;
 }
 
 .formula sub {

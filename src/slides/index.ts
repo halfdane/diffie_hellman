@@ -64,8 +64,8 @@ export function buildSlides(
     resolve(commutative1Slide, { de: commutative1De }, lang, vars), // 11
     resolve(commutative2Slide, { de: commutative2De }, lang, vars), // 12
     resolve(formulaCommutativeSlide, { de: formulaCommutativeDe }, lang, vars), // 13
-    resolve(calculatorSlide, { de: calculatorDe }, lang, vars), // 14
     resolve(selfdoSlide, { de: selfdoDe }, lang, vars), // 15
+    resolve(calculatorSlide, { de: calculatorDe }, lang, vars), // 14
     resolve(ellipticTitleSlide, { de: ellipticTitleDe }, lang, vars), // 16
     resolve(ellipticSlide, { de: ellipticDe }, lang, vars), // 17
     resolve(thanksSlide, { de: thanksDe }, lang, vars), // 18

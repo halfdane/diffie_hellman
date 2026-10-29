@@ -47,4 +47,56 @@ describe("renderText", () => {
     expect(renderText("")).toEqual([]);
     expect(renderText("  \n\n ")).toEqual([]);
   });
+
+  it("turns a block of dash lines into a bullet list", () => {
+    const [ul] = renderText("- eins\n- zwei\n- drei", "x");
+    expect(ul?.tagName).toBe("UL");
+    expect(ul?.className).toBe("x");
+    const items = [...(ul?.querySelectorAll("li") ?? [])];
+    expect(items.map((li) => li.textContent)).toEqual(["eins", "zwei", "drei"]);
+  });
+
+  it("wraps a list item over several lines, like a paragraph", () => {
+    const [ul] = renderText("- erste Zeile\n  zweite Zeile\n- zweiter Punkt");
+    const [first, second] = [...(ul?.querySelectorAll("li") ?? [])];
+    expect(first?.textContent).toBe("erste Zeile zweite Zeile");
+    expect(second?.textContent).toBe("zweiter Punkt");
+  });
+
+  it("keeps a hard break inside a list item", () => {
+    const [ul] = renderText("- erste Zeile  \n  zweite Zeile");
+    const [li] = [...(ul?.querySelectorAll("li") ?? [])];
+    expect(li?.querySelectorAll("br").length).toBe(1);
+  });
+
+  it("renders a list block separately from a paragraph block", () => {
+    const [p, ul] = renderText("ein Absatz\n\n- eins\n- zwei");
+    expect(p?.tagName).toBe("P");
+    expect(ul?.tagName).toBe("UL");
+  });
+
+  it("renders **bold** and *italic* spans", () => {
+    const [p] = renderText("das ist **wichtig** und das ist *betont*");
+    expect(p?.querySelector("strong")?.textContent).toBe("wichtig");
+    expect(p?.querySelector("em")?.textContent).toBe("betont");
+    expect(p?.textContent).toBe("das ist wichtig und das ist betont");
+  });
+
+  it("leaves an unmatched * as literal text", () => {
+    const [p] = renderText("17 * 60811 ist kein Stern-Markup");
+    expect(p?.querySelector("em, strong")).toBeNull();
+    expect(p?.textContent).toBe("17 * 60811 ist kein Stern-Markup");
+  });
+
+  it("treats ==text== as plain text", () => {
+    const [p] = renderText("das ==bleibt== Text");
+    expect(p?.querySelector("mark")).toBeNull();
+    expect(p?.textContent).toBe("das ==bleibt== Text");
+  });
+
+  it("applies emphasis inside list items too", () => {
+    const [ul] = renderText("- **wichtig**: zuerst");
+    const li = ul?.querySelector("li");
+    expect(li?.querySelector("strong")?.textContent).toBe("wichtig");
+  });
 });

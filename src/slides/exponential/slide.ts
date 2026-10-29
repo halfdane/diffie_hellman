@@ -29,6 +29,7 @@ export const stepIds = [
   "probe-mod",
   "probe-mod-left",
   "period",
+  "very_large",
 ] as const;
 export type StepId = (typeof stepIds)[number];
 export type Slot = "label";
@@ -54,6 +55,7 @@ const STATES: Record<StepId, PlotState> = {
   "probe-mod": { fn: "powerMod", view: SMALL, highlight: 95 },
   "probe-mod-left": { fn: "powerMod", view: SMALL, highlight: 5 },
   period: { fn: "powerMod", view: PERIOD, highlight: null },
+  very_large: { fn: "veryLargePowerMod", view: PERIOD, highlight: null },
 };
 
 /** Logical drawing size and the size on the stage in px. */

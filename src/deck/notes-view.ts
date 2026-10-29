@@ -1,17 +1,14 @@
 import { renderText } from "../content/render";
 import type { Channel } from "./channel";
 import { type Action, actionForKey } from "./keys";
-import { next, type Position } from "./navigation";
+import type { Position } from "./navigation";
+import { createNoteStream, flatIndex, flattenSteps } from "./note-stream";
 import { setTheme } from "./theme";
 import { type SlideDef, stepCountOf } from "./types";
 
 const WORDS = {
   slide: "Folie",
   step: "Schritt",
-  now: "Jetzt",
-  next: "Als Nächstes",
-  end: "Ende der Präsentation",
-  noText: "(kein Text)",
   restart: "Timer neu starten",
   pageTitle: "Notizen",
 } as const;
@@ -35,9 +32,9 @@ function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 /**
- * The notes window (`?view=notes`). It shows the notes of the audience window's current step,
- * a preview of the next step, counters and a timer. Its navigation keys move the audience
- * window. Returns a function that unmounts it and tells the audience window it is gone.
+ * The notes window (`?view=notes`). It shows the narration as one stream around the audience
+ * window's current step, counters and a timer. Its navigation keys move the audience window.
+ * Returns a function that unmounts it and tells the audience window it is gone.
  */
 export function mountNotesView(
   root: HTMLElement,
@@ -47,6 +44,7 @@ export function mountNotesView(
   keyTarget: EventTarget = document,
 ): () => void {
   const counts = defs.map(stepCountOf);
+  const stream = createNoteStream(flattenSteps(defs));
   let pos: Position = { slide: 0, step: 0 };
   let start = now();
 
@@ -61,46 +59,19 @@ export function mountNotesView(
   });
   head.append(counter, timer, restart);
 
-  const current = el("section", "deck-notes-current");
-  const upcoming = el("section", "deck-notes-next");
-  root.replaceChildren(head, current, upcoming);
+  const extras = el("section", "deck-note-extras");
+  root.replaceChildren(head, extras, stream.element);
   document.title = WORDS.pageTitle;
-
-  const block = (
-    label: string,
-    def: SlideDef | undefined,
-    step: number,
-  ): HTMLElement[] => {
-    const s = def?.steps[step];
-    const texts = [
-      ...renderText(s?.cue ?? "", "deck-note-cue"),
-      ...renderText(s?.speak ?? "", "deck-note-speak"),
-      ...renderText(s?.aside ?? "", "deck-note-aside"),
-    ];
-    return [
-      el("h2", "deck-notes-label", label),
-      ...(texts.length ? texts : [el("p", "deck-note-empty", WORDS.noText)]),
-    ];
-  };
 
   function render(): void {
     const def = defs[pos.slide];
     counter.textContent = `${WORDS.slide} ${pos.slide + 1}/${defs.length}: ${def?.title ?? ""}, ${WORDS.step} ${pos.step + 1}/${counts[pos.slide] ?? 1}`;
-    current.replaceChildren(...block(WORDS.now, def, pos.step));
-
-    const n = next(pos, counts);
-    if (n.slide === pos.slide && n.step === pos.step) {
-      upcoming.replaceChildren(
-        el("h2", "deck-notes-label", WORDS.next),
-        el("p", "deck-note-empty", WORDS.end),
-      );
-    } else {
-      const label =
-        n.slide === pos.slide
-          ? WORDS.next
-          : `${WORDS.next}: ${defs[n.slide]?.title ?? ""}`;
-      upcoming.replaceChildren(...block(label, defs[n.slide], n.step));
-    }
+    const s = def?.steps[pos.step];
+    extras.replaceChildren(
+      ...renderText(s?.cue ?? "", "deck-note-cue"),
+      ...renderText(s?.aside ?? "", "deck-note-aside"),
+    );
+    stream.update(flatIndex(counts, pos));
   }
 
   function tick(): void {
@@ -128,6 +99,8 @@ export function mountNotesView(
   const interval = setInterval(tick, 1000);
   const bye = (): void => channel.post({ type: "bye" });
   window.addEventListener("pagehide", bye);
+  const recenter = (): void => stream.recenter();
+  window.addEventListener("resize", recenter);
 
   render();
   channel.post({ type: "hello" });
@@ -136,6 +109,7 @@ export function mountNotesView(
     clearInterval(interval);
     keyTarget.removeEventListener("keydown", onKey);
     window.removeEventListener("pagehide", bye);
+    window.removeEventListener("resize", recenter);
     unlisten();
     bye();
     root.replaceChildren();

@@ -82,7 +82,7 @@ function label(p: Pt, n: number): SVGTextElement {
     x: fmt(sx(p) + 0.18),
     y: fmt(sy(p) - 0.18),
   });
-  t.textContent = String(n);
+  t.textContent = String(n + 1);
   return t;
 }
 
