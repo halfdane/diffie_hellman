@@ -23,7 +23,7 @@ The author controls the speaker notes with key `n`. The mode cycles `off -> belo
 - A blocked popup raises no permission prompt. `window.open` returns `null` and the browser shows a small icon in the address bar. The code checks for `null` and falls back to mode `below` with a visible hint. The next `n` turns the notes off, so the cycle never gets stuck.
 - The window shows: slide number and title, step number, `cue` and `aside` of the current step, the narration stream (see "Note stream"), and a timer with a restart button. It has no preview of the next step: the stream already shows it.
 - The two windows stay in sync through `BroadcastChannel` (`src/deck/channel.ts`). Messages: `hello` (notes window asks for the position), `pos` (audience window sends the position after every change), `action` (navigation key pressed in the notes window), `bye` (notes window closes).
-- Navigation keys work in both windows. The notes window only sends next, prev, first and last.
+- Navigation keys work in both windows. The notes window sends every key action to the audience window: next, prev, first, last, overview (`m`), notes (`n`), theme (`t`) and close (`Escape`). The list is `FORWARDED` in `src/deck/keys.ts`, used by both windows.
 - Closing the notes window switches the mode to `off`. Leaving the mode `window` with `n` closes the notes window.
 - The audience window never depends on the notes window being open.
 

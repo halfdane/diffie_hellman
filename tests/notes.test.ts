@@ -68,6 +68,7 @@ beforeEach(() => {
 afterEach(() => {
   disposeView?.();
   deck.stop();
+  delete document.documentElement.dataset.theme;
 });
 
 describe("notes in the audience window", () => {
@@ -186,6 +187,22 @@ describe("notes window", () => {
     expect(location.hash).toBe("#1.0");
     keyOn(notesRoot, "End");
     expect(location.hash).toBe(`#${slides.length}.0`);
+  });
+
+  it("passes m, t, n and Escape on to the audience window", () => {
+    openWindow();
+    keyOn(notesRoot, "m");
+    expect(audience.querySelector(".deck-overview")).not.toBeNull();
+    keyOn(notesRoot, "Escape");
+    expect(audience.querySelector(".deck-overview")).toBeNull();
+
+    delete document.documentElement.dataset.theme;
+    keyOn(notesRoot, "t");
+    expect(document.documentElement.dataset.theme).toMatch(/^(light|dark)$/);
+
+    keyOn(notesRoot, "n");
+    expect(opened[0]?.closed).toBe(true);
+    expect(audience.querySelector("[data-notes]")).toBeNull();
   });
 
   it("switches the audience window to off when the notes window closes", () => {

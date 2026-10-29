@@ -1,6 +1,6 @@
 import { renderText } from "../content/render";
 import type { Channel } from "./channel";
-import { type Action, actionForKey } from "./keys";
+import { actionForKey, FORWARDED } from "./keys";
 import type { Position } from "./navigation";
 import { createNoteStream, flatIndex, flattenSteps } from "./note-stream";
 import { setTheme } from "./theme";
@@ -12,8 +12,6 @@ const WORDS = {
   restart: "Timer neu starten",
   pageTitle: "Notizen",
 } as const;
-
-const NAV: readonly Action[] = ["next", "prev", "first", "last"];
 
 function formatElapsed(ms: number): string {
   const total = Math.max(0, Math.floor(ms / 1000));
@@ -89,7 +87,7 @@ export function mountNotesView(
     const k = e as KeyboardEvent;
     if (k.ctrlKey || k.metaKey || k.altKey) return;
     const action = actionForKey(k.key);
-    if (!action || !NAV.includes(action)) return;
+    if (!action || !FORWARDED.includes(action)) return;
     k.preventDefault();
     k.stopPropagation();
     channel.post({ type: "action", action });

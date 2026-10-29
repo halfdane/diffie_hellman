@@ -27,3 +27,15 @@ const MAP: Record<string, Action> = {
 export function actionForKey(key: string): Action | null {
   return MAP[key] ?? null;
 }
+
+/** Actions the notes window passes on to the audience window. */
+export const FORWARDED: readonly Action[] = [
+  "next",
+  "prev",
+  "first",
+  "last",
+  "overview",
+  "notes",
+  "theme",
+  "close",
+];

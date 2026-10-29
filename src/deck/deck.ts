@@ -1,6 +1,6 @@
 import { renderText } from "../content/render";
 import { broadcastChannel, type Channel, type DeckMessage } from "./channel";
-import { type Action, actionForKey } from "./keys";
+import { type Action, actionForKey, FORWARDED } from "./keys";
 import {
   formatHash,
   jump,
@@ -152,9 +152,8 @@ export class Deck {
       this.notesWindow = null;
       this.setNotesMode("off");
     }
-    if (message.type === "action") {
-      const allowed: Action[] = ["next", "prev", "first", "last"];
-      if (allowed.includes(message.action)) this.perform(message.action);
+    if (message.type === "action" && FORWARDED.includes(message.action)) {
+      this.perform(message.action);
     }
   };
 
