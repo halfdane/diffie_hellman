@@ -91,7 +91,7 @@ The formulas of this workshop are simple, so a small markup in the text files re
 - Title, section and closing slides (1, 16, 18, 19) are one centred heading. Slide 1 uses the display size, the others `--text-h1`.
 - Slide 14: the links on the left, the QR code on the right (380 px). URLs never break, because participants type them. The QR code keeps a white quiet zone in both themes (`--qr-bg`), so phones can scan it from the dark theme too.
 - Slide 8: dots are 6 logical units (4.5 px on the stage) instead of 4.
-- Notes below the slide take 30 % of the window height (`NOTES_SHARE` in `src/deck/deck.ts`). The stage is fitted into the rest, so the notes never cover the slide.
+- Notes below the slide take 30 % of the window height by default (`NOTES_SHARE` in `src/deck/deck.ts`), and can be dragged between 15 % and 60 % (see `03-notes.md`). The stage is fitted into the rest, so the notes never cover the slide.
 - Overview thumbnails scale to the width of their cell, also when the window changes size.
 - Slide 12 is stretched over the full content height: the equation in `--text-h1`, names in `--text-lead`, formulas in `--text-h2`, three rows of 120 px. The flight is unchanged (it moves by one cell).
 - Kept as they are (author decisions): the formula label in the middle of the plot on slide 8; headings on the left and centred formula lines on slides 6, 10 and 11.

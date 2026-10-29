@@ -19,6 +19,7 @@ The deck starts with the `read` text of the current step below the slide. The au
 - Mode `read` has a panel of its own (`data-kind="read"`, region label "Text zum Nachlesen"). `below` has the stream panel (`data-kind="stream"`). Both use the same box and the same height (`NOTES_SHARE`).
 - Modes `window` and `off` are a hard guarantee: no note text and no `read` text exists in the audience DOM. It is not merely hidden with CSS. Mode `read` has no `speak`, `cue` or `aside` text in the DOM.
 - From `below`, `n` opens the popup (like from `read`). If it is blocked, `below` stays with the hint, and the next `n` turns everything off.
+- The panel height can be changed. A handle on the top edge of the panel (`.deck-notes-grip`, `role="separator"`) is dragged with the mouse or pointer. With keyboard focus on the handle, ArrowUp and ArrowDown change the height by 2 % of the window height each. A double click sets it back to `NOTES_SHARE`. The height stays between 15 % and 60 % of the window height. It is kept while the page is open, across modes, and not stored. The stage fits into the rest.
 
 ## Notes window
 

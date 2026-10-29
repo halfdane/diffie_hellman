@@ -3,7 +3,12 @@
 // texts, step counts and slide order can change without touching this file.
 import { beforeEach, describe, expect, it } from "vitest";
 import { renderText } from "../src/content/render";
-import { Deck, NOTES_SHARE } from "../src/deck/deck";
+import {
+  Deck,
+  NOTES_SHARE,
+  NOTES_SHARE_MAX,
+  NOTES_SHARE_MIN,
+} from "../src/deck/deck";
 import { stepCountOf } from "../src/deck/types";
 import { slides } from "../src/slides";
 
@@ -528,6 +533,61 @@ describe("layout", () => {
     expect(withNotes).toBeLessThan(without);
     press("n"); // read
     expect(scaleOf(stage)).toBe(withNotes);
+  });
+
+  describe("panel handle", () => {
+    const grip = () => root.querySelector(".deck-notes-grip") as HTMLElement;
+    const heightShare = () =>
+      Number.parseInt(
+        (root.querySelector("[data-notes]") as HTMLElement).style.height,
+        10,
+      ) / window.innerHeight;
+    const dragTo = (share: number) => {
+      const y = window.innerHeight * (1 - share);
+      grip().dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }));
+      grip().dispatchEvent(
+        new MouseEvent("pointermove", { bubbles: true, clientY: y }),
+      );
+      grip().dispatchEvent(new MouseEvent("pointerup", { bubbles: true }));
+    };
+
+    it("changes the height of the panel by dragging, and the stage follows", () => {
+      const stage = root.querySelector(".deck-stage");
+      const before = scaleOf(stage);
+      dragTo(0.45);
+      expect(heightShare()).toBeCloseTo(0.45, 2);
+      expect(scaleOf(stage)).toBeLessThan(before);
+    });
+
+    it("keeps the height between the limits", () => {
+      dragTo(0.95);
+      expect(heightShare()).toBeCloseTo(NOTES_SHARE_MAX, 2);
+      dragTo(0.01);
+      expect(heightShare()).toBeCloseTo(NOTES_SHARE_MIN, 2);
+    });
+
+    it("resets the height with a double click and keeps it between modes", () => {
+      dragTo(0.5);
+      press("n");
+      press("n");
+      press("n");
+      expect(heightShare()).toBeCloseTo(0.5, 2);
+      grip().dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+      expect(heightShare()).toBeCloseTo(NOTES_SHARE, 2);
+    });
+
+    it("resizes with the arrow keys on the focused handle instead of navigating", () => {
+      const hash = location.hash;
+      grip().dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }),
+      );
+      expect(heightShare()).toBeGreaterThan(NOTES_SHARE);
+      grip().dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }),
+      );
+      expect(heightShare()).toBeCloseTo(NOTES_SHARE, 2);
+      expect(location.hash).toBe(hash);
+    });
   });
 
   it("scales overview thumbnails to the width of their cell", () => {

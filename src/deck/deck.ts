@@ -24,6 +24,11 @@ type NotesMode = "read" | "below" | "window" | "off";
 
 /** Share of the window height the notes below the slide take. The stage fits into the rest. */
 export const NOTES_SHARE = 0.3;
+/** The panel can be dragged between these shares of the window height. */
+export const NOTES_SHARE_MIN = 0.15;
+export const NOTES_SHARE_MAX = 0.6;
+/** Share per arrow key press on the drag handle. */
+const NOTES_SHARE_KEY_STEP = 0.02;
 
 export interface DeckOptions {
   /** Link to the notes window. Null disables the notes window. */
@@ -36,6 +41,7 @@ export interface DeckOptions {
 const WORDS = {
   notesLabel: "Notizen",
   readLabel: "Text zum Nachlesen",
+  resizeLabel: "Höhe des Textfelds ändern",
   noText: "(kein Text)",
   overviewLabel: "Übersicht",
   blocked:
@@ -72,6 +78,9 @@ export class Deck {
   private slideHost: HTMLElement;
   private notes: HTMLElement | null = null;
   private notesExtras: HTMLElement | null = null;
+  private notesGrip: HTMLElement | null = null;
+  /** Share of the window height for the panel. Changed by dragging, kept while the deck lives. */
+  private notesShare = NOTES_SHARE;
   private stream: NoteStream | null = null;
   private notesMode: NotesMode = "read";
   private notesBlocked = false;
@@ -169,7 +178,9 @@ export class Deck {
   }
 
   private onResize = (): void => {
-    const notes = this.notes ? Math.round(window.innerHeight * NOTES_SHARE) : 0;
+    const notes = this.notes
+      ? Math.round(window.innerHeight * this.notesShare)
+      : 0;
     if (this.notes) this.notes.style.height = `${notes}px`;
     applyFit(this.stage, {
       width: window.innerWidth,
@@ -295,6 +306,7 @@ export class Deck {
     this.notes.remove();
     this.notes = null;
     this.notesExtras = null;
+    this.notesGrip = null;
     this.stream = null;
     this.onResize();
   }
@@ -319,7 +331,55 @@ export class Deck {
     panel.dataset.kind = kind;
     panel.setAttribute("role", "complementary");
     panel.setAttribute("aria-label", label);
+    this.notesGrip = this.createGrip();
+    panel.append(this.notesGrip);
     return panel;
+  }
+
+  private setNotesShare(share: number): void {
+    this.notesShare = Math.min(
+      NOTES_SHARE_MAX,
+      Math.max(NOTES_SHARE_MIN, share),
+    );
+    this.onResize();
+  }
+
+  /** The handle on the top edge of the panel: drag it, or use the arrow keys when it has focus. */
+  private createGrip(): HTMLElement {
+    const grip = document.createElement("div");
+    grip.className = "deck-notes-grip";
+    grip.tabIndex = 0;
+    grip.setAttribute("role", "separator");
+    grip.setAttribute("aria-orientation", "horizontal");
+    grip.setAttribute("aria-label", WORDS.resizeLabel);
+    let dragging = false;
+    grip.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      grip.setPointerCapture?.(e.pointerId);
+      e.preventDefault();
+    });
+    grip.addEventListener("pointermove", (e) => {
+      if (dragging)
+        this.setNotesShare(
+          (window.innerHeight - e.clientY) / window.innerHeight,
+        );
+    });
+    const stop = () => {
+      dragging = false;
+      // After mouse use the handle gives the focus back, so the arrow keys navigate again.
+      grip.blur();
+    };
+    grip.addEventListener("pointerup", stop);
+    grip.addEventListener("pointercancel", stop);
+    grip.addEventListener("dblclick", () => this.setNotesShare(NOTES_SHARE));
+    grip.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+      const sign = e.key === "ArrowUp" ? 1 : -1;
+      this.setNotesShare(this.notesShare + sign * NOTES_SHARE_KEY_STEP);
+      e.preventDefault();
+      e.stopPropagation();
+    });
+    return grip;
   }
 
   /** `read`: the text for self-learners. Nothing of the narration. */
@@ -340,7 +400,10 @@ export class Deck {
       empty.textContent = WORDS.noText;
       body.append(empty);
     }
-    this.notes.replaceChildren(body);
+    this.notes.replaceChildren(
+      ...(this.notesGrip ? [this.notesGrip] : []),
+      body,
+    );
   }
 
   /** `below`: the narration stream and the `cue` and `aside` of the current step. */

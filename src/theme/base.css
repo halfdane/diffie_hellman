@@ -178,6 +178,36 @@ body {
   flex: none;
 }
 
+/* The handle on the top edge of the panel: drag it up or down to change the height. */
+.deck-notes-grip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  margin: -12px -24px 4px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.deck-notes-grip::before {
+  content: "";
+  width: 56px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.deck-notes-grip:hover::before,
+.deck-notes-grip:focus-visible::before {
+  background: var(--accent-a);
+}
+
+.deck-notes-grip:focus-visible {
+  outline: 2px solid var(--accent-a);
+  outline-offset: -2px;
+}
+
 /* The `read` text below the slide: scrolls when it is longer than the panel. */
 .deck-note-read {
   flex: 1;

@@ -115,6 +115,7 @@ They run in any current browser and need no server and no third-party host at ru
 
 - The URL hash holds the position, for example `#7.3` is slide 7, step 3. A reload keeps the position.
 - The deck starts with the `read` text below the slide. `?notes=below` starts with the speaker notes below the slide instead.
+- Drag the bar on the top edge of the text panel to change its height. A double click resets it.
 - `?shop=Name` sets the shop of slide 2 (default: ebay), for example `?shop=otto.de`. The notes of slide 1 show the current name.
 - `?lang=` selects the language (only `de` exists for now).
 - The notes window needs popups for this page. If the browser blocks it, the speaker notes show below the slide.
