@@ -3,7 +3,7 @@ import type { Position } from "./navigation";
 import type { SlideDef } from "./types";
 
 /** Steps shown before and after the current step. See specs/12-notes-stream.md. */
-export const RADIUS = 3;
+const RADIUS = 3;
 
 /** Opacity by distance from the current step. The last value serves every larger distance. */
 const OPACITY = [1, 0.85, 0.6, 0.4] as const;

@@ -13,7 +13,7 @@ export interface PartsApi<Slot extends string> {
   part<T extends Shape>(name: string, node: T): T;
 }
 
-export interface Built<Id extends string> {
+interface Built<Id extends string> {
   /** The content below the heading. */
   nodes: Shape[];
   /** Runs after the parts changed. `previous` is the step before, or null on the first render. */
@@ -31,7 +31,7 @@ export interface PartsConfig<Id extends string, Slot extends string> {
 }
 
 /** The slot texts of all steps in one object. The first step that sets a slot wins. */
-export function mergedShow<Id extends string, Slot extends string>(
+function mergedShow<Id extends string, Slot extends string>(
   text: SlideText<Id, Slot>,
   stepIds: readonly Id[],
 ): Partial<Record<Slot, string>> {

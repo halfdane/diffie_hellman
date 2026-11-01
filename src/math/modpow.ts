@@ -20,9 +20,6 @@ export const G = 17n;
 export const P = 97n;
 export const LARGE_P = 1867n;
 
-export const plus = (x: bigint): bigint => G + x;
 export const plusMod = (x: bigint): bigint => (G + x) % P;
-export const times = (x: bigint): bigint => G * x;
 export const timesMod = (x: bigint): bigint => (G * x) % P;
-export const power = (x: bigint): bigint => G ** x;
 export const powerMod = (x: bigint): bigint => modPow(G, x, P);

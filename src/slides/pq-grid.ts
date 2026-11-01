@@ -10,7 +10,7 @@ const MARGIN = 20;
 const CELL = (FIELD_SIZE - 2 * MARGIN) / (Q - 1);
 
 /** Centre of a cell in logical canvas units. */
-export const cellCentre = (x: number, y: number): [number, number] => [
+const cellCentre = (x: number, y: number): [number, number] => [
   MARGIN + x * CELL,
   MARGIN + (Q - 1 - y) * CELL,
 ];

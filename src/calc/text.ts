@@ -12,7 +12,7 @@ export type FieldId =
   | "cipherIn"
   | "plainOut";
 
-export interface FieldText {
+interface FieldText {
   label: string;
   hint: string;
 }

@@ -50,10 +50,10 @@ export type AltKey =
 /** `shopSign` is the word on the shop sign (a brand name, so it is text, not part of the picture). */
 export type Slot = TextKey | AltKey | "shopSign";
 
-export type Cast = "normal" | "bond";
+type Cast = "normal" | "bond";
 export type Pos = "client" | "middle" | "server" | "hacker";
 
-export interface Moving {
+interface Moving {
   show: boolean;
   text: TextKey;
   pos: Pos;

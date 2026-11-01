@@ -18,7 +18,7 @@ export const NOTES_SHARE_MAX = 0.6;
 const NOTES_SHARE_KEY_STEP = 0.02;
 
 /** `read`: the text for self-learners. `stream`: the narration with `cue` and `aside`. */
-export type PanelKind = "read" | "stream";
+type PanelKind = "read" | "stream";
 
 export interface NotesPanel {
   /**
