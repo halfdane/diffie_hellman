@@ -25,17 +25,9 @@
 }
 
 .pq-error-captions {
-  position: relative;
   width: 100%;
   min-height: 110px;
   text-align: center;
-}
-
-.pq-error-captions .pq-part {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
 }
 
 .pq-root .pq-error-caption {

@@ -66,7 +66,7 @@ export const pqErrorSlide = partsSlide<StepId, Slot>({
       list.append(eq.row);
     });
 
-    const captions = el("div", "pq-error-captions");
+    const captions = el("div", "pq-captions pq-error-captions");
     captions.append(
       part(
         "captionExact",

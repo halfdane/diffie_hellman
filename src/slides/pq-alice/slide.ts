@@ -1,7 +1,15 @@
 import { mod, Q, ROWS, SECRET } from "../../math/lwe";
 import { el } from "../dom";
-import { formula } from "../formula-markup";
-import { box, equationRow, num, partsSlide, signed, slot } from "../pq-parts";
+import {
+  box,
+  captions,
+  equationRow,
+  num,
+  partsSlide,
+  publicFrame,
+  signed,
+  slot,
+} from "../pq-parts";
 import "./slide.css";
 
 export const stepIds = ["secret", "rows", "exact", "errors", "public"] as const;
@@ -59,30 +67,24 @@ export const pqAliceSlide = partsSlide<StepId, Slot>({
       eq.row.append(part("chips", el("span", "pq-chip", signed(row.error))));
       list.append(part("rows", eq.row));
     }
-    const frame = part("frame", el("div", "pq-alice-frame"));
-    frame.dataset.kind = "public";
-    frame.append(el("span", "pq-tag", slot(show, "tagPublic")));
+    const frame = part("frame", publicFrame(slot(show, "tagPublic")));
     const rows = el("div", "pq-alice-rows");
     rows.append(frame, list);
 
-    const captions = el("div", "pq-alice-captions");
-    const captionTexts: Record<StepId, string> = {
-      secret: slot(show, "capSecret"),
-      rows: slot(show, "capRows"),
-      exact: slot(show, "capExact"),
-      errors: slot(show, "capErrors"),
-      public: slot(show, "capPublic"),
-    };
-    for (const id of stepIds) {
-      const cap = el("div", "pq-alice-caption");
-      cap.append(el("p", "pq-alice-text", captionTexts[id]));
-      const f = FORMULA[id];
-      if (f) cap.append(formula(f, "pq-alice-formula"));
-      captions.append(part(`cap-${id}`, cap));
-    }
+    const caps = captions(part, "pq-alice", [
+      { step: "secret", text: slot(show, "capSecret") },
+      { step: "rows", text: slot(show, "capRows") },
+      { step: "exact", text: slot(show, "capExact"), formula: FORMULA.exact },
+      {
+        step: "errors",
+        text: slot(show, "capErrors"),
+        formula: FORMULA.errors,
+      },
+      { step: "public", text: slot(show, "capPublic") },
+    ]);
 
     const top = el("div", "pq-alice-top");
     top.append(secret, rows);
-    return { nodes: [top, captions] };
+    return { nodes: [top, caps] };
   },
 });

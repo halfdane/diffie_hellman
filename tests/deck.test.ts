@@ -142,6 +142,8 @@ describe("every slide (invariants)", () => {
       "pq-swap",
       "pq-sym",
       "pq-box",
+      "pq-frame",
+      "pq-captions",
       "pq-tag",
       "pq-chip",
       "pq-ring",

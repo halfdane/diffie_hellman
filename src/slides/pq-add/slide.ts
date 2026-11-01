@@ -58,7 +58,7 @@ export const pqAddSlide = partsSlide<StepId, Slot>({
     );
     const checkBox = el("div", "pq-add-checkbox");
     checkBox.append(check, el("p", "pq-add-note", slot(show, "checkNote")));
-    const notes = el("div", "pq-add-notes");
+    const notes = el("div", "pq-captions pq-add-notes");
     notes.append(
       part("reduceNote", el("p", "pq-add-note", slot(show, "reduceNote"))),
       part("check", checkBox),

@@ -1,6 +1,7 @@
 import type { SlideText } from "../content/types";
 import type { SlideModule } from "./define";
 import { el } from "./dom";
+import { formula } from "./formula-markup";
 import "./pq-blocks.css";
 
 type Shape = HTMLElement | SVGElement;
@@ -154,6 +155,42 @@ export function equationRow(
     rhsCell,
   );
   return { row, cx: cxCell, cy: cyCell, rhs: rhsCell };
+}
+
+/** The green frame of public things, laid over its parent, with a tag. `cls` is for the slide. */
+export function publicFrame(tag: string, cls = ""): HTMLDivElement {
+  const frame = el("div", `pq-frame ${cls}`.trim());
+  frame.dataset.kind = "public";
+  frame.append(el("span", "pq-tag", tag));
+  return frame;
+}
+
+export interface Caption {
+  /** The step this caption belongs to. Its part is called `cap-<step>`. */
+  step: string;
+  text: string;
+  /** A line of maths under the text. */
+  formula?: string;
+}
+
+/**
+ * The captions of a slide, one part per step. Classes follow the slide prefix: `<prefix>-captions`
+ * (the box), `<prefix>-caption` (one caption), `<prefix>-text` and `<prefix>-formula`.
+ */
+export function captions(
+  part: PartsApi<string>["part"],
+  prefix: string,
+  items: readonly Caption[],
+): HTMLDivElement {
+  const box = el("div", `pq-captions ${prefix}-captions`);
+  for (const item of items) {
+    const caption = el("div", `${prefix}-caption`);
+    caption.append(el("p", `${prefix}-text`, item.text));
+    if (item.formula)
+      caption.append(formula(item.formula, `${prefix}-formula`));
+    box.append(part(`cap-${item.step}`, caption));
+  }
+  return box;
 }
 
 /** A framed box. `public` is green with a solid edge, `secret` is red with a double edge. */

@@ -82,17 +82,9 @@
 }
 
 .pq-combine-captions {
-  position: relative;
   width: 100%;
   min-height: 130px;
   text-align: center;
-}
-
-.pq-combine-captions .pq-part {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
 }
 
 .pq-root .pq-combine-text {

@@ -10,7 +10,14 @@ import {
 } from "../../math/lwe";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
-import { box, equationRow, partsSlide, slot } from "../pq-parts";
+import {
+  box,
+  captions,
+  equationRow,
+  partsSlide,
+  publicFrame,
+  slot,
+} from "../pq-parts";
 import { createRing, type RingState } from "../pq-ring";
 import "./slide.css";
 
@@ -70,11 +77,8 @@ export const pqDecodeSlide = partsSlide<StepId, Slot>({
     ringBox.append(ring.el);
 
     const received = el("div", "pq-decode-received");
-    const frame = el("div", "pq-decode-frame");
-    frame.dataset.kind = "public";
-    frame.append(el("span", "pq-tag", slot(show, "tagPublic")));
     received.append(
-      frame,
+      publicFrame(slot(show, "tagPublic")),
       part("eq", equationRow(SENT.cx, SENT.cy, SENT.rhs).row),
       part("eqAlt", equationRow(ALT.cx, ALT.cy, ALT.rhs).row),
     );
@@ -113,21 +117,16 @@ export const pqDecodeSlide = partsSlide<StepId, Slot>({
       ),
     );
 
-    const captions = el("div", "pq-decode-captions");
-    const caps: [StepId, Slot][] = [
-      ["receive", "capReceive"],
-      ["insert", "capInsert"],
-      ["diff", "capDiff"],
-      ["ring", "capRing"],
-      ["other", "capOther"],
-    ];
-    for (const [id, key] of caps)
-      captions.append(
-        part(`cap-${id}`, el("p", "pq-decode-text", slot(show, key))),
-      );
+    const caps = captions(part, "pq-decode", [
+      { step: "receive", text: slot(show, "capReceive") },
+      { step: "insert", text: slot(show, "capInsert") },
+      { step: "diff", text: slot(show, "capDiff") },
+      { step: "ring", text: slot(show, "capRing") },
+      { step: "other", text: slot(show, "capOther") },
+    ]);
 
     const left = el("div", "pq-decode-left");
-    left.append(received, secret, calc, captions);
+    left.append(received, secret, calc, caps);
     const row = el("div", "pq-decode-row");
     row.append(left, ringBox);
 

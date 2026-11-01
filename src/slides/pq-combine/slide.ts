@@ -1,7 +1,13 @@
 import { errorOf, FIRST_ROUND, Q, ROWS, reduce, sumRaw } from "../../math/lwe";
 import { el } from "../dom";
-import { formula } from "../formula-markup";
-import { equationRow, num, partsSlide, signed, slot } from "../pq-parts";
+import {
+  captions,
+  equationRow,
+  num,
+  partsSlide,
+  signed,
+  slot,
+} from "../pq-parts";
 import "./slide.css";
 
 export const stepIds = ["rows", "pick", "sum", "reduce", "error"] as const;
@@ -69,27 +75,26 @@ export const pqCombineSlide = partsSlide<StepId, Slot>({
     const sumRow = part("sum", sum.row);
     sumRow.classList.add("pq-combine-sum");
 
-    const captions = el("div", "pq-combine-captions");
-    const cap = (id: StepId, key: Slot, formulaText?: string) => {
-      const c = el("div", "pq-combine-caption");
-      c.append(el("p", "pq-combine-text", slot(show, key)));
-      if (formulaText) c.append(formula(formulaText, "pq-combine-formula"));
-      captions.append(part(`cap-${id}`, c));
-    };
-    cap("rows", "capRows");
-    cap("pick", "capPick");
-    cap("sum", "capSum");
-    cap(
-      "reduce",
-      "capReduce",
-      `${RAW.cy} mod ${Q} = ${RED.cy},  ${RAW.rhs} mod ${Q} = ${RED.rhs}`,
-    );
-    cap("error", "capError", `${ERRORS.join(" + ")} = ${errorOf(PICK)}`);
+    const caps = captions(part, "pq-combine", [
+      { step: "rows", text: slot(show, "capRows") },
+      { step: "pick", text: slot(show, "capPick") },
+      { step: "sum", text: slot(show, "capSum") },
+      {
+        step: "reduce",
+        text: slot(show, "capReduce"),
+        formula: `${RAW.cy} mod ${Q} = ${RED.cy},  ${RAW.rhs} mod ${Q} = ${RED.rhs}`,
+      },
+      {
+        step: "error",
+        text: slot(show, "capError"),
+        formula: `${ERRORS.join(" + ")} = ${errorOf(PICK)}`,
+      },
+    ]);
 
     const block = el("div", "pq-combine-block");
     block.append(list, rule, sumRow);
     const wrap = el("div", "pq-combine-wrap");
-    wrap.append(block, captions);
+    wrap.append(block, caps);
     return {
       nodes: [wrap],
       onStep(id) {

@@ -17,20 +17,6 @@
   height: 96px;
 }
 
-.pq-decode-frame {
-  position: absolute;
-  inset: 0;
-  border: 3px solid var(--field-public-edge);
-  border-radius: 10px;
-  background: var(--field-public-bg);
-}
-
-.pq-decode-frame .pq-tag {
-  position: absolute;
-  top: -0.9em;
-  left: 0.7em;
-}
-
 .pq-decode-received .pq-eq {
   position: absolute;
   inset: 0;
@@ -72,15 +58,7 @@
 }
 
 .pq-decode-captions {
-  position: relative;
   min-height: 110px;
-}
-
-.pq-decode-captions .pq-part {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
 }
 
 .pq-root .pq-decode-text {

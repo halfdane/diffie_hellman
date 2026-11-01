@@ -44,17 +44,9 @@
 }
 
 .pq-add-notes {
-  position: relative;
   min-height: 130px;
   width: 100%;
   text-align: center;
-}
-
-.pq-add-notes .pq-part {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
 }
 
 .pq-root .pq-add-note {

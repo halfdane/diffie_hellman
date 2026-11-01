@@ -1,4 +1,4 @@
-/* Shared blocks of the post-quantum part (slides pq-*). Shared classes start with `pq-`: part, root, eq, num, sym, box, tag, chip, ring. */
+/* Shared blocks of the post-quantum part (slides pq-*). Shared classes start with `pq-`: part, root, eq, num, sym, box, frame, captions, tag, chip, ring. */
 .pq-root {
   display: flex;
   flex-direction: column;
@@ -89,6 +89,27 @@
 
 .pq-box[data-kind="secret"] > .pq-tag {
   border: 2px double var(--field-secret-edge);
+}
+
+/* The green frame of public things, laid over its parent. `--pq-frame-inset` moves its edge inwards. */
+.pq-frame {
+  position: absolute;
+  inset: var(--pq-frame-inset, 0);
+  border: 3px solid var(--field-public-edge);
+  border-radius: 10px;
+  background: var(--field-public-bg);
+}
+
+/* Captions of a slide: all in one place, one visible per step. The slide sets the height. */
+.pq-captions {
+  position: relative;
+}
+
+.pq-captions > .pq-part {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
 }
 
 /* A small number next to an equation, for example the error. Dashed, muted, small. */

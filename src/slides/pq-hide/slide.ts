@@ -1,7 +1,15 @@
 import { combine, FIRST_ROUND, HALF, hide, Q, ROWS } from "../../math/lwe";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
-import { box, equationRow, num, partsSlide, slot } from "../pq-parts";
+import {
+  box,
+  captions,
+  equationRow,
+  num,
+  partsSlide,
+  publicFrame,
+  slot,
+} from "../pq-parts";
 import "./slide.css";
 
 export const stepIds = ["sum", "bit", "shift", "both", "send"] as const;
@@ -48,9 +56,10 @@ export const pqHideSlide = partsSlide<StepId, Slot>({
     const eq = part("eq", main.row);
     eq.classList.add("pq-hide-main");
 
-    const frame = part("frame", el("div", "pq-hide-frame"));
-    frame.dataset.kind = "public";
-    frame.append(el("span", "pq-tag", slot(show, "tagPublic")));
+    const frame = part(
+      "frame",
+      publicFrame(slot(show, "tagPublic"), "pq-hide-frame"),
+    );
 
     const both = part("both", el("div", "pq-hide-both"));
     for (const b of [0, 1] as const) {
@@ -84,19 +93,14 @@ export const pqHideSlide = partsSlide<StepId, Slot>({
     const aside = el("div", "pq-hide-aside");
     aside.append(bit, shift, wire);
 
-    const captions = el("div", "pq-hide-captions");
-    const caps: [StepId, Slot][] = [
-      ["sum", "capSum"],
-      ["bit", "capBit"],
-      ["shift", "capShift"],
-      ["both", "capBoth"],
-      ["send", "capSend"],
-    ];
-    for (const [id, key] of caps)
-      captions.append(
-        part(`cap-${id}`, el("p", "pq-hide-text", slot(show, key))),
-      );
+    const caps = captions(part, "pq-hide", [
+      { step: "sum", text: slot(show, "capSum") },
+      { step: "bit", text: slot(show, "capBit") },
+      { step: "shift", text: slot(show, "capShift") },
+      { step: "both", text: slot(show, "capBoth") },
+      { step: "send", text: slot(show, "capSend") },
+    ]);
 
-    return { nodes: [stage, aside, captions] };
+    return { nodes: [stage, aside, caps] };
   },
 });
