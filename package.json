@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
   "description": "Workshop deck: a friendly introduction to key exchange",
   "scripts": {
     "dev": "vite",
@@ -12,7 +15,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@types/node": "^26.6.5",
+    "@types/node": "^24.0.0",
     "happy-dom": "^21.0.4",
     "typescript": "^7.0.2",
     "vite": "^8.3.5",

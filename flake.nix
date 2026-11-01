@@ -15,16 +15,13 @@
     flake-utils.lib.eachDefaultSystem (
       system:
       let
-        pkgs = import nixpkgs {
-          inherit system;
-          config.allowUnfree = true;
-        };
+        pkgs = import nixpkgs { inherit system; };
       in
       {
         devShells.default = pkgs.mkShell {
           packages = [
             pkgs.go-task
-            pkgs.nodejs_22
+            pkgs.nodejs_24
             pkgs.pnpm
             pkgs.biome
             pkgs.typescript-language-server
@@ -32,6 +29,8 @@
 
           shellHook = ''
             echo "diffie_hellman environment"
+            echo "  task dev     # dev server"
+            echo "  task build   # static build into dist/"
             echo "  task check   # fast quality checks"
             echo "  task test    # full tests (includes check)"
           '';
