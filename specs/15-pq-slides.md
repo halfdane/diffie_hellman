@@ -102,6 +102,6 @@ Colours and shapes:
 
 - `tests/lwe.test.ts`: the model, all numbers that the texts quote, candidates, stripes, typed numbers.
 - `tests/pq-slides.test.ts`: structure of the pq block, the ring, the candidate counter, the key table, the decoder.
-- The generic invariants of `tests/deck.test.ts` cover every pq slide: render of every step, same DOM after any history, class prefixes, no raw markup, no dashes.
+- The generic invariants of `tests/slide-invariants.test.ts` cover every pq slide: render of every step, same DOM after any history, class prefixes, no raw markup, no dashes.
 - `tests/tokens.test.ts`: contrast of `--pq-1` and `--pq-2` in both themes.
 - Layout and animation were checked by hand in headless Chromium, light theme only.

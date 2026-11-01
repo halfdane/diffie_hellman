@@ -78,7 +78,7 @@ DOM:
 ## Tests
 
 - `tests/note-stream.test.ts`: the pure functions, and the DOM state of the stream (current marked, fading, elements kept between steps, placeholder only while an empty step is current).
-- `tests/notes.test.ts` and `tests/deck.test.ts` read the current step from `.note-current`.
+- `tests/notes.test.ts` and `tests/deck-notes.test.ts` read the current step from `.note-current`.
 - Scrolling and the look are tested by hand in the browser. No test asserts on scroll position or timing.
 
 ## Manual check
