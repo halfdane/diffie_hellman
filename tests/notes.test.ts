@@ -2,6 +2,7 @@
 // Notes modes and the notes window. Texts are not pinned: they are read from the slide data.
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { renderText } from "../src/content/render";
+import { de } from "../src/deck/de";
 import { Deck } from "../src/deck/deck";
 import { mountNotesView } from "../src/deck/notes-view";
 import { stepCountOf } from "../src/deck/types";
@@ -39,7 +40,7 @@ function startDeck(search = "") {
   document.body.innerHTML = '<div id="app"></div><div id="notes"></div>';
   audience = document.getElementById("app") as HTMLElement;
   notesRoot = document.getElementById("notes") as HTMLElement;
-  deck = new Deck(audience, slides, {
+  deck = new Deck(audience, slides, de, {
     channel: a,
     openNotes: () => {
       if (blockPopup) return null;
@@ -51,7 +52,14 @@ function startDeck(search = "") {
       };
       opened.push(w);
       // the real notes window would load the page with ?view=notes; here it is mounted directly
-      disposeView = mountNotesView(notesRoot, slides, b, () => 0, notesRoot);
+      disposeView = mountNotesView(
+        notesRoot,
+        slides,
+        b,
+        de,
+        () => 0,
+        notesRoot,
+      );
       return w as unknown as Window;
     },
   });
@@ -101,7 +109,10 @@ describe("notes in the audience window", () => {
     startDeck();
     deck.stop();
     history.replaceState(null, "", `/#${multi.slide + 1}.${multi.step}`);
-    deck = new Deck(audience, slides, { channel: null, openNotes: () => null });
+    deck = new Deck(audience, slides, de, {
+      channel: null,
+      openNotes: () => null,
+    });
     deck.start();
     keyOn(document, "n");
     const speak = slides[multi.slide]?.steps[multi.step]?.speak ?? "";

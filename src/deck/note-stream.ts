@@ -8,8 +8,6 @@ export const RADIUS = 3;
 /** Opacity by distance from the current step. The last value serves every larger distance. */
 const OPACITY = [1, 0.85, 0.6, 0.4] as const;
 
-const WORDS = { noText: "(kein Text)" } as const;
-
 export interface FlatStep {
   /** Index into the slide list. */
   slide: number;
@@ -81,6 +79,7 @@ const prefersReducedMotion = (): boolean =>
  */
 export function createNoteStream(
   flat: readonly FlatStep[],
+  noText: string,
   radius: number = RADIUS,
 ): NoteStream {
   const element = document.createElement("div");
@@ -92,7 +91,7 @@ export function createNoteStream(
     if (step.speak.trim() === "") {
       const p = document.createElement("p");
       p.className = "deck-note-empty";
-      p.textContent = WORDS.noText;
+      p.textContent = noText;
       item.append(p);
     } else {
       item.append(...renderText(step.speak, "deck-note-speak"));

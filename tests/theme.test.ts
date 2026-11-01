@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it } from "vitest";
 import type { DeckMessage } from "../src/deck/channel";
+import { de } from "../src/deck/de";
 import { Deck } from "../src/deck/deck";
 import { mountNotesView } from "../src/deck/notes-view";
 import {
@@ -25,7 +26,7 @@ afterEach(() => {
 function start(channel: ReturnType<typeof channelPair>[0] | null = null) {
   history.replaceState(null, "", "/#1.0");
   document.body.innerHTML = '<div id="app"></div>';
-  deck = new Deck(document.getElementById("app") as HTMLElement, slides, {
+  deck = new Deck(document.getElementById("app") as HTMLElement, slides, de, {
     channel,
     openNotes: () => null,
   });
@@ -105,7 +106,7 @@ describe("theme and the notes window", () => {
     const [a, b] = channelPair();
     const root = document.createElement("div");
     document.body.append(root);
-    const unmount = mountNotesView(root, slides, b, () => 0, root);
+    const unmount = mountNotesView(root, slides, b, de, () => 0, root);
     a.post({ type: "theme", theme: "dark" });
     expect(document.documentElement.dataset.theme).toBe("dark");
     a.post({ type: "theme", theme: "light" });

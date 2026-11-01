@@ -3,6 +3,7 @@
 // texts, step counts and slide order can change without touching this file.
 import { beforeEach, describe, expect, it } from "vitest";
 import { renderText } from "../src/content/render";
+import { de } from "../src/deck/de";
 import { Deck } from "../src/deck/deck";
 import {
   NOTES_SHARE,
@@ -27,7 +28,7 @@ function mountDeck(defs = slides): HTMLElement {
   document.body.innerHTML = '<div id="app"></div>';
   const r = document.getElementById("app") as HTMLElement;
   // No notes window in these tests: the popup counts as blocked. See tests/notes.test.ts.
-  live = new Deck(r, defs, { channel: null, openNotes: () => null });
+  live = new Deck(r, defs, de, { channel: null, openNotes: () => null });
   live.start();
   return r;
 }

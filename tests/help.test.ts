@@ -1,13 +1,8 @@
 // @vitest-environment happy-dom
 // The help: button, dialog, key and the lists it is built from.
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { de } from "../src/deck/de";
 import { Deck } from "../src/deck/deck";
-import {
-  ACTION_TEXT,
-  FEATURE_TEXT,
-  KEY_LABELS,
-  PARAM_TEXT,
-} from "../src/deck/help";
 import { ACTIONS, FORWARDED, keysFor } from "../src/deck/keys";
 import { mountNotesView } from "../src/deck/notes-view";
 import { URL_PARAMS } from "../src/deck/options";
@@ -24,7 +19,7 @@ beforeEach(() => {
   history.replaceState(null, "", "/#1.0");
   document.body.innerHTML = '<div id="app"></div>';
   root = document.getElementById("app") as HTMLElement;
-  deck = new Deck(root, slides, { channel: null, openNotes: () => null });
+  deck = new Deck(root, slides, de, { channel: null, openNotes: () => null });
   deck.start();
 });
 
@@ -88,7 +83,7 @@ describe("what the help lists", () => {
   it("gives every key of the key map a label", () => {
     for (const action of ACTIONS)
       for (const key of keysFor(action))
-        expect(KEY_LABELS[key], `label of ${key}`).toBeTruthy();
+        expect(de.help.keyLabels[key], `label of ${key}`).toBeTruthy();
   });
 
   it("describes every action and lists its keys", () => {
@@ -96,9 +91,9 @@ describe("what the help lists", () => {
     const text = panel().textContent ?? "";
     for (const action of ACTIONS) {
       expect(keysFor(action).length, action).toBeGreaterThan(0);
-      expect(text).toContain(ACTION_TEXT[action]);
+      expect(text).toContain(de.help.actions[action]);
       for (const key of keysFor(action))
-        expect(text).toContain(KEY_LABELS[key] ?? "@@@");
+        expect(text).toContain(de.help.keyLabels[key] ?? "@@@");
     }
   });
 
@@ -106,14 +101,14 @@ describe("what the help lists", () => {
     keyOn(document, "?");
     const text = panel().textContent ?? "";
     for (const name of URL_PARAMS) {
-      expect(PARAM_TEXT[name].example).toContain(`?${name}=`);
-      expect(text).toContain(PARAM_TEXT[name].example);
+      expect(de.help.params[name].example).toContain(`?${name}=`);
+      expect(text).toContain(de.help.params[name].example);
     }
   });
 
   it("lists the features", () => {
     keyOn(document, "?");
-    for (const f of FEATURE_TEXT) expect(panel().textContent).toContain(f);
+    for (const f of de.help.features) expect(panel().textContent).toContain(f);
   });
 
   it("keeps the help out of the keys the notes window passes on", () => {
@@ -131,9 +126,9 @@ describe("help in the notes window", () => {
     document.body.innerHTML = '<div id="app"></div><div id="notes"></div>';
     root = document.getElementById("app") as HTMLElement;
     notesRoot = document.getElementById("notes") as HTMLElement;
-    deck = new Deck(root, slides, { channel: a, openNotes: () => null });
+    deck = new Deck(root, slides, de, { channel: a, openNotes: () => null });
     deck.start();
-    dispose = mountNotesView(notesRoot, slides, b, () => 0, notesRoot);
+    dispose = mountNotesView(notesRoot, slides, b, de, () => 0, notesRoot);
   });
 
   afterEach(() => dispose());

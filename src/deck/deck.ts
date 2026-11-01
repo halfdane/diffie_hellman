@@ -11,9 +11,10 @@ import {
 } from "./navigation";
 import { type FlatStep, flattenSteps } from "./note-stream";
 import { type NotesMode, notesStep } from "./notes-mode";
-import { BLOCKED_TEXT, createNotesPanel, type NotesPanel } from "./notes-panel";
+import { createNotesPanel, type NotesPanel } from "./notes-panel";
 import { type Overview, openOverview } from "./overview";
 import { applyFit } from "./stage";
+import type { DeckText } from "./text";
 import { type Theme, toggleTheme } from "./theme";
 import { type Slide, type SlideDef, stepCountOf } from "./types";
 
@@ -23,17 +24,6 @@ export interface DeckOptions {
   /** Opens the notes window. Must run inside the key handler, so the browser allows it. */
   openNotes?: () => Window | null;
 }
-
-/** Words of the deck itself. Kept here because they belong to the deck, not to a slide. */
-const WORDS = {
-  theme: { light: "Helles Design", dark: "Dunkles Design" },
-  mode: {
-    read: "Lesetext unter der Folie",
-    off: "Notizen aus",
-    below: "Notizen unter der Folie",
-    window: "Notizen im eigenen Fenster",
-  },
-} as const;
 
 function notesUrl(): string {
   const url = new URL(location.href);
@@ -72,6 +62,7 @@ export class Deck {
   constructor(
     private readonly root: HTMLElement,
     private readonly defs: readonly SlideDef[],
+    private readonly words: DeckText,
     options: DeckOptions = {},
   ) {
     this.channel =
@@ -88,12 +79,13 @@ export class Deck {
     this.live.className = "deck-live";
     this.live.setAttribute("aria-live", "polite");
     this.root.replaceChildren(this.stage, this.live);
-    this.help = mountHelp(this.root);
+    this.help = mountHelp(this.root, this.words.help);
     this.panel = createNotesPanel(
       this.root,
       this.defs,
       this.flat,
       this.counts,
+      this.words,
       () => this.onResize(),
     );
   }
@@ -254,7 +246,7 @@ export class Deck {
   /** t: light <-> dark, starting from the system setting. The notes window follows. */
   private switchTheme(): void {
     this.theme = toggleTheme();
-    this.live.textContent = WORDS.theme[this.theme];
+    this.live.textContent = this.words.theme[this.theme];
     this.channel?.post({ type: "theme", theme: this.theme });
   }
 
@@ -290,7 +282,9 @@ export class Deck {
     if (mode !== "below") this.notesBlocked = false;
     this.notesMode = mode;
     this.live.textContent =
-      this.notesBlocked && mode === "below" ? BLOCKED_TEXT : WORDS.mode[mode];
+      this.notesBlocked && mode === "below"
+        ? this.words.blocked
+        : this.words.notesMode[mode];
     this.renderNotes();
     this.onResize();
   }
@@ -307,10 +301,16 @@ export class Deck {
   }
 
   private openOverview(): void {
-    this.overview = openOverview(this.root, this.stage, this.defs, (i) => {
-      this.closeOverview();
-      this.show(jump(i, this.counts), "auto");
-    });
+    this.overview = openOverview(
+      this.root,
+      this.stage,
+      this.defs,
+      (i) => {
+        this.closeOverview();
+        this.show(jump(i, this.counts), "auto");
+      },
+      this.words.overviewLabel,
+    );
   }
 
   private closeOverview(): void {

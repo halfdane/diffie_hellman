@@ -6,6 +6,7 @@ import {
   flatIndex,
   type NoteStream,
 } from "./note-stream";
+import type { DeckText } from "./text";
 import type { SlideDef } from "./types";
 
 /** Share of the window height the panel takes. The stage fits into the rest. */
@@ -15,16 +16,6 @@ export const NOTES_SHARE_MIN = 0.15;
 export const NOTES_SHARE_MAX = 0.6;
 /** Share per arrow key press on the drag handle. */
 const NOTES_SHARE_KEY_STEP = 0.02;
-
-export const BLOCKED_TEXT =
-  "Das Notizfenster wurde vom Browser blockiert. Bitte Popups für diese Seite erlauben und n erneut drücken.";
-
-const WORDS = {
-  notesLabel: "Notizen",
-  readLabel: "Text zum Nachlesen",
-  resizeLabel: "Höhe des Textfelds ändern",
-  noText: "(kein Text)",
-} as const;
 
 /** `read`: the text for self-learners. `stream`: the narration with `cue` and `aside`. */
 export type PanelKind = "read" | "stream";
@@ -50,6 +41,7 @@ export function createNotesPanel(
   defs: readonly SlideDef[],
   flat: readonly FlatStep[],
   counts: readonly number[],
+  words: DeckText,
   onLayout: () => void,
 ): NotesPanel {
   let panel: HTMLElement | null = null;
@@ -71,7 +63,7 @@ export function createNotesPanel(
     handle.tabIndex = 0;
     handle.setAttribute("role", "separator");
     handle.setAttribute("aria-orientation", "horizontal");
-    handle.setAttribute("aria-label", WORDS.resizeLabel);
+    handle.setAttribute("aria-label", words.notesPanel.resizeLabel);
     let dragging = false;
     handle.addEventListener("pointerdown", (e) => {
       dragging = true;
@@ -123,7 +115,7 @@ export function createNotesPanel(
 
   function renderRead(pos: Position): void {
     if (!panel) {
-      panel = create("read", WORDS.readLabel);
+      panel = create("read", words.notesPanel.readLabel);
       root.append(panel);
       onLayout();
     }
@@ -135,7 +127,7 @@ export function createNotesPanel(
     else {
       const empty = document.createElement("p");
       empty.className = "deck-note-empty";
-      empty.textContent = WORDS.noText;
+      empty.textContent = words.noText;
       body.append(empty);
     }
     panel.replaceChildren(...(grip ? [grip] : []), body);
@@ -143,10 +135,10 @@ export function createNotesPanel(
 
   function renderStream(pos: Position, blocked: boolean): void {
     if (!panel || !extras || !stream) {
-      panel = create("stream", WORDS.notesLabel);
+      panel = create("stream", words.notesPanel.notesLabel);
       extras = document.createElement("div");
       extras.className = "deck-note-extras";
-      stream = createNoteStream(flat);
+      stream = createNoteStream(flat, words.noText);
       panel.append(extras, stream.element);
       root.append(panel);
       onLayout();
@@ -156,7 +148,7 @@ export function createNotesPanel(
     if (blocked) {
       const p = document.createElement("p");
       p.className = "deck-note-blocked";
-      p.textContent = BLOCKED_TEXT;
+      p.textContent = words.blocked;
       parts.push(p);
     }
     parts.push(

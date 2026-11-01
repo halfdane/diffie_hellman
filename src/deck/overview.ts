@@ -1,8 +1,6 @@
 import { STAGE } from "./stage";
 import { type Slide, type SlideDef, stepCountOf } from "./types";
 
-const OVERVIEW_LABEL = "Übersicht";
-
 export interface Overview {
   /** Scales the thumbnails to the width of their cell. Call after a resize. */
   scaleThumbs(): void;
@@ -19,11 +17,12 @@ export function openOverview(
   stage: HTMLElement,
   defs: readonly SlideDef[],
   onPick: (slide: number) => void,
+  label: string,
 ): Overview {
   const overlay = document.createElement("div");
   overlay.className = "deck-overview";
   overlay.setAttribute("role", "dialog");
-  overlay.setAttribute("aria-label", OVERVIEW_LABEL);
+  overlay.setAttribute("aria-label", label);
   const thumbs: Slide[] = [];
 
   defs.forEach((def, i) => {

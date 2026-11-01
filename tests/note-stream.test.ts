@@ -80,7 +80,7 @@ describe("createNoteStream", () => {
   const steps = flat("a", "b", "", "d", "e", "f", "g", "h", "i", "j");
 
   it("marks the current step and fades the others with distance", () => {
-    const stream = createNoteStream(steps);
+    const stream = createNoteStream(steps, "(none)");
     stream.update(4);
     const items = [...stream.element.children] as HTMLElement[];
     expect(items.filter((i) => i.classList.contains("note-current"))).toEqual([
@@ -95,7 +95,7 @@ describe("createNoteStream", () => {
   });
 
   it("keeps the elements when the step changes, so the scroll can glide", () => {
-    const stream = createNoteStream(steps);
+    const stream = createNoteStream(steps, "(none)");
     stream.update(3);
     const before = [...stream.element.children];
     stream.update(4);
@@ -103,7 +103,7 @@ describe("createNoteStream", () => {
   });
 
   it("shows a placeholder only while an empty step is current", () => {
-    const stream = createNoteStream(steps);
+    const stream = createNoteStream(steps, "(none)");
     const empty = stream.element.children[2] as HTMLElement;
     stream.update(0);
     expect(empty.hidden).toBe(true);
@@ -114,7 +114,7 @@ describe("createNoteStream", () => {
   });
 
   it("renders the text of a step as paragraphs", () => {
-    const stream = createNoteStream(flat("eins\n\nzwei"));
+    const stream = createNoteStream(flat("eins\n\nzwei"), "(none)");
     stream.update(0);
     expect(stream.element.querySelectorAll("p.deck-note-speak").length).toBe(2);
   });
@@ -131,6 +131,7 @@ describe("createNoteStream", () => {
     it("puts one line before the first step of every slide but the first", () => {
       const stream = createNoteStream(
         onSlides([0, "a"], [0, "b"], [1, "c"], [2, "d"], [2, "e"]),
+        "(none)",
       );
       const kinds = [...stream.element.children].map((c) =>
         c.classList.contains("deck-note-stream-divider") ? "line" : "step",
@@ -147,13 +148,17 @@ describe("createNoteStream", () => {
     });
 
     it("keeps the line when the first step of the slide has no text", () => {
-      const stream = createNoteStream(onSlides([0, "a"], [1, ""], [1, "c"]));
+      const stream = createNoteStream(
+        onSlides([0, "a"], [1, ""], [1, "c"]),
+        "(none)",
+      );
       expect(lines(stream).length).toBe(1);
     });
 
     it("fades the line with the distance of the nearer step", () => {
       const stream = createNoteStream(
         onSlides([0, "a"], [0, "b"], [0, "c"], [0, "d"], [0, "e"], [1, "f"]),
+        "(none)",
         2,
       );
       const [line] = lines(stream);

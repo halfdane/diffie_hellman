@@ -1,68 +1,7 @@
 import { el } from "../dom";
-import { ACTIONS, type Action, keysFor } from "./keys";
-import { URL_PARAMS, type UrlParam } from "./options";
-
-/** Words of the help. Kept here because they belong to the deck, not to a slide. */
-const WORDS = {
-  title: "Hilfe",
-  open: "Hilfe anzeigen",
-  close: "Schließen",
-  keys: "Tasten",
-  urlParams: "Parameter in der Adresse",
-  features: "Weitere Funktionen",
-} as const;
-
-export const KEY_LABELS: Record<string, string> = {
-  ArrowRight: "Pfeil rechts",
-  ArrowDown: "Pfeil runter",
-  " ": "Leertaste",
-  PageDown: "Bild runter",
-  ArrowLeft: "Pfeil links",
-  ArrowUp: "Pfeil hoch",
-  PageUp: "Bild hoch",
-  Home: "Pos1",
-  End: "Ende",
-  m: "m",
-  n: "n",
-  t: "t",
-  "?": "?",
-  Escape: "Esc",
-};
-
-export const ACTION_TEXT: Record<Action, string> = {
-  next: "Nächster Schritt",
-  prev: "Vorheriger Schritt",
-  first: "Erste Folie",
-  last: "Letzte Folie",
-  overview: "Übersicht aller Folien ein und aus",
-  notes:
-    "Wechselt zwischen Lesetext unter der Folie, Notizfenster und keinem Text",
-  theme: "Wechselt zwischen hellem und dunklem Design",
-  help: "Diese Hilfe ein und aus",
-  close: "Schließt die Hilfe oder die Übersicht",
-};
-
-export const PARAM_TEXT: Record<UrlParam, { example: string; text: string }> = {
-  shop: {
-    example: "?shop=otto.de",
-    text: "Name des Ladens auf Folie 2 und in den Texten (Standard: ebay)",
-  },
-  lang: {
-    example: "?lang=de",
-    text: "Sprache der Folien (bisher gibt es nur de)",
-  },
-  notes: {
-    example: "?notes=below",
-    text: "Startet mit den Notizen unter der Folie statt mit dem Lesetext",
-  },
-};
-
-export const FEATURE_TEXT: readonly string[] = [
-  "Die Adresse enthält die Position: #7.3 ist Folie 7, Schritt 3. Neu laden bleibt an der Stelle.",
-  "Unter der Folie steht der Lesetext. Der Griff am oberen Rand des Textfelds ändert die Höhe, ein Doppelklick setzt sie zurück.",
-  "Das Notizfenster zeigt die Notizen zum Vortrag mit Zeitmesser. Alle Tasten wirken auch dort und steuern die Folien im Hauptfenster. Nur die Hilfe bleibt im Notizfenster.",
-  "Blockiert der Browser das Notizfenster, erscheinen die Notizen unter der Folie.",
-];
+import { ACTIONS, keysFor } from "./keys";
+import { URL_PARAMS } from "./options";
+import type { DeckText } from "./text";
 
 function section(heading: string, body: HTMLElement): HTMLElement {
   const box = el("section", "deck-help-section");
@@ -96,12 +35,12 @@ let instances = 0;
  * parameters and a few more features. Both are added to `root`. The panel is a dialog like the
  * overview, built from the key map and the option names, so it cannot fall behind them.
  */
-export function mountHelp(root: HTMLElement): Help {
+export function mountHelp(root: HTMLElement, words: DeckText["help"]): Help {
   const id = `deck-help-${++instances}`;
 
   const button = el("button", "deck-help-button", "?");
   button.type = "button";
-  button.setAttribute("aria-label", WORDS.open);
+  button.setAttribute("aria-label", words.open);
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-controls", id);
 
@@ -109,30 +48,30 @@ export function mountHelp(root: HTMLElement): Help {
   panel.id = id;
   panel.hidden = true;
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", WORDS.title);
+  panel.setAttribute("aria-label", words.title);
 
   const card = el("div", "deck-help-card");
-  const closeButton = el("button", "deck-help-close", WORDS.close);
+  const closeButton = el("button", "deck-help-close", words.close);
   closeButton.type = "button";
   const head = el("header", "deck-help-head");
-  head.append(el("h2", "", WORDS.title), closeButton);
+  head.append(el("h2", "", words.title), closeButton);
 
   const keyRows: [string[], string][] = ACTIONS.map((action) => [
-    keysFor(action).map((key) => KEY_LABELS[key] ?? key),
-    ACTION_TEXT[action],
+    keysFor(action).map((key) => words.keyLabels[key] ?? key),
+    words.actions[action],
   ]);
   const paramRows: [string[], string][] = URL_PARAMS.map((name) => [
-    [PARAM_TEXT[name].example],
-    PARAM_TEXT[name].text,
+    [words.params[name].example],
+    words.params[name].text,
   ]);
   const features = el("ul", "deck-help-features");
-  for (const text of FEATURE_TEXT) features.append(el("li", "", text));
+  for (const text of words.features) features.append(el("li", "", text));
 
   card.append(
     head,
-    section(WORDS.keys, definitions(keyRows)),
-    section(WORDS.urlParams, definitions(paramRows)),
-    section(WORDS.features, features),
+    section(words.keysHeading, definitions(keyRows)),
+    section(words.urlParamsHeading, definitions(paramRows)),
+    section(words.featuresHeading, features),
   );
   panel.append(card);
   root.append(button, panel);

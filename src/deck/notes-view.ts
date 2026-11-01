@@ -5,15 +5,9 @@ import { mountHelp } from "./help";
 import { actionForKey, FORWARDED } from "./keys";
 import type { Position } from "./navigation";
 import { createNoteStream, flatIndex, flattenSteps } from "./note-stream";
+import type { DeckText } from "./text";
 import { setTheme } from "./theme";
 import { type SlideDef, stepCountOf } from "./types";
-
-const WORDS = {
-  slide: "Folie",
-  step: "Schritt",
-  restart: "Timer neu starten",
-  pageTitle: "Notizen",
-} as const;
 
 function formatElapsed(ms: number): string {
   const total = Math.max(0, Math.floor(ms / 1000));
@@ -29,18 +23,19 @@ export function mountNotesView(
   root: HTMLElement,
   defs: readonly SlideDef[],
   channel: Channel,
+  words: DeckText,
   now: () => number = () => performance.now(),
   keyTarget: EventTarget = document,
 ): () => void {
   const counts = defs.map(stepCountOf);
-  const stream = createNoteStream(flattenSteps(defs));
+  const stream = createNoteStream(flattenSteps(defs), words.noText);
   let pos: Position = { slide: 0, step: 0 };
   let start = now();
 
   const head = el("header", "deck-notes-head");
   const counter = el("span", "deck-notes-counter");
   const timer = el("span", "deck-notes-timer", formatElapsed(0));
-  const restart = el("button", "deck-notes-restart", WORDS.restart);
+  const restart = el("button", "deck-notes-restart", words.notesView.restart);
   restart.type = "button";
   restart.addEventListener("click", () => {
     start = now();
@@ -51,12 +46,12 @@ export function mountNotesView(
   const extras = el("section", "deck-note-extras");
   root.replaceChildren(head, extras, stream.element);
   // The help of this window only: its key is not passed on, so it never shows on the projector.
-  const help = mountHelp(root);
-  document.title = WORDS.pageTitle;
+  const help = mountHelp(root, words.help);
+  document.title = words.notesView.pageTitle;
 
   function render(): void {
     const def = defs[pos.slide];
-    counter.textContent = `${WORDS.slide} ${pos.slide + 1}/${defs.length}: ${def?.title ?? ""}, ${WORDS.step} ${pos.step + 1}/${counts[pos.slide] ?? 1}`;
+    counter.textContent = `${words.notesView.slide} ${pos.slide + 1}/${defs.length}: ${def?.title ?? ""}, ${words.notesView.step} ${pos.step + 1}/${counts[pos.slide] ?? 1}`;
     const s = def?.steps[pos.step];
     extras.replaceChildren(
       ...renderText(s?.cue ?? "", "deck-note-cue"),

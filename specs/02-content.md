@@ -79,6 +79,7 @@ const de: SlideText<StepId, Slot> = { title: "...", steps: { intro: {...}, "mod-
 
 - The active language comes from `?lang=` in the URL, default `de`. An unknown language falls back to `de`. `<html lang>` follows the language.
 - A missing text file for a language falls back to `de` for that slide.
+- The words of the deck shell (help, notes, overview, theme names) follow the same rule: `src/deck/<lang>.ts` has the type `DeckText`, and `deckText(lang)` in `src/deck/texts.ts` picks it.
 - A test checks that every language file has exactly the step ids of the slide.
 - Images that contain text are avoided so that they need no translation.
 

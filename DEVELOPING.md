@@ -46,6 +46,7 @@ They run in any current browser and need no server and no third-party host at ru
 - The slide order is the list in `src/slides/index.ts`.
 - To add a step, add its id to `stepIds` in `slide.ts`, handle it in `render`, and add its text in every language file. The compiler reports a missing text.
 - A blank line in a narration starts a new paragraph in the notes.
+- The words of the deck itself (help, notes, overview, theme names) are in `src/deck/de.ts`. The type `DeckText` in `src/deck/text.ts` lists every word. A new language needs one more file like `de.ts` and an entry in `src/deck/texts.ts`.
 - The calculator is in `src/calc/`, the maths in `src/math/`.
 - The post-quantum part is the block of `pq-*` slides before the closing slides. Its toy model is `src/math/lwe.ts`. Specs: `specs/14-pq-model.md`, `15-pq-slides.md`, `16-pq-activity.md`.
 - The specs in `specs/` describe the behaviour.
