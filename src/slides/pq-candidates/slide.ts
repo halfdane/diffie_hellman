@@ -1,6 +1,6 @@
 import { formatDigits } from "../../calc/format";
 import { MAX_ERROR, ROWS, survivors } from "../../math/lwe";
-import { easeInOut, progressAt, reducedMotion } from "../anim";
+import { easeInOut, reducedMotion, tween } from "../anim";
 import { el } from "../dom";
 import { canvasView } from "../pq-canvas";
 import { drawBackdrop, drawCells, FIELD_SIZE } from "../pq-grid";
@@ -118,11 +118,11 @@ export const pqCandidatesSlide = partsSlide<StepId, Slot>({
       });
     };
 
-    let frame = 0;
+    let stop = (): void => {};
     return {
       nodes: [row],
       onStep(id, previous) {
-        cancelAnimationFrame(frame);
+        stop();
         const k = USED[id];
         count.textContent = formatDigits(String((sets[k] as Cells).length));
         const before = previous === null ? null : USED[previous];
@@ -131,17 +131,12 @@ export const pqCandidatesSlide = partsSlide<StepId, Slot>({
           return;
         }
         const from = sets[before] as Cells;
-        const t0 = performance.now();
-        const tick = (now: number): void => {
-          const t = progressAt(now - t0, FADE_MS);
-          draw(k, t < 1 ? { from, t: easeInOut(t) } : null);
-          if (t < 1) frame = requestAnimationFrame(tick);
-        };
-        draw(k, { from, t: 0 });
-        frame = requestAnimationFrame(tick);
+        stop = tween(FADE_MS, (t) =>
+          draw(k, t < 1 ? { from, t: easeInOut(t) } : null),
+        );
       },
       dispose() {
-        cancelAnimationFrame(frame);
+        stop();
         view.dispose();
       },
     };

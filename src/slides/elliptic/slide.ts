@@ -1,4 +1,4 @@
-import { easeInOut, progressAt, reducedMotion } from "../anim";
+import { easeInOut, reducedMotion, tween } from "../anim";
 import type { SlideModule } from "../define";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
@@ -175,7 +175,7 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
     const curve: Curve = { ...fixed.curve };
     let dragged: number | null = null;
     let current = 0;
-    let frame = 0;
+    let stopGlide = (): void => {};
 
     const plot = el("div", "elliptic-plot");
     const root = svg("svg", "elliptic-svg", {
@@ -415,7 +415,7 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
           Math.max(Math.trunc(step) || 0, 0),
           stepIds.length - 1,
         );
-        cancelAnimationFrame(frame);
+        stopGlide();
         const s = stateAt(current);
 
         // Only the forward step into `move` glides: the curve morphs to the fixed curve
@@ -427,24 +427,19 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
         ) {
           const from = setting(stateAt(previous));
           const to = setting(s);
-          const t0 = performance.now();
           const at = (t: number) => ({
             c: { a: lerp(from.c.a, to.c.a, t), b: lerp(from.c.b, to.c.b, t) },
             u: lerp(from.u, to.u, t),
           });
-          const tick = (now: number): void => {
-            const t = progressAt(now - t0, GLIDE_MS);
-            paint(s, t < 1 ? at(easeInOut(t)) : undefined);
-            if (t < 1) frame = requestAnimationFrame(tick);
-          };
-          paint(s, at(0));
-          frame = requestAnimationFrame(tick);
+          stopGlide = tween(GLIDE_MS, (t) =>
+            paint(s, t < 1 ? at(easeInOut(t)) : undefined),
+          );
           return;
         }
         paint(s);
       },
       dispose() {
-        cancelAnimationFrame(frame);
+        stopGlide();
         host.replaceChildren();
       },
     };

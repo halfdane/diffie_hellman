@@ -1,14 +1,12 @@
 import { onThemeChange } from "../../deck/theme";
-import { reducedMotion } from "../anim";
+import { easeInOut, reducedMotion, tween } from "../anim";
 import { sharpCanvas, themeColor } from "../canvas";
 import type { SlideModule } from "../define";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
 import {
-  easeInOut,
   lerpState,
   type PlotState,
-  progressAt,
   project,
   samplePoints,
   valueAt,
@@ -141,7 +139,7 @@ export const exponentialSlide: SlideModule<StepId, Slot> = {
     }
 
     let shown: PlotState | null = null;
-    let frame = 0;
+    let stop = (): void => {};
 
     const labelFor = (step: number): string => {
       for (let s = step; s >= 0; s--) {
@@ -192,26 +190,18 @@ export const exponentialSlide: SlideModule<StepId, Slot> = {
         );
 
         // A move during an animation finishes it at once: `shown` always holds the last target.
-        cancelAnimationFrame(frame);
+        stop();
         const from = shown ?? target;
         shown = target;
         if (!ctx || reducedMotion() || from === target) {
           paint(target);
           return;
         }
-        const start = performance.now();
-        const tick = (now: number): void => {
-          const t = progressAt(
-            now - start,
-            DURATION_BY_STEP[id] ?? DURATION_MS,
-          );
-          paint(lerpState(from, target, easeInOut(t)));
-          if (t < 1) frame = requestAnimationFrame(tick);
-        };
-        frame = requestAnimationFrame(tick);
+        const ms = DURATION_BY_STEP[id] ?? DURATION_MS;
+        stop = tween(ms, (t) => paint(lerpState(from, target, easeInOut(t))));
       },
       dispose() {
-        cancelAnimationFrame(frame);
+        stop();
         sharp.dispose();
         stopTheme();
         shown = null;

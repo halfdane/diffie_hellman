@@ -1,5 +1,5 @@
 import { publicOf, STRIPE_ORDER, stripeValue } from "../../math/lwe";
-import { easeInOut, progressAt, reducedMotion } from "../anim";
+import { easeInOut, reducedMotion, tween } from "../anim";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
 import { type CanvasPaint, canvasView } from "../pq-canvas";
@@ -146,7 +146,7 @@ export const pqStripesSlide = partsSlide<StepId, Slot>({
       part("note", el("p", "pq-stripes-text", slot(show, "directionNote"))),
     );
 
-    let frame = 0;
+    let stop = (): void => {};
     const paint = (s: State, painted: number): void => {
       view.paint((p) => draw(p, s, painted));
     };
@@ -160,7 +160,7 @@ export const pqStripesSlide = partsSlide<StepId, Slot>({
         })(),
       ],
       onStep(id, previous) {
-        cancelAnimationFrame(frame);
+        stop();
         const target = STATES[id];
         const sweep =
           previous === "field" && id === "paint" && !reducedMotion();
@@ -168,17 +168,12 @@ export const pqStripesSlide = partsSlide<StepId, Slot>({
           paint(target, target.painted);
           return;
         }
-        const t0 = performance.now();
-        const tick = (now: number): void => {
-          const t = progressAt(now - t0, REVEAL_MS);
-          paint(target, easeInOut(t) * target.painted);
-          if (t < 1) frame = requestAnimationFrame(tick);
-        };
-        paint(target, 0);
-        frame = requestAnimationFrame(tick);
+        stop = tween(REVEAL_MS, (t) =>
+          paint(target, easeInOut(t) * target.painted),
+        );
       },
       dispose() {
-        cancelAnimationFrame(frame);
+        stop();
         view.dispose();
       },
     };
