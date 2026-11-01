@@ -59,7 +59,7 @@ export function sharpCanvas(
   onResize: (ratio: number) => void,
 ): SharpCanvas {
   let ratio = 1;
-  const fit = (): void => {
+  const refit = (): void => {
     const px = canvasPixels(
       cssSize,
       window.devicePixelRatio,
@@ -72,10 +72,10 @@ export function sharpCanvas(
     onResize(ratio);
   };
   ratio = canvas.width / logicalSize;
-  fit();
-  window.addEventListener(STAGE_SCALE_EVENT, fit);
+  refit();
+  window.addEventListener(STAGE_SCALE_EVENT, refit);
   return {
     ratio: () => ratio,
-    dispose: () => window.removeEventListener(STAGE_SCALE_EVENT, fit),
+    dispose: () => window.removeEventListener(STAGE_SCALE_EVENT, refit),
   };
 }

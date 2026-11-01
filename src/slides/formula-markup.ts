@@ -109,53 +109,55 @@ function parse(src: string): Node[] {
 }
 
 function toDom(nodes: Node[]): globalThis.Node[] {
-  return nodes.map((n) => {
-    switch (n.kind) {
-      case "text":
-        return document.createTextNode(n.value);
-      case "op":
-      case "set": {
-        const s = document.createElement("span");
-        s.className = n.kind === "op" ? "formula-op" : "formula-set";
-        s.textContent = n.value;
-        return s;
-      }
-      case "sup":
-      case "sub": {
-        const s = document.createElement(n.kind);
-        s.append(...toDom(n.children));
-        return s;
-      }
-      case "role": {
-        const s = document.createElement("span");
-        s.className = `formula-${n.role}`;
-        s.append(...toDom(n.children));
-        return s;
-      }
+  return nodes.map(nodeToDom);
+}
+
+function nodeToDom(n: Node): globalThis.Node {
+  switch (n.kind) {
+    case "text":
+      return document.createTextNode(n.value);
+    case "op":
+    case "set": {
+      const s = document.createElement("span");
+      s.className = n.kind === "op" ? "formula-op" : "formula-set";
+      s.textContent = n.value;
+      return s;
     }
-  });
+    case "sup":
+    case "sub": {
+      const s = document.createElement(n.kind);
+      s.append(...toDom(n.children));
+      return s;
+    }
+    case "role": {
+      const s = document.createElement("span");
+      s.className = `formula-${n.role}`;
+      s.append(...toDom(n.children));
+      return s;
+    }
+  }
 }
 
 function speak(nodes: Node[]): string {
-  return nodes
-    .map((n) => {
-      switch (n.kind) {
-        case "text":
-          return n.value
-            .replaceAll("\u00b7", ` ${SPOKEN.times} `)
-            .replaceAll("=", ` ${SPOKEN.equals} `);
-        case "op":
-        case "set":
-          return n.value;
-        case "sup":
-          return ` ${SPOKEN.pow} ${speak(n.children)}`;
-        case "sub":
-          return ` ${speak(n.children)}`;
-        case "role":
-          return speak(n.children);
-      }
-    })
-    .join("");
+  return nodes.map(speakNode).join("");
+}
+
+function speakNode(n: Node): string {
+  switch (n.kind) {
+    case "text":
+      return n.value
+        .replaceAll("\u00b7", ` ${SPOKEN.times} `)
+        .replaceAll("=", ` ${SPOKEN.equals} `);
+    case "op":
+    case "set":
+      return n.value;
+    case "sup":
+      return ` ${SPOKEN.pow} ${speak(n.children)}`;
+    case "sub":
+      return ` ${speak(n.children)}`;
+    case "role":
+      return speak(n.children);
+  }
 }
 
 /** The formula as DOM nodes. */

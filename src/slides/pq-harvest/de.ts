@@ -36,7 +36,7 @@ export const de: SlideText<StepId, Slot> = {
         Wann das so weit ist, weiß niemand.
       `,
     },
-    then: {
+    after: {
       speak: `
         - Dann wird der **alte** Mitschnitt lesbar
         - Deshalb muss der **Schlüsseltausch** früh ersetzt werden, nicht erst am Tag X

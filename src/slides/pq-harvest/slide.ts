@@ -2,7 +2,7 @@ import { el } from "../dom";
 import { partsSlide, slot } from "../pq-parts";
 import "./slide.css";
 
-export const stepIds = ["today", "later", "then"] as const;
+export const stepIds = ["today", "later", "after"] as const;
 export type StepId = (typeof stepIds)[number];
 export type Slot =
   | "heading"
@@ -20,7 +20,7 @@ export const pqHarvestSlide = partsSlide<StepId, Slot>({
   visible: {
     today: ["c1"],
     later: ["c1", "a1", "c2"],
-    then: ["c1", "a1", "c2", "a2", "c3"],
+    after: ["c1", "a1", "c2", "a2", "c3"],
   },
   build({ show, part }) {
     const card = (n: 1 | 2 | 3) => {

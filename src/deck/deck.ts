@@ -217,25 +217,44 @@ export class Deck {
   };
 
   private perform(action: Action): void {
-    if (action === "help") return this.help.toggle();
-    if (action === "close")
-      return this.help.isOpen() ? this.help.close() : this.closeOverview();
+    if (action === "help") {
+      this.help.toggle();
+      return;
+    }
+    if (action === "close") {
+      if (this.help.isOpen()) this.help.close();
+      else this.closeOverview();
+      return;
+    }
     if (this.help.isOpen()) return; // the open help has the keys to itself
-    if (action === "overview")
-      return this.overview ? this.closeOverview() : this.openOverview();
-    if (action === "notes") return this.toggleNotes();
-    if (action === "theme") return this.switchTheme();
+    if (action === "overview") {
+      if (this.overview) this.closeOverview();
+      else this.openOverview();
+      return;
+    }
+    if (action === "notes") {
+      this.toggleNotes();
+      return;
+    }
+    if (action === "theme") {
+      this.switchTheme();
+      return;
+    }
     if (this.overview) return; // no navigation while the overview is open
 
     switch (action) {
       case "next":
-        return this.show(next(this.pos, this.counts), "auto");
+        this.show(next(this.pos, this.counts), "auto");
+        break;
       case "prev":
-        return this.show(prev(this.pos, this.counts), "auto");
+        this.show(prev(this.pos, this.counts), "auto");
+        break;
       case "first":
-        return this.show(jump(0, this.counts), "auto");
+        this.show(jump(0, this.counts), "auto");
+        break;
       case "last":
-        return this.show(jump(this.counts.length - 1, this.counts), "auto");
+        this.show(jump(this.counts.length - 1, this.counts), "auto");
+        break;
     }
   }
 
@@ -279,7 +298,10 @@ export class Deck {
    * the slide, with a hint). `?notes=below` starts there, and n tries the popup from there too.
    */
   private toggleNotes(): void {
-    if (this.notesMode === "off") return this.setNotesMode("read");
+    if (this.notesMode === "off") {
+      this.setNotesMode("read");
+      return;
+    }
     if (
       this.notesMode === "read" ||
       (this.notesMode === "below" && !this.notesBlocked)
@@ -287,10 +309,12 @@ export class Deck {
       const w = this.openNotes();
       if (!w) {
         this.notesBlocked = true;
-        return this.setNotesMode("below");
+        this.setNotesMode("below");
+        return;
       }
       this.notesWindow = w;
-      return this.setNotesMode("window");
+      this.setNotesMode("window");
+      return;
     }
     this.notesWindow?.close();
     this.notesWindow = null;
@@ -327,8 +351,8 @@ export class Deck {
           ? "stream"
           : null;
     if (kind === null || this.notes?.dataset.kind !== kind) this.removeNotes();
-    if (kind === "read") return this.renderRead();
-    if (kind === "stream") this.renderStream();
+    if (kind === "read") this.renderRead();
+    else if (kind === "stream") this.renderStream();
   }
 
   private createPanel(kind: "read" | "stream", label: string): HTMLElement {
