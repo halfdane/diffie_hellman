@@ -3,8 +3,7 @@
  * Built once. `set` only changes attributes, so the pointer can glide with a CSS transition.
  */
 import { HALF, Q } from "../math/lwe";
-
-const NS = "http://www.w3.org/2000/svg";
+import { svgEl } from "./dom";
 
 export interface RingState {
   /** Residue the pointer shows, or null for no pointer. */
@@ -36,17 +35,6 @@ const R_ZONE_IN = 42;
 const R_LABEL = 114;
 const R_NEEDLE_FROM = 28;
 
-function svg<K extends keyof SVGElementTagNameMap>(
-  tag: K,
-  cls: string,
-  attrs: Record<string, string | number> = {},
-): SVGElementTagNameMap[K] {
-  const node = document.createElementNS(NS, tag);
-  if (cls) node.setAttribute("class", cls);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
-  return node;
-}
-
 const fmt = (v: number): string => String(Math.round(v * 100) / 100);
 
 /** Angle of a residue in radians: 0 at the top, clockwise. */
@@ -67,7 +55,7 @@ function sector(from: number, to: number, rIn: number, rOut: number): string {
 }
 
 export function createRing(text: RingText): Ring {
-  const root = svg("svg", "pq-ring", {
+  const root = svgEl("svg", "pq-ring", {
     viewBox: "-130 -130 260 260",
     role: "img",
     "aria-label": text.label,
@@ -75,19 +63,19 @@ export function createRing(text: RingText): Ring {
 
   // Zone 0 reaches 24.5 values to both sides of 0, zone 1 sits around 48.
   const edge = (Q - 1) / 4 + 0.5;
-  const zones = svg("g", "pq-ring-zones");
+  const zones = svgEl("g", "pq-ring-zones");
   zones.dataset.shown = "false";
   zones.append(
-    svg("path", "pq-ring-zone pq-ring-zone--0", {
+    svgEl("path", "pq-ring-zone pq-ring-zone--0", {
       d: sector(Q - edge, Q + edge, R_ZONE_IN, R_ZONE_OUT),
     }),
-    svg("path", "pq-ring-zone pq-ring-zone--1", {
+    svgEl("path", "pq-ring-zone pq-ring-zone--1", {
       d: sector(edge, Q - edge, R_ZONE_IN, R_ZONE_OUT),
     }),
   );
   const zoneLabel = (cls: string, v: number, s: string) => {
     const [x, y] = at(v, (R_ZONE_IN + R_ZONE_OUT) / 2);
-    const t = svg("text", `pq-ring-zone-label ${cls}`, {
+    const t = svgEl("text", `pq-ring-zone-label ${cls}`, {
       x: fmt(x),
       y: fmt(y),
       "font-size": 13,
@@ -100,13 +88,13 @@ export function createRing(text: RingText): Ring {
     zoneLabel("pq-ring-zone-label--1", HALF, text.zone1),
   );
 
-  const ticks = svg("g", "pq-ring-ticks");
+  const ticks = svgEl("g", "pq-ring-ticks");
   const long = new Set([0, 24, HALF, 72]);
   for (let v = 0; v < Q; v++) {
     const [x1, y1] = at(v, long.has(v) ? R_TICK_IN - 5 : R_TICK_IN);
     const [x2, y2] = at(v, R_TICK_OUT);
     ticks.append(
-      svg("line", "pq-ring-tick", {
+      svgEl("line", "pq-ring-tick", {
         x1: fmt(x1),
         y1: fmt(y1),
         x2: fmt(x2),
@@ -115,10 +103,10 @@ export function createRing(text: RingText): Ring {
     );
   }
 
-  const labels = svg("g", "pq-ring-labels");
+  const labels = svgEl("g", "pq-ring-labels");
   for (const v of [0, 24, HALF, 72]) {
     const [x, y] = at(v, R_LABEL);
-    const t = svg("text", "pq-ring-label", {
+    const t = svgEl("text", "pq-ring-label", {
       x: fmt(x),
       y: fmt(y),
       "font-size": 14,
@@ -127,23 +115,23 @@ export function createRing(text: RingText): Ring {
     labels.append(t);
   }
 
-  const marks = svg("g", "pq-ring-marks");
-  const centerText = svg("text", "pq-ring-center", {
+  const marks = svgEl("g", "pq-ring-marks");
+  const centerText = svgEl("text", "pq-ring-center", {
     x: 0,
     y: 6,
     "font-size": 20,
   });
 
-  const pointer = svg("g", "pq-ring-pointer");
+  const pointer = svgEl("g", "pq-ring-pointer");
   pointer.dataset.shown = "false";
   pointer.append(
-    svg("line", "pq-ring-needle", {
+    svgEl("line", "pq-ring-needle", {
       x1: 0,
       y1: -R_NEEDLE_FROM,
       x2: 0,
       y2: -R_TICK_IN,
     }),
-    svg("circle", "pq-ring-head", { cx: 0, cy: -R_TICK_IN, r: 6 }),
+    svgEl("circle", "pq-ring-head", { cx: 0, cy: -R_TICK_IN, r: 6 }),
   );
 
   root.append(zones, ticks, labels, marks, pointer, centerText);
@@ -164,7 +152,7 @@ export function createRing(text: RingText): Ring {
       marks.replaceChildren(
         ...state.marks.map((v) => {
           const [x, y] = at(v, R_MARK);
-          return svg("circle", "pq-ring-mark", {
+          return svgEl("circle", "pq-ring-mark", {
             cx: fmt(x),
             cy: fmt(y),
             r: 3.2,

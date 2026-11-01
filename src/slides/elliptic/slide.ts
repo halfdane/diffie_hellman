@@ -1,6 +1,6 @@
 import { easeInOut, reducedMotion, tween } from "../anim";
 import type { SlideModule } from "../define";
-import { el } from "../dom";
+import { el, svgEl } from "../dom";
 import { formula } from "../formula-markup";
 import {
   type Curve,
@@ -30,21 +30,9 @@ export type Slot =
   | "plotLabel"
   | "modLabel";
 
-const NS = "http://www.w3.org/2000/svg";
 const GLIDE_MS = 2000;
 const MOVE_INDEX = stepIds.indexOf("move");
 const fmt = (v: number): string => String(Math.round(v * 1000) / 1000);
-
-function svg<K extends keyof SVGElementTagNameMap>(
-  tag: K,
-  cls: string,
-  attrs: Record<string, string | number> = {},
-): SVGElementTagNameMap[K] {
-  const node = document.createElementNS(NS, tag);
-  node.setAttribute("class", cls);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
-  return node;
-}
 
 /** Maths point to SVG coordinates (the y axis points down in SVG). */
 const sx = (p: Pt) => p.x;
@@ -52,7 +40,7 @@ const sy = (p: Pt) => -p.y;
 
 function tangentLine(p: Pt, slope: number): SVGLineElement {
   const X = LIM + 1;
-  return svg("line", "elliptic-tangent", {
+  return svgEl("line", "elliptic-tangent", {
     x1: fmt(-X),
     y1: fmt(-(p.y + slope * (-X - p.x))),
     x2: fmt(X),
@@ -64,20 +52,20 @@ function jumpLine(from: Pt, to: Pt): SVGElement[] {
   const dir = Math.sign(sy(to) - sy(from)) || 1;
   const gap = 0.16;
   const end = sy(to) - dir * gap;
-  const line = svg("line", "elliptic-jump", {
+  const line = svgEl("line", "elliptic-jump", {
     x1: fmt(sx(from)),
     y1: fmt(sy(from)),
     x2: fmt(sx(to)),
     y2: fmt(end),
   });
-  const head = svg("path", "elliptic-arrow", {
+  const head = svgEl("path", "elliptic-arrow", {
     d: `M${fmt(sx(to))},${fmt(end)}l-0.12,${fmt(-dir * 0.26)}h0.24z`,
   });
   return [line, head];
 }
 
 function label(p: Pt, n: number): SVGTextElement {
-  const t = svg("text", "elliptic-label", {
+  const t = svgEl("text", "elliptic-label", {
     "font-size": 0.45,
     x: fmt(sx(p) + 0.18),
     y: fmt(sy(p) - 0.18),
@@ -105,20 +93,20 @@ function modArrow(from: ModPt, to: ModPt, old: boolean): SVGElement[] {
   const head = 2.4;
   const cls = old ? " elliptic-mod-jump--old" : "";
   return [
-    svg("line", `elliptic-mod-jump${cls}`, {
+    svgEl("line", `elliptic-mod-jump${cls}`, {
       x1: fmt(x1 + ux * gap),
       y1: fmt(y1 + uy * gap),
       x2: fmt(ex),
       y2: fmt(ey),
     }),
-    svg("path", `elliptic-mod-arrow${cls}`, {
+    svgEl("path", `elliptic-mod-arrow${cls}`, {
       d: `M${fmt(ex + ux * head)},${fmt(ey + uy * head)}L${fmt(ex - uy * head * 0.5)},${fmt(ey + ux * head * 0.5)}L${fmt(ex + uy * head * 0.5)},${fmt(ey - ux * head * 0.5)}z`,
     }),
   ];
 }
 
 function modLabel(p: ModPt, n: number): SVGTextElement {
-  const t = svg("text", "elliptic-mod-label", {
+  const t = svgEl("text", "elliptic-mod-label", {
     "font-size": 5,
     x: fmt(mx(p) + 2),
     y: fmt(my(p) - 2),
@@ -178,12 +166,12 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
     let stopGlide = (): void => {};
 
     const plot = el("div", "elliptic-plot");
-    const root = svg("svg", "elliptic-svg", {
+    const root = svgEl("svg", "elliptic-svg", {
       viewBox: `${-LIM} ${-LIM} ${2 * LIM} ${2 * LIM}`,
       role: "img",
       "aria-label": show.plotLabel ?? "",
     });
-    const modRoot = svg("svg", "elliptic-mod-svg", {
+    const modRoot = svgEl("svg", "elliptic-mod-svg", {
       viewBox: `${-MOD_PAD} ${-MOD_PAD} ${P_MOD - 1 + 2 * MOD_PAD} ${P_MOD - 1 + 2 * MOD_PAD}`,
       role: "img",
       "aria-label": text.steps["mod-space"].show?.modLabel ?? "",
@@ -236,9 +224,9 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
     const paint = (s: StepState, glide?: { c: Curve; u: number }): void => {
       const { c, u } = setting(s, glide);
       const nodes: SVGElement[] = [
-        svg("line", "elliptic-axis", { x1: -LIM, y1: 0, x2: LIM, y2: 0 }),
-        svg("line", "elliptic-axis", { x1: 0, y1: -LIM, x2: 0, y2: LIM }),
-        ...curvePaths(c).map((d) => svg("path", "elliptic-curve", { d })),
+        svgEl("line", "elliptic-axis", { x1: -LIM, y1: 0, x2: LIM, y2: 0 }),
+        svgEl("line", "elliptic-axis", { x1: 0, y1: -LIM, x2: 0, y2: LIM }),
+        ...curvePaths(c).map((d) => svgEl("path", "elliptic-curve", { d })),
       ];
       // The formula belongs to the sliders: both go when the curve becomes fixed.
       controls.hidden = !s.sliders;
@@ -258,7 +246,7 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
           nodes.push(tangent);
           if (done || s.partial === "hit") {
             front.push(
-              svg("circle", "elliptic-hit", {
+              svgEl("circle", "elliptic-hit", {
                 cx: fmt(sx(j.hit)),
                 cy: fmt(sy(j.hit)),
                 r: 0.1,
@@ -272,7 +260,7 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
               for (const n of arrow) n.classList.add("elliptic-jump--old");
             nodes.push(...arrow);
             front.push(
-              svg("circle", "elliptic-land", {
+              svgEl("circle", "elliptic-land", {
                 cx: fmt(sx(j.land)),
                 cy: fmt(sy(j.land)),
                 r: 0.12,
@@ -285,7 +273,7 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
           const ring = (p: Pt | undefined, who: string, r: number) =>
             p &&
             front.push(
-              svg("circle", `elliptic-ring elliptic-ring--${who}`, {
+              svgEl("circle", `elliptic-ring elliptic-ring--${who}`, {
                 cx: fmt(sx(p)),
                 cy: fmt(sy(p)),
                 r,
@@ -296,7 +284,7 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
           ring(jumps[4]?.land, "me", 0.3);
           ring(jumps[4]?.land, "you", 0.42);
         }
-        const startDot = svg("circle", "elliptic-start", {
+        const startDot = svgEl("circle", "elliptic-start", {
           cx: fmt(sx(start)),
           cy: fmt(sy(start)),
           r: 0.16,
@@ -313,20 +301,20 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
     const paintMod = (s: StepState): void => {
       const last = P_MOD - 1;
       const nodes: SVGElement[] = [
-        svg("line", "elliptic-mod-axis", {
+        svgEl("line", "elliptic-mod-axis", {
           x1: -1,
           y1: last + 1,
           x2: last + 1,
           y2: last + 1,
         }),
-        svg("line", "elliptic-mod-axis", {
+        svgEl("line", "elliptic-mod-axis", {
           x1: -1,
           y1: -1,
           x2: -1,
           y2: last + 1,
         }),
         ...modAll.map((p) =>
-          svg("circle", "elliptic-mod-dot", { cx: mx(p), cy: my(p), r: 0.8 }),
+          svgEl("circle", "elliptic-mod-dot", { cx: mx(p), cy: my(p), r: 0.8 }),
         ),
       ];
       const front: SVGElement[] = [];
@@ -334,7 +322,7 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
       shown.forEach((j, i) => {
         nodes.push(...modArrow(j.from, j.land, i < shown.length - 1));
         front.push(
-          svg("circle", "elliptic-mod-land", {
+          svgEl("circle", "elliptic-mod-land", {
             cx: mx(j.land),
             cy: my(j.land),
             r: 1.5,
@@ -346,7 +334,7 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
         const ring = (p: ModPt | undefined, who: string, r: number) =>
           p &&
           front.push(
-            svg(
+            svgEl(
               "circle",
               `elliptic-ring elliptic-mod-ring elliptic-ring--${who}`,
               {
@@ -362,7 +350,7 @@ export const ellipticSlide: SlideModule<StepId, Slot> = {
         ring(shown[4]?.land, "you", 5);
       }
       front.push(
-        svg("circle", "elliptic-mod-start", {
+        svgEl("circle", "elliptic-mod-start", {
           cx: mx(modStart),
           cy: my(modStart),
           r: 1.9,

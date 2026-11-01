@@ -8,8 +8,7 @@
  * Every picture uses a 100 x 100 viewBox. Colours come from classes in slide.css, never from
  * literals. Words (the shop sign) come from the language file.
  */
-
-const NS = "http://www.w3.org/2000/svg";
+import { svgEl } from "../dom";
 
 /** Colour roles of the pictograms. Each maps to a class `intro-pic-<role>` in slide.css. */
 type Paint =
@@ -289,15 +288,13 @@ export function picture(
   label: string,
   sign = "",
 ): SVGSVGElement {
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("class", `intro-pic intro-pic--${id}`);
-  svg.setAttribute("viewBox", "0 0 100 100");
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", label);
+  const svg = svgEl("svg", `intro-pic intro-pic--${id}`, {
+    viewBox: "0 0 100 100",
+    role: "img",
+    "aria-label": label,
+  });
   for (const [tag, paint, attrs, content] of shapes(id, sign)) {
-    const node = document.createElementNS(NS, tag);
-    node.setAttribute("class", `intro-pic-${paint}`);
-    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+    const node = svgEl(tag, `intro-pic-${paint}`, attrs);
     if (content !== undefined) node.textContent = content;
     svg.append(node);
   }

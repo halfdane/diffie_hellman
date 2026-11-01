@@ -4,7 +4,7 @@ import {
   SECRET,
   solutionsReal,
 } from "../../math/lwe";
-import { el } from "../dom";
+import { el, svgEl } from "../dom";
 import { formula } from "../formula-markup";
 import { partsSlide, slot } from "../pq-parts";
 import "./slide.css";
@@ -20,19 +20,7 @@ export type Slot =
   | "note2"
   | "noteSolution";
 
-const NS = "http://www.w3.org/2000/svg";
 const N = REAL_RANGE;
-
-function svg<K extends keyof SVGElementTagNameMap>(
-  tag: K,
-  cls: string,
-  attrs: Record<string, string | number> = {},
-): SVGElementTagNameMap[K] {
-  const node = document.createElementNS(NS, tag);
-  if (cls) node.setAttribute("class", cls);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
-  return node;
-}
 
 /** y points up: the cell (x, y) sits at (x, N - y) in SVG coordinates. */
 const py = (y: number): number => N - y;
@@ -51,27 +39,27 @@ export const pqEqRealSlide = partsSlide<StepId, Slot>({
     solution: ["eq1", "eq2", "solution"],
   },
   build({ show, part }) {
-    const board = svg("svg", "pq-eq-real-board", {
+    const board = svgEl("svg", "pq-eq-real-board", {
       viewBox: `-1.6 -1.2 ${N + 2.8} ${N + 3}`,
       role: "img",
       "aria-label": slot(show, "plotLabel"),
     });
-    const dots = svg("g", "pq-eq-real-backdrop");
+    const dots = svgEl("g", "pq-eq-real-backdrop");
     for (let x = 0; x <= N; x++)
       for (let y = 0; y <= N; y++)
         dots.append(
-          svg("circle", "pq-eq-real-dot", { cx: x, cy: py(y), r: 0.09 }),
+          svgEl("circle", "pq-eq-real-dot", { cx: x, cy: py(y), r: 0.09 }),
         );
 
-    const axes = svg("g", "pq-eq-real-axes");
+    const axes = svgEl("g", "pq-eq-real-axes");
     axes.append(
-      svg("line", "pq-eq-real-axis", {
+      svgEl("line", "pq-eq-real-axis", {
         x1: -0.7,
         y1: N + 0.7,
         x2: N + 0.7,
         y2: N + 0.7,
       }),
-      svg("line", "pq-eq-real-axis", {
+      svgEl("line", "pq-eq-real-axis", {
         x1: -0.7,
         y1: N + 0.7,
         x2: -0.7,
@@ -79,7 +67,7 @@ export const pqEqRealSlide = partsSlide<StepId, Slot>({
       }),
     );
     const axisLabel = (x: number, y: number, key: string) => {
-      const t = svg("text", "pq-eq-real-axis-label", {
+      const t = svgEl("text", "pq-eq-real-axis-label", {
         x,
         y,
         "font-size": 0.9,
@@ -92,29 +80,29 @@ export const pqEqRealSlide = partsSlide<StepId, Slot>({
       axisLabel(-1.4, -0.9, "yAxis"),
     );
 
-    const layer1 = part("eq1", svg("g", "pq-eq-real-layer"));
+    const layer1 = part("eq1", svgEl("g", "pq-eq-real-layer"));
     for (const [x, y] of solutionsReal(REAL_EQUATIONS[0]))
       layer1.append(
-        svg("circle", "pq-eq-real-one", { cx: x, cy: py(y), r: 0.32 }),
+        svgEl("circle", "pq-eq-real-one", { cx: x, cy: py(y), r: 0.32 }),
       );
-    const layer2 = part("eq2", svg("g", "pq-eq-real-layer"));
+    const layer2 = part("eq2", svgEl("g", "pq-eq-real-layer"));
     for (const [x, y] of solutionsReal(REAL_EQUATIONS[1]))
       layer2.append(
-        svg("rect", "pq-eq-real-two", {
+        svgEl("rect", "pq-eq-real-two", {
           x: x - 0.28,
           y: py(y) - 0.28,
           width: 0.56,
           height: 0.56,
         }),
       );
-    const hit = part("solution", svg("g", "pq-eq-real-layer"));
+    const hit = part("solution", svgEl("g", "pq-eq-real-layer"));
     hit.append(
-      svg("circle", "pq-eq-real-ring-halo", {
+      svgEl("circle", "pq-eq-real-ring-halo", {
         cx: SECRET.x,
         cy: py(SECRET.y),
         r: 0.85,
       }),
-      svg("circle", "pq-eq-real-ring", {
+      svgEl("circle", "pq-eq-real-ring", {
         cx: SECRET.x,
         cy: py(SECRET.y),
         r: 0.85,
