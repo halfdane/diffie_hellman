@@ -3,12 +3,12 @@
 // texts, step counts and slide order can change without touching this file.
 import { beforeEach, describe, expect, it } from "vitest";
 import { renderText } from "../src/content/render";
+import { Deck } from "../src/deck/deck";
 import {
-  Deck,
   NOTES_SHARE,
   NOTES_SHARE_MAX,
   NOTES_SHARE_MIN,
-} from "../src/deck/deck";
+} from "../src/deck/notes-panel";
 import { stepCountOf } from "../src/deck/types";
 import { slides } from "../src/slides";
 
