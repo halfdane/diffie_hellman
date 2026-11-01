@@ -42,3 +42,18 @@ export function onThemeChange(callback: () => void): () => void {
     media?.removeEventListener?.("change", callback);
   };
 }
+
+/**
+ * Makes `button` a light/dark switch: `aria-pressed` follows the theme, a click toggles it.
+ * Returns a function that stops listening.
+ */
+export function bindThemeButton(button: HTMLButtonElement): () => void {
+  const show = (): void =>
+    button.setAttribute("aria-pressed", String(currentTheme() === "dark"));
+  button.addEventListener("click", () => {
+    toggleTheme();
+    show();
+  });
+  show();
+  return onThemeChange(show);
+}

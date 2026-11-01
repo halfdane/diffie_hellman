@@ -1,7 +1,8 @@
-import { currentTheme, onThemeChange, setTheme } from "../deck/theme";
+import { bindThemeButton } from "../deck/theme";
 import { computeKeys, parseNumber } from "../math/calculator";
 import { decrypt, encrypt } from "../math/cipher";
 import "./form.css";
+import { el } from "../dom";
 import { formatDigits, regroupDigits } from "./format";
 import type { CalcText, FieldId } from "./text";
 
@@ -100,17 +101,6 @@ export const FIELDS: readonly FieldDef[] = [
   },
 ];
 
-function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className?: string,
-  text?: string,
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
 /** One random decimal digit. Dice for the workshop, not for security. */
 function randomDigit(): string {
   const buf = new Uint8Array(1);
@@ -151,14 +141,7 @@ export function mountCalc(
     // Light or dark: starts with the system setting, not stored (the page is stateless).
     const theme = el("button", "calc-theme", text.darkTheme);
     theme.type = "button";
-    const showTheme = () =>
-      theme.setAttribute("aria-pressed", String(currentTheme() === "dark"));
-    theme.addEventListener("click", () => {
-      setTheme(currentTheme() === "dark" ? "light" : "dark");
-      showTheme();
-    });
-    stopTheme = onThemeChange(showTheme);
-    showTheme();
+    stopTheme = bindThemeButton(theme);
 
     const head = el("header", "calc-head");
     head.append(el("h1", "calc-title", text.title), theme);

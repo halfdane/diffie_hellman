@@ -1,18 +1,8 @@
-import { currentTheme, onThemeChange, setTheme } from "../deck/theme";
+import { bindThemeButton } from "../deck/theme";
 import { type Bit, bobWork, HALF, Q, ROWS } from "../math/lwe";
 import "./bob.css";
+import { el } from "../dom";
 import type { BobText } from "./text";
-
-function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className?: string,
-  text?: string,
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 /** The sum of some numbers, written out: `31 + 45 + 8 = 84`, and `mod 97 = 17` when it is 97 or more. */
 export function sumLine(terms: readonly number[], sum: number): string {
@@ -36,14 +26,7 @@ export function mountBob(
 
   const theme = el("button", "bob-theme", text.darkTheme);
   theme.type = "button";
-  const showTheme = () =>
-    theme.setAttribute("aria-pressed", String(currentTheme() === "dark"));
-  theme.addEventListener("click", () => {
-    setTheme(currentTheme() === "dark" ? "light" : "dark");
-    showTheme();
-  });
-  const stopTheme = onThemeChange(showTheme);
-  showTheme();
+  const stopTheme = bindThemeButton(theme);
 
   const head = el("header", "bob-head");
   head.append(el("h1", "bob-title", text.title), theme);

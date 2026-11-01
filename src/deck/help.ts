@@ -1,3 +1,4 @@
+import { el } from "../dom";
 import { ACTIONS, type Action, keysFor } from "./keys";
 import { URL_PARAMS, type UrlParam } from "./options";
 
@@ -62,17 +63,6 @@ export const FEATURE_TEXT: readonly string[] = [
   "Das Notizfenster zeigt die Notizen zum Vortrag mit Zeitmesser. Alle Tasten wirken auch dort und steuern die Folien im Hauptfenster. Nur die Hilfe bleibt im Notizfenster.",
   "Blockiert der Browser das Notizfenster, erscheinen die Notizen unter der Folie.",
 ];
-
-function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className?: string,
-  text?: string,
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 function section(heading: string, body: HTMLElement): HTMLElement {
   const box = el("section", "deck-help-section");

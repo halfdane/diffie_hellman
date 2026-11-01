@@ -1,4 +1,5 @@
 import { renderText } from "../content/render";
+import { el } from "../dom";
 import type { Channel } from "./channel";
 import { mountHelp } from "./help";
 import { actionForKey, FORWARDED } from "./keys";
@@ -17,17 +18,6 @@ const WORDS = {
 function formatElapsed(ms: number): string {
   const total = Math.max(0, Math.floor(ms / 1000));
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
-}
-
-function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  cls: string,
-  text?: string,
-) {
-  const node = document.createElement(tag);
-  node.className = cls;
-  if (text !== undefined) node.textContent = text;
-  return node;
 }
 
 /**
