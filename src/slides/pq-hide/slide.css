@@ -27,7 +27,7 @@
 }
 
 .pq-hide-frame {
-  --pq-frame-inset: 22px 150px;
+  --pq-box-inset: 22px 150px;
 }
 
 /* Two possible versions side by side in time: the same equation, two right sides. */

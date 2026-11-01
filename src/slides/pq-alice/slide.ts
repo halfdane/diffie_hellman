@@ -6,7 +6,6 @@ import {
   equationRow,
   num,
   partsSlide,
-  publicFrame,
   signed,
   slot,
 } from "../pq-parts";
@@ -67,7 +66,8 @@ export const pqAliceSlide = partsSlide<StepId, Slot>({
       eq.row.append(part("chips", el("span", "pq-chip", signed(row.error))));
       list.append(part("rows", eq.row));
     }
-    const frame = part("frame", publicFrame(slot(show, "tagPublic")));
+    const frame = part("frame", box("public", slot(show, "tagPublic")));
+    frame.classList.add("pq-box--overlay");
     const rows = el("div", "pq-alice-rows");
     rows.append(frame, list);
 

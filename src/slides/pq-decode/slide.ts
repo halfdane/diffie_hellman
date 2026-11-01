@@ -10,14 +10,7 @@ import {
 } from "../../math/lwe";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
-import {
-  box,
-  captions,
-  equationRow,
-  partsSlide,
-  publicFrame,
-  slot,
-} from "../pq-parts";
+import { box, captions, equationRow, partsSlide, slot } from "../pq-parts";
 import { createRing, type RingState } from "../pq-ring";
 import "./slide.css";
 
@@ -77,8 +70,10 @@ export const pqDecodeSlide = partsSlide<StepId, Slot>({
     ringBox.append(ring.el);
 
     const received = el("div", "pq-decode-received");
+    const frame = box("public", slot(show, "tagPublic"));
+    frame.classList.add("pq-box--overlay");
     received.append(
-      publicFrame(slot(show, "tagPublic")),
+      frame,
       part("eq", equationRow(SENT.cx, SENT.cy, SENT.rhs).row),
       part("eqAlt", equationRow(ALT.cx, ALT.cy, ALT.rhs).row),
     );

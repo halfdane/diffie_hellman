@@ -142,7 +142,6 @@ describe("every slide (invariants)", () => {
       "pq-swap",
       "pq-sym",
       "pq-box",
-      "pq-frame",
       "pq-captions",
       "pq-tag",
       "pq-chip",
@@ -162,6 +161,25 @@ describe("every slide (invariants)", () => {
             );
             expect(ok, `class "${cls}" in slide "${def.id}"`).toBe(true);
           }
+        }
+      }
+      slide.dispose();
+    }
+  });
+
+  it("puts every tag on a pq-box, so each tag has its frame (the same border everywhere)", () => {
+    for (const def of slides) {
+      const host = document.createElement("div");
+      const slide = def.create(host);
+      for (let s = 0; s < stepCountOf(def); s++) {
+        slide.render(s);
+        for (const tag of host.querySelectorAll(".pq-tag")) {
+          const parent = tag.parentElement;
+          expect(
+            parent?.classList.contains("pq-box"),
+            `tag in slide "${def.id}" step ${s}`,
+          ).toBe(true);
+          expect(parent?.dataset.kind).toMatch(/^(public|secret)$/);
         }
       }
       slide.dispose();

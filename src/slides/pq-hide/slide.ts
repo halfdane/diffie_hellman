@@ -1,15 +1,7 @@
 import { combine, FIRST_ROUND, HALF, hide, Q, ROWS } from "../../math/lwe";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
-import {
-  box,
-  captions,
-  equationRow,
-  num,
-  partsSlide,
-  publicFrame,
-  slot,
-} from "../pq-parts";
+import { box, captions, equationRow, num, partsSlide, slot } from "../pq-parts";
 import "./slide.css";
 
 export const stepIds = ["sum", "bit", "shift", "both", "send"] as const;
@@ -56,10 +48,8 @@ export const pqHideSlide = partsSlide<StepId, Slot>({
     const eq = part("eq", main.row);
     eq.classList.add("pq-hide-main");
 
-    const frame = part(
-      "frame",
-      publicFrame(slot(show, "tagPublic"), "pq-hide-frame"),
-    );
+    const frame = part("frame", box("public", slot(show, "tagPublic")));
+    frame.classList.add("pq-box--overlay", "pq-hide-frame");
 
     const both = part("both", el("div", "pq-hide-both"));
     for (const b of [0, 1] as const) {

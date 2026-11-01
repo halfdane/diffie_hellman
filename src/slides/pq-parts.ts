@@ -157,14 +157,6 @@ export function equationRow(
   return { row, cx: cxCell, cy: cyCell, rhs: rhsCell };
 }
 
-/** The green frame of public things, laid over its parent, with a tag. `cls` is for the slide. */
-export function publicFrame(tag: string, cls = ""): HTMLDivElement {
-  const frame = el("div", `pq-frame ${cls}`.trim());
-  frame.dataset.kind = "public";
-  frame.append(el("span", "pq-tag", tag));
-  return frame;
-}
-
 export interface Caption {
   /** The step this caption belongs to. Its part is called `cap-<step>`. */
   step: string;
