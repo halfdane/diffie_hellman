@@ -17,6 +17,7 @@ They run in any current browser and need no server and no third-party host at ru
 | `task check` | Fast checks: format, lint, type check. |
 | `task test` | Full tests (runs `check` first). |
 | `task build` | Build the static site into `dist/`. |
+| `task unused` | Report unused files, exports and dependencies (knip). Not part of `check` or `test`. |
 
 ## Presenting
 

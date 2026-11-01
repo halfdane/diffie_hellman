@@ -33,6 +33,7 @@
             echo "  task build   # static build into dist/"
             echo "  task check   # fast quality checks"
             echo "  task test    # full tests (includes check)"
+            echo "  task unused  # unused exports and files (knip)"
           '';
         };
 

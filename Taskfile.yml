@@ -37,3 +37,9 @@ tasks:
     cmds:
       - task: install
       - pnpm build
+
+  unused:
+    desc: Report unused files, exports and dependencies (not part of check or test)
+    cmds:
+      - task: install
+      - pnpm unused
