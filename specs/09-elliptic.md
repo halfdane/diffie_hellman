@@ -31,7 +31,7 @@ Replaces the old JSXGraph slide `elliptic2.js`. Built by hand in SVG (author dec
 ## Text
 
 - The narration of the old ten steps is kept. The author wrote the narration of the new steps.
-- The closing talk sits on `commute`. An `aside` says that each bounce doubles the point, and that real ECDH also needs chords.
+- The closing talk sits on `commute`. The `read` text says that real methods jump in a more complicated way and much more often.
 
 ## Notes
 

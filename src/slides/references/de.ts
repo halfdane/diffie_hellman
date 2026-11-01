@@ -19,6 +19,11 @@ export const de: SlideText<StepId, Slot> = {
 
         Eindrücke? Fragen?
       `,
+      read: `
+        Hier findest du diese Präsentation und ihren Quelltext.
+        Wenn du den Workshop selbst durchführen willst, kannst du beides nutzen.
+        Außerdem gibt es Verweise auf die Original-Dokumente und weiterführende Artikel, falls du nachlesen willst, wie es in Wirklichkeit funktioniert.
+      `,
     },
   },
 };

@@ -158,13 +158,13 @@ export const de: SlideText<StepId, Slot> = {
     },
     very_large: {
       show: { label: "f(x) = 17^x mod 1867" },
-      speak: "so sieht es mit einer sehr großen Modulo-Zahl aus",
+      speak: "so sieht es mit einer **größeren** Modulo-Zahl aus",
       read: `
-        Das Chaos gibt es nur in einem begrenzten Bereich.
-        Bei 17^x mod 97 wiederholt sich das Muster nach 96 Schritten, danach sieht man wieder Regelmäßigkeit.
+        Hier steht statt 97 die Zahl 1867.
+        Das Chaos reicht jetzt viel weiter, bevor sich etwas wiederholt.
 
-        Deshalb soll die Zahl hinter "mod" sehr, sehr groß sein.
-        Dann dauert es extrem lange, bis sich die Werte wiederholen, und in der Praxis lässt sich nichts erraten.
+        1867 ist trotzdem noch winzig.
+        Echte Verfahren nehmen Zahlen mit hunderten Stellen, und dann wiederholt sich in der Praxis nie etwas.
       `,
     },
   },

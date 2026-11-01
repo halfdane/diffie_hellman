@@ -17,7 +17,6 @@ export const de: SlideText<StepId, Slot> = {
         Jetzt geht es um eine Frage, die in den nächsten Jahren wichtig wird: Was passiert mit diesem Verfahren, wenn es Quantencomputer gibt?
         Und welches Verfahren ersetzt es?
       `,
-      cue: "Kurze Pause nach dem Titel.",
     },
   },
 };

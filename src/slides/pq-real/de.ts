@@ -26,14 +26,17 @@ export const de: SlideText<StepId, Slot> = {
         barX25519: "X25519 (elliptische Kurve)",
         unitBytes: "Byte",
         blockText:
-          "Echte Verfahren rechnen mit Blöcken aus 256 Zahlen gleichzeitig (Polynome). Das macht sie schnell, die Schlüssel bleiben klein genug.",
+          "Echte Verfahren rechnen mit Blöcken aus 256 Zahlen gleichzeitig. Das macht sie schnell, die Schlüssel bleiben klein genug.",
       },
       speak: `
+        - **ML-KEM** ist das echte Verfahren, das heute eingeführt wird (**KEM** wie auf der Folie vorhin)
         - Das Mini-Verfahren ist **ML-KEM im Kleinen**
         - **768** Unbekannte statt 2, Modulo **3329** statt 97
         - **256** Bit in einem Durchgang statt einem
       `,
       read: `
+        ML-KEM heißt das echte Verfahren, das jetzt eingeführt wird.
+        "KEM" kennst du schon vom Ablauf: ein Verfahren, mit dem zwei Seiten einen gemeinsamen Schlüssel vereinbaren.
         Das Mini-Verfahren ist ML-KEM im Kleinen.
         Das echte Verfahren hat 768 Unbekannte statt zwei, rechnet modulo 3329 statt modulo 97 und überträgt 256 Bit auf einmal.
       `,
@@ -52,17 +55,15 @@ export const de: SlideText<StepId, Slot> = {
     },
     block: {
       speak: `
-        - Statt einzelner Zahlen: **Blöcke** aus 256 Zahlen (Polynome)
+        - Statt einzelner Zahlen: **Blöcke** aus 256 Zahlen
         - Das macht es schnell und klein
-        - Und deshalb **Module-Lattice**: Gitter aus solchen Blöcken
-        - Dazu kommt noch ein **Sicherheitsaufsatz** (Hashes, Gegenprobe): Fujisaki-Okamoto
+        - "Module-Lattice" ist nur ein Name aus der Mathematik für diese Bauweise
       `,
       read: `
         Echte Verfahren rechnen nicht mit einzelnen Zahlen, sondern mit Blöcken aus 256 Zahlen.
         Das macht sie schnell und die Schlüssel kleiner.
-        Daher kommt auch der Name: Module-Lattice, also ein Gitter aus solchen Blöcken.
+        Daher kommt auch das "ML" im Namen: "Module-Lattice" ist ein Fachbegriff aus der Mathematik für diese Bauweise. Den Begriff musst du dir nicht merken.
       `,
-      cue: "Fujisaki-Okamoto nur nennen, wenn jemand fragt, warum nicht einfach das Mini-Verfahren genommen wird.",
     },
   },
 };

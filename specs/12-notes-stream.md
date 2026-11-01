@@ -20,9 +20,6 @@ In scope:
 - Both notes surfaces: the panel below the slide (`src/deck/deck.ts`) and the notes window (`src/deck/notes-view.ts`).
 - Context radius 3, fixed. Not configurable by the author.
 
-Not part of this change:
-- `cue` and `aside`. They show once above the stream, for the current step, as before.
-
 Removed:
 - The "next step" preview of the notes window. The stream replaces it.
 
@@ -63,13 +60,13 @@ DOM:
 ### CSS (`src/theme/base.css`)
 
 - `[data-notes]` is a flex column with fixed height (`NOTES_SHARE`, set in `Deck.onResize`) and `overflow: hidden`.
-- `.deck-note-extras` (blocked hint, `cue`, `aside`) does not grow. `.deck-note-stream` takes the rest and scrolls.
+- `.deck-note-extras` (blocked hint) does not grow. `.deck-note-stream` takes the rest and scrolls.
 - The stream has a `mask-image` fade at the top and the bottom.
 - Two spacers (`::before`, `::after`, 50 % each) let the first and the last step reach the middle too.
 - `.deck-note-stream-item.note-current` has the colour bar and the tinted background.
 - `.deck-note-stream-divider` is the line between two slides: 2 px, colour `--slide-divider` (an alias of `--field-secret-edge` in `tokens.css`, named for its use here). It is an element of its own, not a border of the first step, so it stays when that step has no text and is hidden.
 - Steps that are not current have a smaller font (80 %).
-- The notes window page (`.deck-notes-page #app`) is a flex column with the stream filling the space under the header and the `cue`/`aside` block.
+- The notes window page (`.deck-notes-page #app`) is a flex column with the stream filling the space under the header.
 
 ### Names
 

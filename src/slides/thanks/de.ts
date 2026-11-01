@@ -7,7 +7,7 @@ export const de: SlideText<StepId, Slot> = {
     main: {
       show: { heading: "Danke" },
       speak: "",
-      cue: "Warten, bis der Applaus endet.",
+      read: "Danke fürs Mitmachen und Lesen.",
     },
   },
 };

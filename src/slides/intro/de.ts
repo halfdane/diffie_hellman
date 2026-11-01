@@ -7,6 +7,7 @@ export const de: SlideText<StepId, Slot> = {
     client: {
       show: { clientAlt: "Ein Mensch mit einem Einkaufswagen" },
       speak: "Ich will im Internet **einkaufen**.",
+      read: "Du willst im Internet einkaufen.",
     },
     shop: {
       show: {
@@ -18,7 +19,6 @@ export const de: SlideText<StepId, Slot> = {
         Stell dir vor, du kaufst im Internet ein, zum Beispiel bei {shop}.
         Irgendwann musst du angeben, wie du bezahlen willst.
       `,
-      cue: "Der Laden heißt hier {shop}. Ein anderer Name für diesen Workshop: ?shop=Name in der URL.",
     },
     secret: {
       show: { secret: "7626" },
@@ -29,13 +29,16 @@ export const de: SlideText<StepId, Slot> = {
         In unserem Beispiel ist das die Zahl **7626**.
         Sie soll nur bei {shop} ankommen und bei niemandem sonst.
       `,
-      cue: "7626 ist das Geheimnis, das übertragen werden soll.",
     },
     line: {
       speak:
         "Aber: Das Internet ist **keine direkte Verbindung**, anders als beim Telefon.",
+      read: "Aber das Internet ist keine direkte Verbindung, so wie ein Telefonat es ist.",
     },
-    "to-middle": { speak: "Stattdessen gibt es viele **Zwischenschritte**." },
+    "to-middle": {
+      speak: "Stattdessen gibt es viele **Zwischenschritte**.",
+      read: "Stattdessen laufen die Daten über viele Zwischenstationen.",
+    },
     tap: {
       speak: "An jedem Zwischenschritt können die Daten **mitgelesen** werden.",
       read: `
@@ -58,7 +61,6 @@ export const de: SlideText<StepId, Slot> = {
         Das Geheimnis, das nur zu {shop} sollte, landet plötzlich in den Händen von Kriminellen.
         Das wollen wir verhindern.
       `,
-      cue: "Eine Kopie von 7626 wandert zum Hacker, das Original zu {shop}.",
     },
     agent: {
       show: {
@@ -67,7 +69,6 @@ export const de: SlideText<StepId, Slot> = {
       },
       speak: "Vorgestellt, es wären die **50er Jahre** und ich **James Bond**.",
       read: "Ein Gedankenspiel: Es sind die 1950er Jahre, und du bist James Bond.",
-      cue: "Szenenwechsel.",
     },
     hq: {
       show: { hqAlt: "Der Chef des Geheimdienstes, der Agent M" },
@@ -113,7 +114,10 @@ export const de: SlideText<StepId, Slot> = {
         Nur diese Zahl schickst du über die Leitung zu M.
       `,
     },
-    "enc-middle": { speak: "Blofeld hört mit." },
+    "enc-middle": {
+      speak: "Blofeld hört mit.",
+      read: "Die verschlüsselte Zahl läuft über die Leitung, und Blofeld hört mit.",
+    },
     "enc-leak": {
       speak:
         "Er hat **kein Codebuch** und kennt die Zahl des Tages nicht, M schon.",
@@ -138,16 +142,16 @@ export const de: SlideText<StepId, Slot> = {
         M kennt jetzt die Koordinaten.
         Blofeld hat nur die Zahl 68437 und kann damit nichts anfangen.
       `,
-      cue: "Bei M steht wieder 7626, beim Bösewicht bleibt 68437.",
     },
     present: {
       speak: "Aber: nicht die 50er Jahre, ich bin nicht James Bond.",
+      read: "Jetzt zurück in die Gegenwart: Wir leben nicht in den 1950er Jahren, und du bist nicht James Bond.",
     },
     "no-codebooks": {
       speak: "{shop} will mir kein Codebuch schicken.",
       read: `
-        Zurück in der Gegenwart: Du bist nicht James Bond.
-        Und {shop} schickt dir kein Codebuch.
+        {shop} schickt dir kein Codebuch.
+        Wie sollt ihr euch dann auf eine gemeinsame Zahl einigen?
       `,
     },
     key: {
@@ -163,7 +167,6 @@ export const de: SlideText<StepId, Slot> = {
 
         Wie zwei Parteien einen solchen Schlüssel vereinbaren können, ohne ihn zu verraten, ist die zentrale Frage dieses Workshops.
       `,
-      cue: "Danach direkt weiter zur Folie 'Ausgangssituation'.",
     },
   },
 };

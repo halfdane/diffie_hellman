@@ -34,13 +34,6 @@ describe("deck options", () => {
     expect(last.textContent).toContain("Testladen");
   });
 
-  it("shows the shop name and how to change it in the notes of the first slide", () => {
-    const slides = buildSlides({ lang: "de", shop: "Testladen" });
-    const cue = slides[0]?.steps[0]?.cue ?? "";
-    expect(cue).toContain("Testladen");
-    expect(cue).toContain("?shop=");
-  });
-
   it("leaves no raw placeholder in any text or on any slide", () => {
     const slides = buildSlides({ lang: "de", shop: "Testladen" });
     expect(JSON.stringify(slides.map((d) => [d.title, d.steps]))).not.toMatch(

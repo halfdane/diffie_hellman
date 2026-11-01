@@ -11,19 +11,22 @@ export const de: SlideText<StepId, Slot> = {
         - Quantencomputer greifen die **Einwegfunktion** an
       `,
       read: `
-        Das Diffie-Hellman-Prinzip braucht eine Einwegfunktion: vorwärts leicht, rückwärts schwer.
-        Genau diese Eigenschaft nutzt ein Quantencomputer aus.
+        Erinnerst du dich? Der Schlüsseltausch braucht zwei Zutaten: eine Einwegfunktion (vorwärts leicht, rückwärts schwer) und die Kommutativität.
+        Ein Quantencomputer greift die erste Zutat an, die Einwegfunktion.
       `,
     },
     old: {
-      show: { line: "g^a mod p:  die Streifen verraten a" },
+      show: { line: "g^a mod p:  für Quantencomputer nicht mehr schwer" },
       speak: `
-        - Potenzieren mit Modulo: Streifenmuster -> **a** wird abgelesen
-        - Dasselbe Prinzip gilt für elliptische Kurven
+        - Die Formeln von vorhin sind **nicht quantensicher**: g hoch a modulo p
+        - Ein Quantencomputer kann sie rückwärts rechnen und findet **a**
+        - Dasselbe gilt für elliptische Kurven
       `,
       read: `
-        Bei g hoch a mod p zeigen die Streifen die geheime Zahl a.
-        Bei elliptischen Kurven ist es dasselbe Prinzip.
+        Die Rechnung g hoch a modulo p ist nicht quantensicher.
+        Ein Quantencomputer kann sie rückwärts rechnen und findet die geheime Zahl a.
+        Für elliptische Kurven gilt dasselbe.
+        Die Einwegfunktion ist dann keine mehr.
       `,
     },
     new: {

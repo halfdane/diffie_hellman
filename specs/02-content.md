@@ -18,8 +18,6 @@ interface StepText<Slot extends string> {
   show?: Partial<Record<Slot, string>>;  // named text slots the slide renders
   speak: string;                         // author narration, spoken form
   read?: string;                         // written text for self-learners (optional)
-  aside?: string;                        // extra for maths-minded readers (optional)
-  cue?: string;                          // stage direction for the author, never shown to the audience
 }
 
 interface SlideText<Id extends string, Slot extends string> {
@@ -39,7 +37,7 @@ const de: SlideText<StepId, Slot> = { title: "...", steps: { intro: {...}, "mod-
 
 ## Writing long texts
 
-- `speak`, `read`, `cue` and `aside` that do not fit on one code line are template literals, wrapped near column 120.
+- `speak` and `read` that do not fit on one code line are template literals, wrapped near column 120.
 - Lines break at sentence ends where possible; a sentence is split only when it alone is far too long.
 - A blank line starts a new paragraph. Single line breaks and indentation do not show (see `03-notes.md`).
 - Lists (`- `), `**bold**` and `*italic*` are available (see `03-notes.md`).
@@ -50,8 +48,6 @@ const de: SlideText<StepId, Slot> = { title: "...", steps: { intro: {...}, "mod-
 - `show` holds what the audience sees. Slots are named per slide. The slide module decides layout.
 - `speak` is the author's speaker note: a memory aid for orientation and structure, not a transcript. Short bullet points and key phrases, with `**bold**` for the words to hit. No fillers.
 - `read` is written prose for self-learners. It leads the reader in, then explains clearly. It addresses the reader with "du". It has no pointing gestures and no live moments. If missing, the self-learner view falls back to the title and `show` only. It never shows `speak`.
-- `aside` is shown in both the speaker view and the self-learner view.
-- `cue` is for the author only. Examples: "wait until everybody has the form open", "point at the participant by name".
 - Formulas in `show` slots use the formula markup of `11-design.md` (`^`, `_`, `*`, `mod`, `[a:...]`, `[b:...]`).
 - Text uses only the minus sign `-`. No en or em dashes.
 
@@ -67,7 +63,7 @@ const de: SlideText<StepId, Slot> = { title: "...", steps: { intro: {...}, "mod-
 
 ## Placeholders and URL options
 
-- Text fields may contain placeholders `{name}`. They are filled when a slide is bound to its text (`resolve` in `src/slides/define.ts`), in `title`, `show`, `speak`, `read`, `aside` and `cue`.
+- Text fields may contain placeholders `{name}`. They are filled when a slide is bound to its text (`resolve` in `src/slides/define.ts`), in `title`, `show`, `speak` and `read`.
 - `{shop}`: the shop of slide 2. Default `ebay`, set per workshop with `?shop=Name` (at most 24 characters, `src/deck/options.ts`).
   - Used on the shop sign, in its accessible name and in the visible texts of slide 3.
   - The narration (`speak`) keeps its own words for now (author decision: it will be reworked anyway).

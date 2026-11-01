@@ -28,15 +28,7 @@ Shared code:
 |---|---|---|
 | `pq-title` | 1 | Heading: "Und wenn es Quantencomputer gibt?". |
 | `pq-harvest` | 3 | Three cards with arrows: today, later, then. Recorded traffic is read later. |
-| `pq-stripes` | 4 | A 96 x 96 field. Cells with equal values form stripes. |
 | `pq-bridge` | 3 | The old one-way function falls. A new one is needed. |
-
-`pq-stripes` steps:
-
-1. `field`: the empty field and the formula.
-2. `paint`: the cells are painted from the top. The paint runs 1.8 seconds on the forward step only.
-3. `direction`: a dashed line follows one stripe.
-4. `other`: another secret, another direction.
 
 ## Block B: tools
 
@@ -44,7 +36,7 @@ Shared code:
 |---|---|---|
 | `pq-eq-real` | 3 | `2x + y = 15` and `x + y = 11` on a grid of whole numbers. The lines meet in (4, 7). |
 | `pq-eq-mod` | 4 | The same modulo 97 on a 97 x 97 field. Each equation marks 97 cells. |
-| `pq-distance` | 4 | The ring. Near 0 (up to 5 away), near 48, two zones. |
+| `pq-distance` | 4 | The ring. Near 0 (up to 24 away), near 48 (up to 24 away), two zones. |
 | `pq-add` | 4 | Two true equations add up to a true equation. Reduce modulo 97. Check. |
 
 ## Block C: the hard problem
@@ -87,9 +79,8 @@ Colours and shapes:
 - Slide texts are German. Code and specs are English.
 - `speak` holds bullet points with **bold** key words. It is not a script.
 - `read` is prose for the self-learner.
-- `cue` holds stage directions. `aside` is not used here.
 - Formulas in plain text slots use the formula markup. A text slot never holds `^`, braces or `[a:`.
-- Animations are CSS transitions between parts, or short canvas animations (stripes, candidates).
+- Animations are CSS transitions between parts, or short canvas animations (candidates).
 - `prefers-reduced-motion` turns the animations off.
 - Every step has a well-defined end state. `render(step)` after any history gives the same picture.
 
@@ -100,7 +91,7 @@ Colours and shapes:
 
 ## Tests
 
-- `tests/lwe.test.ts`: the model, all numbers that the texts quote, candidates, stripes, typed numbers.
+- `tests/lwe.test.ts`: the model, all numbers that the texts quote, candidates, typed numbers.
 - `tests/pq-slides.test.ts`: structure of the pq block, the ring, the candidate counter, the key table, the decoder.
 - The generic invariants of `tests/slide-invariants.test.ts` cover every pq slide: render of every step, same DOM after any history, class prefixes, no raw markup, no dashes.
 - `tests/tokens.test.ts`: contrast of `--pq-1` and `--pq-2` in both themes.

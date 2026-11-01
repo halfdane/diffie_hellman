@@ -3,7 +3,7 @@
  * Everything is a small integer: modulo 97 (the prime of slide 8), two unknowns, errors between -5 and +5.
  * The numbers are fixed by hand and checked by tests. Nothing is drawn at random.
  */
-import { G, modPow, P } from "./modpow";
+import { P } from "./modpow";
 
 export const Q = Number(P);
 /** A bit 1 shifts the right-hand side by this much: about half of the modulo number. */
@@ -258,25 +258,6 @@ export function pairCount(n: number): {
     exponent: digits.length - 1,
   };
 }
-
-/** The order of 17 modulo 97: the stripes repeat after this many steps (slide 8 shows it). */
-export const STRIPE_ORDER = Q - 1;
-
-const POWERS: number[] = Array.from({ length: STRIPE_ORDER }, (_, k) =>
-  Number(modPow(G, BigInt(k), P)),
-);
-
-/**
- * The picture of the quantum slide: the cell (x, y) holds 17^x * A^y mod 97, with A = 17^a mod 97.
- * That is 17^(x + a*y), so the value only depends on x + a*y: equal values lie on stripes.
- */
-export function stripeValue(x: number, y: number, a: number): number {
-  return POWERS[wrap(x + a * y, STRIPE_ORDER)] as number;
-}
-
-/** A = 17^a mod 97. */
-export const publicOf = (a: number): number =>
-  POWERS[wrap(a, STRIPE_ORDER)] as number;
 
 /** Sizes in bytes for the comparison slide (ML-KEM-768 and X25519). */
 export const SIZES = {

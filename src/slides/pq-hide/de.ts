@@ -40,12 +40,12 @@ export const de: SlideText<StepId, Slot> = {
     shift: {
       speak: `
         - Bei **1**: 48 auf die rechte Seite addieren
-        - 76 + 48 = 124, Rest 97 -> **27**
+        - 76 + 48 = 124, das ist über 97: 124 - 97 = **27**
         - Bei 0 bliebe die 76
         - 48 ist ungefähr die **Hälfte** von 97: der größtmögliche Abstand
       `,
       read: `
-        Bei einer 1 addiert Bob 48 zur rechten Seite: 76 plus 48 ist 124, und modulo 97 ist das 27.
+        Bei einer 1 addiert Bob 48 zur rechten Seite: 76 plus 48 ist 124. Das ist mehr als 97, also ziehst du 97 ab und bekommst 27.
         Bei einer 0 würde die 76 bleiben.
         48 ist ungefähr die Hälfte von 97, also der größtmögliche Abstand auf dem Ring.
       `,
@@ -61,7 +61,6 @@ export const de: SlideText<StepId, Slot> = {
         Von außen sieht man nur eine dieser Zahlen und weiß nicht, zu welchem Bit sie gehört.
         Prüfen könnte man es nur mit x und y.
       `,
-      cue: "Hier kurz warten: das ist der Kern des Verfahrens.",
     },
     send: {
       speak: `

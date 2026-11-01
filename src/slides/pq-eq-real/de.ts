@@ -25,7 +25,6 @@ export const de: SlideText<StepId, Slot> = {
         Jedes Paar (x, y), das passt, ist ein Punkt im Raster.
         Alle diese Punkte liegen auf einer Linie.
       `,
-      cue: "Schulwissen: nicht lange verweilen.",
     },
     eq2: {
       speak: `

@@ -64,7 +64,6 @@ export const de: SlideText<StepId, Slot> = {
         Sie bilden den öffentlichen Schlüssel.
         Die Zahlen x und y bleiben geheim, sie sind der geheime Schlüssel.
       `,
-      cue: "Auf die Farben zeigen: grün und durchgezogen = öffentlich, rot und doppelt = geheim.",
     },
   },
 };

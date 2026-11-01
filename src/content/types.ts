@@ -5,10 +5,6 @@ export interface StepText<Slot extends string = string> {
   speak: string;
   /** Written text for self-learners. */
   read?: string;
-  /** Extra for maths-minded readers. */
-  aside?: string;
-  /** Stage direction for the author. */
-  cue?: string;
 }
 
 export interface SlideText<Id extends string, Slot extends string> {

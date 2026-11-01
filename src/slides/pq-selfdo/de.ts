@@ -44,7 +44,6 @@ export const de: SlideText<StepId, Slot> = {
         Dann nennst du drei Zahlen.
         Wer Alices Geheimnis kennt, kann daraus dein Bit lesen.
       `,
-      cue: "Freiwillige aufrufen. Jede Person rechnet für sich. Kein Wort über das Bit, bis Alice es liest. Dann weiter mit dem nächsten Schritt.",
     },
     alice: {
       speak: `
@@ -58,7 +57,6 @@ export const de: SlideText<StepId, Slot> = {
         Sie liest daraus die Differenz und das Bit.
         Stimmt das Bit mit dem überein, das du dir ausgedacht hast, hast du alles richtig gemacht.
       `,
-      cue: "Die Felder haben den Fokus: Pfeiltasten wirken in den Feldern. Zum Weiterschalten kurz auf den Hintergrund klicken.",
     },
   },
 };

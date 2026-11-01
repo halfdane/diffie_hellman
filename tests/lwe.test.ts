@@ -12,7 +12,6 @@ import {
   mod,
   pairCount,
   parseResidue,
-  publicOf,
   Q,
   REAL_EQUATIONS,
   ROUNDS,
@@ -21,15 +20,12 @@ import {
   readTyped,
   ringDistance,
   SECRET,
-  STRIPE_ORDER,
   sentIn,
   solutionsMod,
   solutionsReal,
-  stripeValue,
   sumRaw,
   survivors,
 } from "../src/math/lwe";
-import { modPow } from "../src/math/modpow";
 
 describe("ring of residues", () => {
   it("wraps negative numbers", () => {
@@ -241,46 +237,6 @@ describe("how many pairs exist", () => {
       lead: 4,
       exponent: 508,
     });
-  });
-});
-
-describe("stripes (the quantum picture)", () => {
-  it("repeat after the order of 17 modulo 97, which is 96", () => {
-    expect(modPow(17n, BigInt(STRIPE_ORDER), 97n)).toBe(1n);
-    for (let k = 1; k < STRIPE_ORDER; k++)
-      expect(modPow(17n, BigInt(k), 97n)).not.toBe(1n);
-  });
-
-  it("equals the product 17^x * A^y mod 97", () => {
-    for (const a of [3, 5, 9]) {
-      const A = BigInt(publicOf(a));
-      for (let x = 0; x < STRIPE_ORDER; x += 7) {
-        for (let y = 0; y < STRIPE_ORDER; y += 11) {
-          const want =
-            (modPow(17n, BigInt(x), 97n) * modPow(A, BigInt(y), 97n)) % 97n;
-          expect(BigInt(stripeValue(x, y, a))).toBe(want);
-        }
-      }
-    }
-  });
-
-  it("is constant along the direction (-a, 1): the stripes", () => {
-    for (const a of [3, 5, 9]) {
-      for (let x = 0; x < STRIPE_ORDER; x += 5) {
-        for (let y = 0; y < STRIPE_ORDER - 1; y += 5) {
-          const v = stripeValue(x, y, a);
-          expect(stripeValue(x - a, y + 1, a)).toBe(v);
-        }
-      }
-    }
-  });
-
-  it("looks different for a different secret", () => {
-    let same = 0;
-    for (let x = 0; x < STRIPE_ORDER; x++)
-      for (let y = 0; y < STRIPE_ORDER; y++)
-        if (stripeValue(x, y, 5) === stripeValue(x, y, 9)) same++;
-    expect(same).toBeLessThan((STRIPE_ORDER * STRIPE_ORDER) / 10);
   });
 });
 

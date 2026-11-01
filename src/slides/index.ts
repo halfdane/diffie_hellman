@@ -28,7 +28,6 @@ export const SLIDE_ORDER = [
   "elliptic",
   "pq-title",
   "pq-harvest",
-  "pq-stripes",
   "pq-bridge",
   "pq-eq-real",
   "pq-eq-mod",

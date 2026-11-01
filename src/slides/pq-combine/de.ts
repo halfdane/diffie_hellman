@@ -54,7 +54,6 @@ export const de: SlideText<StepId, Slot> = {
         Bob sieht sie nicht, aber sie bleiben klein.
         Alice liest richtig, solange die Summe unter 24 bleibt, dem halben Weg von 0 zu 48.
       `,
-      cue: "Der Fehler 9 ist nur für uns sichtbar. Bob kennt ihn nicht.",
     },
   },
 };

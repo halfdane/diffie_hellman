@@ -285,16 +285,6 @@ body {
   }
 }
 
-.deck-note-cue {
-  font-style: italic;
-  color: var(--text-muted);
-}
-
-.deck-note-aside {
-  font-size: 0.9em;
-  color: var(--text-muted);
-}
-
 .deck-note-blocked {
   font-weight: 700;
 }

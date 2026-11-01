@@ -43,7 +43,7 @@ They run in any current browser and need no server and no third-party host at ru
 
 - Each slide is a folder in `src/slides/<id>/`.
 - `slide.ts` holds the steps and the drawing code.
-- `de.ts` holds the German text: what the slide shows (`show`), the narration (`speak`), stage directions (`cue`) and extras (`aside`).
+- `de.ts` holds the German text: what the slide shows (`show`), the narration (`speak`) and the text for self-learners (`read`).
 - The slide order is the list in `src/slides/index.ts`.
 - To add a step, add its id to `stepIds` in `slide.ts`, handle it in `render`, and add its text in every language file. The compiler reports a missing text.
 - A blank line in a narration starts a new paragraph in the notes.

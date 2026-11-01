@@ -17,7 +17,7 @@ export const NOTES_SHARE_MAX = 0.6;
 /** Share per arrow key press on the drag handle. */
 const NOTES_SHARE_KEY_STEP = 0.02;
 
-/** `read`: the text for self-learners. `stream`: the narration with `cue` and `aside`. */
+/** `read`: the text for self-learners. `stream`: the narration of the whole deck. */
 type PanelKind = "read" | "stream";
 
 export interface NotesPanel {
@@ -143,7 +143,6 @@ export function createNotesPanel(
       root.append(panel);
       onLayout();
     }
-    const step = defs[pos.slide]?.steps[pos.step];
     const parts: HTMLElement[] = [];
     if (blocked) {
       const p = document.createElement("p");
@@ -151,10 +150,6 @@ export function createNotesPanel(
       p.textContent = words.blocked;
       parts.push(p);
     }
-    parts.push(
-      ...renderText(step?.cue ?? "", "deck-note-cue"),
-      ...renderText(step?.aside ?? "", "deck-note-aside"),
-    );
     extras.replaceChildren(...parts);
     stream.update(flatIndex(counts, pos));
   }

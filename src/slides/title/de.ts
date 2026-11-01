@@ -5,7 +5,6 @@ export const de: SlideText<StepId, Slot> = {
   title: 'Das "S" in HTTPS',
   steps: {
     main: {
-      cue: "Laden in diesem Workshop: {shop}. Ändern mit ?shop=Name in der URL (zum Beispiel ?shop=otto.de).",
       show: { heading: 'Das "S" in HTTPS' },
       speak: `
         - Thema: das **"S"** in HTTPS = "sicher" = Verschlüsselung
@@ -22,8 +21,8 @@ export const de: SlideText<StepId, Slot> = {
         in Algebra niemals verstehen kann, aber das stimmt nicht.
 
         Um die grundlegenden Mechanismen zu verstehen, reicht **Mathematik aus der Schule**.
-        Du brauchst weder Gruppentheorie noch Vergleiche mit Farbtöpfen oder Zahnpastatuben.
-        Wir rechnen mit echten Zahlen und sehen selbst, wie es funktioniert.
+        Du brauchst weder Gruppentheorie noch Metaphern mit Farbtöpfen oder Zahnpastatuben.
+        Wir rechnen mit echten Zahlen um zu sehen, wie es funktioniert.
 
         Dein Mathe-Unterricht ist schon länger her? Kein Problem.
         Wir gehen alle Grundlagen Schritt für Schritt durch.

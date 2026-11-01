@@ -85,15 +85,6 @@ The goal is to show the mechanism, not to give security advice.
 - With `n` unknowns there are `97^n` pairs.
 - The slide shows 2, 3, 10 and 256 unknowns.
 
-## The stripes (slide pq-stripes)
-
-- The cell `(x, y)` holds `17^x * A^y mod 97`. `A` is `17^a mod 97`.
-- The order of 17 modulo 97 is 96. The picture has 96 x 96 cells.
-- The value depends on `x + a*y` only. Equal values lie on stripes.
-- The first picture uses `a = 2`. The last uses `a = 1`.
-- The slide does not explain how a quantum computer uses the stripes.
-- The speaker notes say that a quantum computer can use the stripe pattern.
-
 ## Typed numbers (slide pq-selfdo)
 
 - A typed number is whole digits, with spaces allowed, up to 9 digits.

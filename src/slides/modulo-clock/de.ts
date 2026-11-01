@@ -19,7 +19,6 @@ export const de: SlideText<StepId, Slot> = {
         Auf dieser Uhr stehen alle Zahlen, die bei "modulo 11" als Rest herauskommen können: 0 bis 10.
         In der Mitte steht dafür die Schreibweise **Z/11**.
       `,
-      cue: "Auf Z/11 in der Mitte zeigen.",
     },
     "hl-7": {
       speak: `

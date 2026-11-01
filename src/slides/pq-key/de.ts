@@ -37,7 +37,6 @@ export const de: SlideText<StepId, Slot> = {
         Alice kennt diesen Punkt nicht, wir sehen ihn nur von außen.
         Der Abstand zwischen Punkt und Zeiger ist die Summe der Fehler.
       `,
-      cue: "Langsam durchgehen: Auswahl, Bit, gesendete Zahlen, Differenz, Zeiger.",
     },
     "row-2": {
       speak: `

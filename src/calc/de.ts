@@ -8,7 +8,7 @@ export const de: CalcText = {
   exchangeHeading: "Schlüsseltausch",
   cipherHeading: "Naive Verschlüsselung (unsicher!)",
   cipherIntro:
-    "Jedes Zeichen wird per XOR mit einer Zahl verknüpft, die aus dem gemeinsamen Schlüssel K berechnet wird. Das ist nur zum Ausprobieren: echte Verschlüsselung muss viel mehr berücksichtigen, zum Beispiel Seitenkanalangriffe.",
+    "Jedes Zeichen wird mit einer Zahl verrechnet, die aus dem gemeinsamen Schlüssel K entsteht. Das ist nur zum Ausprobieren und nicht sicher: echte Verschlüsselung ist viel aufwendiger.",
   publicTag: "öffentlich",
   secretTag: "geheim",
   diceLabel: "Zufällige Ziffer anhängen",
@@ -20,23 +20,23 @@ export const de: CalcText = {
     },
     p: {
       label: "Modulo-Zahl p",
-      hint: "Auch diese Zahl denkt sich nur eine Person aus. Für den Workshop muss das keine Primzahl sein.",
+      hint: "Auch diese Zahl denkt sich nur eine Person aus. Für den Workshop muss das keine Primzahl sein, in der Praxis ist es eine.",
     },
     a: {
-      label: "Geheimer Schlüssel a",
+      label: "Geheimzahl a",
       hint: "Nicht verraten: das ist deine Geheimzahl.",
     },
     A: {
-      label: "Öffentlicher Schlüssel A = g^a mod p",
+      label: "Öffentlicher Wert A = g^a mod p",
       hint: "Diese Zahl sagst du deinem Partner.",
     },
     B: {
-      label: "Öffentlicher Schlüssel B deines Partners",
+      label: "Öffentlicher Wert B deines Partners",
       hint: "Hier trägst du die Zahl ein, die dein Partner dir sagt.",
     },
     K: {
       label: "Gemeinsamer Schlüssel K = B^a mod p",
-      hint: "Dein Partner sollte genau dieselbe Zahl haben. Zum Vergleichen darf man einmal luschern.",
+      hint: "Dein Partner sollte genau dieselbe Zahl haben. Zum Vergleichen darf man kurz hinschauen.",
     },
     plain: {
       label: "Nachricht",

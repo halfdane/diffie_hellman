@@ -12,6 +12,14 @@ export const de: SlideText<StepId, Slot> = {
         - hoch a: damit die beiden den gemeinsamen Schlüssel berechnen können
         - Modulo macht das ganze sicher wenn sie ihre Zwischenergebnisse austauschen
       `,
+      read: `
+        Jetzt wird klar, warum die Formel so aussieht: **f(a) = g^a mod p**.
+
+        - Alice und Bob einigen sich auf dieselben Zahlen g und p. Die dürfen alle kennen.
+        - Jeder wählt seine eigene geheime Zahl a.
+        - "Hoch a" sorgt dafür, dass beide am Ende denselben gemeinsamen Schlüssel ausrechnen können, egal in welcher Reihenfolge.
+        - "Modulo p" sorgt dafür, dass es sicher bleibt, wenn sie ihre Zwischenergebnisse austauschen.
+      `,
     },
   },
 };

@@ -16,8 +16,12 @@ export type Slot =
   | "nearHalf"
   | "zoneNote";
 
-const NEAR_ZERO = [92, 93, 94, 95, 96, 0, 1, 2, 3, 4, 5] as const;
-const NEAR_HALF = [43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53] as const;
+const range = (from: number, to: number): number[] =>
+  Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+/** The two zones of the ring (edge at 24.5): up to 24 steps from 0, or from 48. */
+const NEAR_ZERO = [...range(73, 96), ...range(0, 24)];
+const NEAR_HALF = range(25, 72);
 
 const STATES: Record<StepId, RingState> = {
   ring: { pointer: null, zones: false, marks: [], center: String(Q) },
@@ -26,7 +30,7 @@ const STATES: Record<StepId, RingState> = {
   zones: { pointer: null, zones: true, marks: [], center: "" },
 };
 
-/** Slide: the numbers 0 to 96 on a ring. Near 0 means bit 0, near 48 means bit 1. */
+/** Slide: the numbers 0 to 96 on a ring. Near 0 means bit 0, near 48 means bit 1. "Near" is at most 24 steps. */
 export const pqDistanceSlide = partsSlide<StepId, Slot>({
   id: "pq-distance",
   stepIds,

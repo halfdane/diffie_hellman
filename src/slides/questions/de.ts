@@ -7,7 +7,7 @@ export const de: SlideText<StepId, Slot> = {
     main: {
       show: { heading: "Fragen?" },
       speak: "Gibt's noch Fragen?",
-      cue: "Kann bei Zeitknappheit entfallen.",
+      read: "Gibt es noch Fragen? Dann schau in die Referenzen auf der nächsten Folie.",
     },
   },
 };

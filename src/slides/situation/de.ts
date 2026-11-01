@@ -56,10 +56,7 @@ export const de: SlideText<StepId, Slot> = {
         Sie ist es aber nicht.
         Dekodiert ergibt sie den Benutzernamen und das Passwort.
         Jeder, der die Anfrage unterwegs mitliest, kann das ebenfalls.
-      `,
-      aside: `
-        Base64 ist keine Verschlüsselung, sondern nur eine andere Schreibweise.
-        Jeder kann es ohne Schlüssel zurückverwandeln.
+        Base64 ist keine Verschlüsselung, sondern nur eine andere Schreibweise: Man kann sie ohne Schlüssel zurückverwandeln.
       `,
     },
     "same-key": {

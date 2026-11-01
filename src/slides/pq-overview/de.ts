@@ -74,7 +74,7 @@ export const de: SlideText<StepId, Slot> = {
       read: `
         Am Ende kennt Alice Bobs Bit, und das Bit ist nie über die Leitung gegangen.
         Bei Diffie-Hellman kennt keiner das Geheimnis des anderen, nur ein gemeinsames.
-        Das neue Verfahren heißt Key Encapsulation Mechanism, kurz KEM.
+        Ein solches Verfahren, mit dem zwei Seiten einen gemeinsamen Schlüssel vereinbaren, heißt Key Encapsulation Mechanism, kurz KEM.
         Die echte Version heißt ML-KEM.
       `,
     },

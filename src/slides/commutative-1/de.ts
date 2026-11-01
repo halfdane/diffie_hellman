@@ -11,12 +11,9 @@ export const de: SlideText<StepId, Slot> = {
         - Das sieht bei Potenzen so aus
       `,
       read: `
-        **Kommutativ** bedeutet: Die Reihenfolge einer Operation ändert das Ergebnis nicht.
-        Wir prüfen das hier an einem Beispiel mit verschachtelten Potenzen: (8^2)^4 und (8^4)^2.
-        Beide ergeben dasselbe, weil sie acht Achter miteinander multiplizieren.
-
-        Das heißt nicht, dass Potenzieren allgemein kommutativ ist.
-        Es geht um diese besondere Form: Eine Potenz wird noch einmal potenziert.
+        **Kommutativ** ist ein Fachwort und bedeutet nur: Die Reihenfolge ist egal.
+        Bei 2 + 3 und 3 + 2 kommt dasselbe heraus.
+        Wir schauen jetzt, wie das bei Potenzen aussieht: erst hoch 2 und dann hoch 4, oder erst hoch 4 und dann hoch 2.
       `,
     },
     "power-of-power": {
@@ -27,7 +24,8 @@ export const de: SlideText<StepId, Slot> = {
         - welche Zahl? acht hoch zwei 
       `,
       read: `
-        
+        Wir starten mit "8 hoch 2, das Ganze hoch 4".
+        Das heißt: Nimm die Zahl "8 hoch 2" und multipliziere sie viermal mit sich selbst.
       `,
     },
     "product-of-powers": {
@@ -37,6 +35,8 @@ export const de: SlideText<StepId, Slot> = {
         - und acht hoch zwei: die acht zweimal mit sich selbst multiplizieren
       `,
       read: `
+        Ausgeschrieben sind das vier mal die Zahl "8 hoch 2", miteinander multipliziert.
+        Und "8 hoch 2" ist ja einfach 8 mal 8.
       `,
     },
     "grouped-pairs": {
@@ -48,8 +48,9 @@ export const de: SlideText<StepId, Slot> = {
         - Klammern darf man beim Multiplizieren weglassen
       `,
       read: `
+        Wir ersetzen jede "8 hoch 2" durch 8 * 8.
+        Beim Multiplizieren sind Klammern egal, wir dürfen sie also weglassen.
       `,
-      cue: "Rhythmisch vorlesen.",
     },
     "no-brackets": {
       show: {
@@ -59,6 +60,7 @@ export const de: SlideText<StepId, Slot> = {
         - oder auch anders setzen
       `,
       read: `
+        Ohne Klammern stehen da acht Achten, alle miteinander multipliziert.
       `,
     },
     "grouped-fours": {
@@ -71,6 +73,8 @@ export const de: SlideText<StepId, Slot> = {
         - also **hoch 4**
       `,
       read: `
+        Dieselben acht Achten können wir auch anders zusammenfassen: zweimal vier Achten.
+        Vier Achten miteinander multipliziert ist "8 hoch 4".
       `,
     },
     "product-of-fours": {
@@ -81,6 +85,7 @@ export const de: SlideText<StepId, Slot> = {
         - also nochmal **hoch 2**
       `,
       read: `
+        Zweimal "8 hoch 4" miteinander multipliziert, das ist "8 hoch 4, das Ganze hoch 2".
       `,
     },
     swapped: {
@@ -94,6 +99,13 @@ export const de: SlideText<StepId, Slot> = {
         - Das ist der Mechanismus für den Schlüsseltausch
       `,
       read: `
+        Wir haben also gezeigt: "8 hoch 2, hoch 4" ist dasselbe wie "8 hoch 4, hoch 2".
+        Es ist egal, ob du zuerst hoch 2 rechnest und dann hoch 4, oder umgekehrt.
+        Beide Wege führen zu acht Achten, die miteinander multipliziert werden.
+
+        Das gilt auch, wenn wir am Ende modulo rechnen.
+        Streng bewiesen haben wir das hier nicht, es soll nur die Idee zeigen.
+        Genau diese Idee steckt im Schlüsseltausch.
       `,
     },
   },

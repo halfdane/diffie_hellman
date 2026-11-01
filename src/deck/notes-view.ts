@@ -1,4 +1,3 @@
-import { renderText } from "../content/render";
 import { el } from "../dom";
 import type { Channel } from "./channel";
 import { mountHelp } from "./help";
@@ -43,8 +42,7 @@ export function mountNotesView(
   });
   head.append(counter, timer, restart);
 
-  const extras = el("section", "deck-note-extras");
-  root.replaceChildren(head, extras, stream.element);
+  root.replaceChildren(head, stream.element);
   // The help of this window only: its key is not passed on, so it never shows on the projector.
   const help = mountHelp(root, words.help);
   document.title = words.notesView.pageTitle;
@@ -52,11 +50,6 @@ export function mountNotesView(
   function render(): void {
     const def = defs[pos.slide];
     counter.textContent = `${words.notesView.slide} ${pos.slide + 1}/${defs.length}: ${def?.title ?? ""}, ${words.notesView.step} ${pos.step + 1}/${counts[pos.slide] ?? 1}`;
-    const s = def?.steps[pos.step];
-    extras.replaceChildren(
-      ...renderText(s?.cue ?? "", "deck-note-cue"),
-      ...renderText(s?.aside ?? "", "deck-note-aside"),
-    );
     stream.update(flatIndex(counts, pos));
   }
 
