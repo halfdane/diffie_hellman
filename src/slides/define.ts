@@ -1,4 +1,4 @@
-import type { Lang, SlideText, StepText } from "../content/types";
+import type { Lang, SlideText } from "../content/types";
 import { fillVars, type Vars } from "../deck/options";
 import type { Slide, SlideDef } from "../deck/types";
 
@@ -12,28 +12,15 @@ export type Texts<Id extends string, Slot extends string> = {
   de: SlideText<Id, Slot>;
 } & Partial<Record<Exclude<Lang, "de">, SlideText<Id, Slot>>>;
 
-function fillStep<Slot extends string>(
-  step: StepText<Slot>,
-  vars: Vars,
-): StepText<Slot> {
-  const fill = (t: string | undefined) =>
-    t === undefined ? undefined : fillVars(t, vars);
-  const show = step.show
-    ? (Object.fromEntries(
-        Object.entries(step.show).map(([k, v]) => [
-          k,
-          fillVars(v as string, vars),
-        ]),
-      ) as Partial<Record<Slot, string>>)
-    : undefined;
-  return {
-    ...step,
-    ...(show ? { show } : {}),
-    speak: fillVars(step.speak, vars),
-    ...(step.read !== undefined ? { read: fill(step.read) } : {}),
-    ...(step.aside !== undefined ? { aside: fill(step.aside) } : {}),
-    ...(step.cue !== undefined ? { cue: fill(step.cue) } : {}),
-  };
+/** A copy of the text tree with the placeholders filled in every string, however deep. */
+function fillAll<T>(value: T, vars: Vars): T {
+  if (typeof value === "string") return fillVars(value, vars) as T;
+  if (value !== null && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([k, v]) => [k, fillAll(v, vars)]),
+    ) as T;
+  }
+  return value;
 }
 
 /**
@@ -46,17 +33,7 @@ export function resolve<Id extends string, Slot extends string>(
   lang: Lang,
   vars: Vars = {},
 ): SlideDef {
-  const source = texts[lang] ?? texts.de;
-  const steps = Object.fromEntries(
-    Object.entries(source.steps).map(([id, step]) => [
-      id,
-      fillStep(step as StepText<Slot>, vars),
-    ]),
-  ) as Record<Id, StepText<Slot>>;
-  const text: SlideText<Id, Slot> = {
-    title: fillVars(source.title, vars),
-    steps,
-  };
+  const text = fillAll(texts[lang] ?? texts.de, vars);
   return {
     id: mod.id,
     title: text.title,
