@@ -1,0 +1,43 @@
+/* Slide pq-error. Every class starts with `pq-error-`. */
+.pq-error-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  margin-top: 16px;
+}
+
+.pq-error-list {
+  display: grid;
+  gap: 14px;
+}
+
+.pq-error-list .pq-eq {
+  font-size: var(--text-h2);
+  gap: 0.3em;
+}
+
+.pq-error-final {
+  font-weight: 700;
+}
+
+.pq-error-list .pq-chip {
+  margin-left: 0.6em;
+}
+
+.pq-error-captions {
+  position: relative;
+  width: 100%;
+  min-height: 110px;
+  text-align: center;
+}
+
+.pq-error-captions .pq-part {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.pq-root .pq-error-caption {
+  margin: 0;
+}

@@ -1,0 +1,91 @@
+/* Slide pq-eq-real. Every class starts with `pq-eq-real-`. */
+.pq-eq-real-row {
+  display: grid;
+  grid-template-columns: 540px 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.pq-eq-real-board {
+  display: block;
+  width: 540px;
+  height: 548px;
+}
+
+.pq-eq-real-dot {
+  fill: var(--plot-axis);
+  opacity: 0.55;
+}
+
+.pq-eq-real-axis {
+  stroke: var(--plot-axis);
+  stroke-width: 0.07;
+}
+
+.pq-eq-real-axis-label {
+  fill: var(--text-muted);
+  text-anchor: middle;
+}
+
+.pq-eq-real-one {
+  fill: var(--pq-1);
+}
+
+.pq-eq-real-two {
+  fill: var(--pq-2);
+}
+
+.pq-eq-real-ring-halo {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 0.5;
+}
+
+.pq-eq-real-ring {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 0.2;
+}
+
+.pq-eq-real-side {
+  display: grid;
+  gap: 28px;
+}
+
+.pq-eq-real-item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 16px;
+  align-items: center;
+}
+
+.pq-eq-real-item--answer {
+  grid-template-columns: 1fr;
+  padding-top: 12px;
+  border-top: 3px solid var(--line);
+}
+
+.pq-eq-real-equation {
+  font-size: var(--text-lead);
+}
+
+.pq-root .pq-eq-real-note {
+  grid-column: 1 / -1;
+  margin: 0.2em 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-small);
+}
+
+/* The marker repeats the shape of the dots in the picture: circle for equation 1, square for 2. */
+.pq-eq-real-marker {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  background: var(--pq-1);
+  border-radius: 50%;
+}
+
+.pq-eq-real-marker--two {
+  background: var(--pq-2);
+  border-radius: 3px;
+}

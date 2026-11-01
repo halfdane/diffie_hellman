@@ -20,7 +20,7 @@ Status: approved.
 ## Colour tokens (`src/theme/tokens.css`)
 
 - Every colour token is `light-dark(light, dark)` or an alias of one. The used value follows `color-scheme`, which `data-theme` sets.
-- Roles: `--bg`, `--surface`, `--text`, `--text-muted`, `--line`, `--accent-a` (me / Alice, blue), `--accent-b` (X / Bob, orange), plot aliases (`--plot-dot`, `--plot-probe`, `--plot-axis`, `--plot-curve`, `--mark-a`, `--mark-b`), calculator fields (`--field-public-*`, `--field-secret-*`).
+- Roles: `--bg`, `--surface`, `--text`, `--text-muted`, `--line`, `--accent-a` (me / Alice, blue), `--accent-b` (X / Bob, orange), plot aliases (`--plot-dot`, `--plot-probe`, `--plot-axis`, `--plot-curve`, `--mark-a`, `--mark-b`), calculator fields (`--field-public-*`, `--field-secret-*`), post-quantum part (`--pq-1` bluish green, `--pq-2` reddish purple: two classes of dots and zones, always with a second cue such as shape or label).
 - Accents come from the Okabe-Ito palette, darkened in light mode for contrast. Blue and orange differ in hue, not in brightness. This is fine because meaning never depends on colour alone.
 - Contrast, checked by `tests/tokens.test.ts` in both themes: text 7:1, coloured text 4.5:1, graphics and borders 3:1.
 - Canvas code reads tokens through a hidden probe element (`themeColor`), because `light-dark()` only resolves when applied to a property.

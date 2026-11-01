@@ -1,0 +1,109 @@
+/* Slide pq-hide. Every class starts with `pq-hide-`. */
+.pq-hide-stage {
+  position: relative;
+  height: 190px;
+  margin-top: 24px;
+}
+
+.pq-hide-main,
+.pq-hide-both,
+.pq-hide-frame {
+  position: absolute;
+}
+
+.pq-hide-main {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-h1);
+}
+
+.pq-hide-main.pq-eq {
+  font-size: var(--text-h1);
+}
+
+.pq-hide-hidden {
+  font-weight: 700;
+}
+
+.pq-hide-frame {
+  inset: 22px 150px;
+  border: 3px solid var(--field-public-edge);
+  border-radius: 10px;
+  background: var(--field-public-bg);
+}
+
+.pq-hide-frame .pq-tag {
+  position: absolute;
+  top: -0.9em;
+  left: 0.7em;
+}
+
+/* Two possible versions side by side in time: the same equation, two right sides. */
+.pq-hide-both {
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 14px;
+}
+
+.pq-hide-both-line {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.pq-hide-both-line .pq-eq {
+  font-size: var(--text-h2);
+}
+
+.pq-hide-both-label {
+  text-align: right;
+  padding-right: 24px;
+  color: var(--text-muted);
+  font-size: var(--text-lead);
+}
+
+.pq-hide-aside {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  min-height: 100px;
+}
+
+.pq-hide-bit {
+  font-size: var(--text-lead);
+  font-weight: 700;
+}
+
+.pq-hide-shift {
+  font-size: var(--text-lead);
+}
+
+.pq-root .pq-hide-wire {
+  margin: 0;
+  font-size: var(--text-lead);
+  font-weight: 700;
+}
+
+.pq-hide-captions {
+  position: relative;
+  min-height: 100px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.pq-hide-captions .pq-part {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.pq-root .pq-hide-text {
+  margin: 0;
+}

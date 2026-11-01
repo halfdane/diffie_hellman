@@ -1,0 +1,232 @@
+/* The Bob form (bob.html). Every class starts with `bob`. Colours come from the design tokens only. */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.4;
+}
+
+.bob {
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.bob-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bob-title {
+  margin: 0.4em 0;
+}
+
+/* Theme switch: pressed means dark. The pressed state is shown by a filled dot, not by colour alone. */
+.bob-theme {
+  font: inherit;
+  padding: 6px 12px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.bob-theme::before {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.5em;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  vertical-align: -0.05em;
+}
+
+.bob-theme[aria-pressed="true"]::before {
+  background: currentcolor;
+}
+
+.bob-group {
+  box-sizing: border-box;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+
+/* Public is green with a solid edge, secret is red with a double edge: two cues, like the calculator. */
+.bob-group[data-kind="public"] {
+  border-color: var(--field-public-edge);
+  border-style: solid;
+  background: var(--field-public-bg);
+}
+
+.bob-group[data-kind="secret"] {
+  border-color: var(--field-secret-edge);
+  border-style: double;
+  border-width: 5px;
+  background: var(--field-secret-bg);
+}
+
+.bob-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 0.2em;
+  font-size: 1.25rem;
+}
+
+.bob-tag {
+  padding: 0 6px;
+  border: 1px solid currentcolor;
+  border-radius: 4px;
+  font-size: 0.65em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bob-group[data-kind="secret"] .bob-tag {
+  border-style: dashed;
+}
+
+.bob-hint {
+  margin: 0 0 0.6em;
+  font-size: 0.9em;
+}
+
+.bob-rows,
+.bob-bits {
+  display: grid;
+  gap: 8px;
+}
+
+.bob-bits {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  grid-template-columns: 1fr 1fr;
+}
+
+.bob-row,
+.bob-bit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.bob-row:has(:checked),
+.bob-bit:has(:checked) {
+  border-color: var(--text);
+  box-shadow: inset 6px 0 0 var(--text);
+}
+
+.bob-check,
+.bob-radio {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--text);
+}
+
+.bob-equation {
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.bob-steps {
+  display: grid;
+  gap: 4px;
+  font-size: 0.95rem;
+  font-variant-numeric: lining-nums;
+}
+
+.bob-step {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.bob-step-label {
+  min-width: 8.5em;
+  color: var(--text-muted);
+}
+
+.bob-step--empty {
+  color: var(--text-muted);
+}
+
+/* The three numbers that Bob says: big and bold, in the public look. */
+.bob-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.bob-number {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 3px solid var(--field-public-edge);
+  border-radius: 8px;
+  background: var(--bg);
+  text-align: center;
+}
+
+.bob-number-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.bob-number-value {
+  display: block;
+  min-height: 1.2em;
+  font-size: 2.4rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+}
+
+.bob-number-value:empty::before {
+  content: "?";
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.bob-status {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  font-weight: 700;
+}
+
+.bob-reset {
+  font: inherit;
+  padding: 8px 16px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.bob-check:focus-visible,
+.bob-radio:focus-visible,
+.bob-reset:focus-visible,
+.bob-theme:focus-visible {
+  outline: 3px solid var(--accent-a);
+  outline-offset: 2px;
+}

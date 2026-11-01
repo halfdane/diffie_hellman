@@ -1,0 +1,4 @@
+/* Slide pq-bridge. The lines are long, so they may wrap (formulas do not wrap by default). */
+[data-slide="pq-bridge"] .reveal-line .formula {
+  white-space: normal;
+}

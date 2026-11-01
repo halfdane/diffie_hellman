@@ -9,4 +9,11 @@ describe("build", () => {
       pages.index.replace(/index\.html$/, ""),
     );
   });
+
+  it("builds the Bob form as bob.html next to index.html (slide 35 names its address)", () => {
+    expect(pages.bob.endsWith("/bob.html")).toBe(true);
+    expect(pages.bob.replace(/bob\.html$/, "")).toBe(
+      pages.index.replace(/index\.html$/, ""),
+    );
+  });
 });

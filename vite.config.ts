@@ -5,12 +5,14 @@ const page = (name: string): string =>
   fileURLToPath(new URL(name, import.meta.url));
 
 /**
- * Two pages: the deck and the calculator. `calc.html` must stay next to `index.html`,
- * because the deck, the short URL and the QR code on slide 14 link to it.
+ * Three pages: the deck, the calculator and the Bob form. `calc.html` must stay next to
+ * `index.html`, because the deck, the short URL and the QR code on slide 14 link to it.
+ * `bob.html` sits there too (slide 35 names its address).
  */
 export const pages = {
   index: page("./index.html"),
   calc: page("./calc.html"),
+  bob: page("./bob.html"),
 };
 
 export default defineConfig({

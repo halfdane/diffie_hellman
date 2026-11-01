@@ -92,6 +92,8 @@ interface SlideModule<Id extends string, Slot extends string> {
 
 ## Step counts (from `notes/slides.md`, each slide module owns its own)
 
+The table covers the original 20 slides. The post-quantum slides are listed in `15-pq-slides.md`.
+
 | Slide | States |
 |---|---|
 | 1 | 1 |

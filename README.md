@@ -29,6 +29,7 @@ Um den Workshop vernünftig durchführen zu können brauchst du:
   - https://halfdane.github.io/diffie_hellman/calc.html
   - https://tinyurl.com/y4mua3o8
 - Formulare für den Workshop zum Ausdrucken: den DH-Rechner im Browser drucken (die Druckansicht zeigt nur den Schlüsseltausch)
+- Optional, für den Post-Quantum-Teil: das Bob-Formular https://halfdane.github.io/diffie_hellman/bob.html (Gleichungen ankreuzen, Bit wählen, drei Zahlen an Alice nennen)
 - 10 bis 20 W10
 - kleine Zettel, die als Plaintext-Protokoll benutzt werden können
 - Stifte, um die verschlüsselten Nachrichten aufs Plaintext-Protokoll zu schreiben
@@ -97,7 +98,7 @@ They run in any current browser and need no server and no third-party host at ru
 
 | Command | Purpose |
 |---|---|
-| `task dev` | Start the dev server (deck on `/`, calculator on `/calc.html`). |
+| `task dev` | Start the dev server (deck on `/`, calculator on `/calc.html`, Bob form on `/bob.html`). |
 | `task check` | Fast checks: format, lint, type check. |
 | `task test` | Full tests (runs `check` first). |
 | `task build` | Build the static site into `dist/`. |
@@ -131,10 +132,12 @@ They run in any current browser and need no server and no third-party host at ru
 - To add a step, add its id to `stepIds` in `slide.ts`, handle it in `render`, and add its text in every language file. The compiler reports a missing text.
 - A blank line in a narration starts a new paragraph in the notes.
 - The calculator is in `src/calc/`, the maths in `src/math/`.
+- The post-quantum part is the block of `pq-*` slides before the closing slides. Its toy model is `src/math/lwe.ts`. Specs: `specs/14-pq-model.md`, `15-pq-slides.md`, `16-pq-activity.md`.
 - The specs in `specs/` describe the behaviour. `notes/slides.md` holds the original walkthrough with the author.
 
 ## Deploying
 
 - Publish the content of `dist/` with GitHub Pages.
 - `calc.html` must stay next to `index.html`. The deck, the short URL and the QR code on slide 14 link to it.
+- `bob.html` also stays next to `index.html`. Slide 35 names its address.
 

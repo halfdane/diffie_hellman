@@ -8,10 +8,13 @@ Source of truth for slide content: `notes/slides.md`.
 This project is a workshop deck about Diffie-Hellman key exchange.
 The deck teaches with school maths and real numbers.
 The deck uses no analogies except the postcard (slide 3) and the billiard table (slide 17).
+The post-quantum part (slides after 17) uses no analogies at all. It uses small maths models.
 
 ## Goals
 
-- G1. The slide order is fixed (20 slides, see `notes/slides.md`).
+- G1. The slide order is fixed. The original walkthrough has 20 slides (see `notes/slides.md`).
+  The author lifted the limit of 20 slides for the post-quantum part (G25).
+  The slides of that part sit between slide 17 and the closing slides.
 - G2. The deck runs in a browser. Output is static HTML, JS and CSS.
 - G3. The deck is hosted on GitHub Pages.
 - G4. Navigation never crashes and never reaches an undefined state (see `01-navigation.md`).
@@ -35,6 +38,10 @@ The deck uses no analogies except the postcard (slide 3) and the billiard table 
 - G20. New neutral screenshot for slide 3: replaced by a staged HTTP request in text (see `04-static-slides.md`).
 - G21. Real modular arithmetic on slide 8 (BigInt) and fix of `17 + x mod 97`.
 - G22. A second language is prepared: one text file per slide and language, `?lang=` selects it. Only German exists.
+- G25. A post-quantum part explains one method (learning with errors, the idea of ML-KEM) with small numbers. See `14-pq-model.md` and `15-pq-slides.md`.
+- G26. The audience of that part does not know matrices. Tools are taught on their own slides first (equations, the ring, adding equations).
+- G27. The post-quantum part has an optional group activity on paper. See `16-pq-activity.md`.
+- G28. The model of that part is exact and tested. Slides quote numbers that the tests check.
 
 ## Tooling decisions
 
@@ -44,7 +51,7 @@ See `06-build.md`.
 
 - No PDF or PPTX export.
 - No author name, no date on any slide.
-- No change to slide order. 
+- No change to the order of the original 20 slides.
 - No offline use of the calculator is required beyond what a static page gives.
 - The license slide is not required (author decision).
 

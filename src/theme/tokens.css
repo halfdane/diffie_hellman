@@ -36,6 +36,11 @@
   --mark-a: var(--accent-a);
   --mark-b: var(--accent-b);
 
+  /* post-quantum part: two classes of dots and zones (equation 1 / 2, bit 0 / 1).
+     Bluish green and reddish purple from the Okabe-Ito palette. Shapes and labels carry the meaning too. */
+  --pq-1: light-dark(#00755a, #4ec9a3);
+  --pq-2: light-dark(#9c2f6e, #e58fc3);
+
   /* pictograms (slide 2): inner fills and the "Matrix" green behind the hacker.
      One value only: the pictograms always use the light colours (see intro/slide.css). */
   --picture-light: #ffffff;

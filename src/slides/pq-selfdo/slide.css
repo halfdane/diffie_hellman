@@ -1,0 +1,96 @@
+/* Slide pq-selfdo. Every class starts with `pq-selfdo-`. */
+.pq-selfdo-row {
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  gap: 56px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.pq-selfdo-rows {
+  display: grid;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.pq-selfdo-rows .pq-eq {
+  font-size: var(--text-h2);
+}
+
+.pq-selfdo-right {
+  position: relative;
+  min-height: 420px;
+}
+
+.pq-selfdo-right > .pq-part {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.pq-selfdo-steps {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.pq-selfdo-steps li {
+  margin-bottom: 0.5em;
+}
+
+.pq-selfdo-decoder {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.pq-selfdo-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.pq-selfdo-field {
+  display: grid;
+  gap: 4px;
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+
+.pq-selfdo-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 12px;
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-lead);
+  font-variant-numeric: lining-nums;
+}
+
+.pq-selfdo-input:focus-visible {
+  outline: 4px solid var(--accent-a);
+  outline-offset: 2px;
+}
+
+.pq-root .pq-selfdo-result {
+  grid-column: 1 / -1;
+  min-height: 1.4em;
+  margin: 4px 0 0;
+  font-weight: 700;
+}
+
+.pq-selfdo-ring {
+  width: 330px;
+  height: 330px;
+}
+
+.pq-root .pq-selfdo-url {
+  margin: 0.6em 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}

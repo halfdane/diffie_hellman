@@ -1,0 +1,88 @@
+/* Slide pq-decode. Every class starts with `pq-decode-`. */
+.pq-decode-row {
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  gap: 40px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.pq-decode-left {
+  display: grid;
+  gap: 22px;
+}
+
+.pq-decode-received {
+  position: relative;
+  height: 96px;
+}
+
+.pq-decode-frame {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--field-public-edge);
+  border-radius: 10px;
+  background: var(--field-public-bg);
+}
+
+.pq-decode-frame .pq-tag {
+  position: absolute;
+  top: -0.9em;
+  left: 0.7em;
+}
+
+.pq-decode-received .pq-eq {
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-h2);
+}
+
+.pq-decode-secret {
+  font-size: var(--text-lead);
+  font-weight: 700;
+}
+
+.pq-decode-calc {
+  position: relative;
+  height: 112px;
+}
+
+.pq-decode-calc .pq-part {
+  position: absolute;
+  left: 0;
+}
+
+.pq-decode-calc .pq-part:nth-child(1) {
+  top: 0;
+}
+
+.pq-decode-calc .pq-part:nth-child(n + 2) {
+  top: 58px;
+}
+
+.pq-decode-formula {
+  font-size: var(--text-lead);
+}
+
+.pq-decode-ring {
+  width: 440px;
+  height: 440px;
+}
+
+.pq-decode-captions {
+  position: relative;
+  min-height: 110px;
+}
+
+.pq-decode-captions .pq-part {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.pq-root .pq-decode-text {
+  margin: 0;
+}

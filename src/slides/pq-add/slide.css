@@ -1,0 +1,68 @@
+/* Slide pq-add. Every class starts with `pq-add-`. */
+.pq-add-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.pq-root .pq-add-intro {
+  margin: 0 0 0.3em;
+  align-self: start;
+  justify-self: start;
+}
+
+.pq-add-block {
+  display: grid;
+  gap: 6px;
+  font-size: var(--text-h2);
+}
+
+.pq-add-block .pq-eq {
+  font-size: var(--text-h2);
+}
+
+.pq-add-rule {
+  position: relative;
+  height: 0.8em;
+}
+
+.pq-add-plus {
+  position: absolute;
+  left: -0.9em;
+  top: -0.1em;
+  font-size: var(--text-h2);
+}
+
+.pq-add-line {
+  display: block;
+  margin-top: 0.4em;
+  border-top: 4px solid var(--text);
+}
+
+.pq-add-reduced {
+  font-weight: 700;
+}
+
+.pq-add-notes {
+  position: relative;
+  min-height: 130px;
+  width: 100%;
+  text-align: center;
+}
+
+.pq-add-notes .pq-part {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.pq-root .pq-add-note {
+  margin: 0.2em 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-small);
+}
+
+.pq-add-check {
+  font-size: var(--text-lead);
+}

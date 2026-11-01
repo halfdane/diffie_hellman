@@ -129,7 +129,24 @@ describe("every slide (invariants)", () => {
   });
 
   it("marks the host with data-slide and prefixes every class (slide id or shared block)", () => {
-    const shared = ["reveal", "formula", "heading", "calc"];
+    const shared = [
+      "reveal",
+      "formula",
+      "heading",
+      "calc",
+      // shared blocks of the post-quantum part (src/slides/pq-*.ts and pq-blocks.css)
+      "pq-part",
+      "pq-root",
+      "pq-eq",
+      "pq-num",
+      "pq-swap",
+      "pq-sym",
+      "pq-box",
+      "pq-tag",
+      "pq-chip",
+      "pq-ring",
+      "pq-compare",
+    ];
     for (const def of slides) {
       const host = document.createElement("div");
       const slide = def.create(host);

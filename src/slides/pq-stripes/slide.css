@@ -1,0 +1,59 @@
+/* Slide pq-stripes. Every class starts with `pq-stripes-`. */
+.pq-stripes-row {
+  display: grid;
+  grid-template-columns: 540px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.pq-stripes-plot {
+  position: relative;
+  width: 540px;
+  height: 540px;
+}
+
+.pq-stripes-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pq-stripes-axis {
+  position: absolute;
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+
+.pq-stripes-axis--x {
+  right: 0;
+  bottom: -34px;
+}
+
+.pq-stripes-axis--y {
+  left: -30px;
+  top: 0;
+}
+
+.pq-stripes-side {
+  display: grid;
+  gap: 0.2em;
+  align-content: start;
+}
+
+.pq-root .pq-stripes-text {
+  margin: 0.6em 0 0;
+}
+
+.pq-stripes-secrets {
+  position: relative;
+  height: 1.6em;
+}
+
+.pq-stripes-secrets .pq-part {
+  position: absolute;
+  inset: 0;
+}
+
+.pq-stripes-formula {
+  font-size: var(--text-lead);
+}

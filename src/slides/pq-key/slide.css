@@ -1,0 +1,133 @@
+/* Slide pq-key. Every class starts with `pq-key-`. Columns: round, pick, bit, sent (3 numbers), diff, bit. */
+.pq-key-table {
+  --pq-key-cols: 52px 136px 62px 270px 76px 62px;
+  display: grid;
+  gap: 4px;
+  justify-content: start;
+  margin-top: 4px;
+  font-size: var(--text-body);
+  font-variant-numeric: lining-nums;
+}
+
+.pq-key-row,
+.pq-key-bands {
+  display: grid;
+  grid-template-columns: var(--pq-key-cols);
+  align-items: center;
+  column-gap: 8px;
+}
+
+.pq-key-row {
+  min-height: 40px;
+  border-bottom: 2px solid var(--line);
+}
+
+.pq-key-row--head {
+  color: var(--text-muted);
+  font-size: var(--text-small);
+}
+
+/* The row of the current step: tinted, with a bar at its left edge. */
+.pq-key-row[data-current="true"] {
+  background: var(--surface);
+  box-shadow: inset 6px 0 0 var(--text);
+}
+
+.pq-key-cell {
+  text-align: center;
+}
+
+.pq-key-sent {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.pq-key-num {
+  text-align: right;
+  padding-right: 18px;
+}
+
+.pq-key-pick {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* A square is filled when Bob picked the row: filled or empty, not only a colour. */
+.pq-key-square {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 3px solid var(--text);
+  border-radius: 4px;
+}
+
+.pq-key-square[data-on="true"] {
+  background: var(--text);
+}
+
+/* The three bands name who knows what. Three line styles: dashed, solid, dotted. */
+.pq-key-bands {
+  min-height: 40px;
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+.pq-key-band {
+  box-sizing: border-box;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.pq-key-band--bob {
+  grid-column: 2 / 4;
+  border: 3px dashed var(--accent-b);
+}
+
+.pq-key-band--wire {
+  grid-column: 4 / 5;
+  border: 3px solid var(--field-public-edge);
+  background: var(--field-public-bg);
+}
+
+.pq-key-band--alice {
+  grid-column: 5 / 7;
+  border: 3px dotted var(--accent-a);
+}
+
+.pq-key-keyline {
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 24px;
+  margin-top: 6px;
+  font-size: var(--text-lead);
+}
+
+.pq-key-keybits {
+  padding: 2px 18px;
+  border: 4px double var(--field-secret-edge);
+  border-radius: 10px;
+  background: var(--field-secret-bg);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+/* The bits are the point of every row: bold in every step. */
+.pq-key-bit {
+  font-weight: 700;
+}
+
+.pq-key-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+.pq-key-ring {
+  align-self: center;
+  width: 340px;
+  height: 340px;
+}

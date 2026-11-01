@@ -1,0 +1,61 @@
+/* Slide pq-candidates. Every class starts with `pq-candidates-`. */
+.pq-candidates-row {
+  display: grid;
+  grid-template-columns: 540px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.pq-candidates-plot {
+  position: relative;
+  width: 540px;
+  height: 540px;
+}
+
+.pq-candidates-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pq-candidates-axis {
+  position: absolute;
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+
+.pq-candidates-axis--x {
+  right: 0;
+  bottom: -34px;
+}
+
+.pq-candidates-axis--y {
+  left: -30px;
+  top: 0;
+}
+
+.pq-candidates-side {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.pq-candidates-counter {
+  margin: 0 0 0.4em;
+  font-size: var(--text-lead);
+}
+
+.pq-candidates-count {
+  display: inline-block;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+}
+
+.pq-candidates-tolerance {
+  color: var(--text-muted);
+  font-size: var(--text-small);
+}
+
+.pq-root .pq-candidates-note {
+  margin: 0.4em 0 0;
+}

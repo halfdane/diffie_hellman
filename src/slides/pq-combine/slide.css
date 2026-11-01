@@ -1,0 +1,104 @@
+/* Slide pq-combine. Every class starts with `pq-combine-`. */
+.pq-combine-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.pq-combine-block {
+  display: grid;
+  gap: 8px;
+}
+
+.pq-combine-block .pq-eq {
+  font-size: var(--text-h2);
+}
+
+/* After the pick, the rows that Bob leaves out fade. */
+.pq-combine-block[data-picked="true"] .pq-eq[data-picked="false"] {
+  opacity: 0.3;
+}
+
+.pq-combine-block .pq-eq {
+  transition: opacity 0.5s ease-in-out;
+}
+
+.pq-combine-tick {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin-right: 0.5em;
+  align-self: center;
+  box-sizing: border-box;
+  border: 3px solid var(--text);
+  border-radius: 6px;
+}
+
+/* The sum row has no box: it only keeps the column. */
+.pq-combine-tick--blank {
+  visibility: hidden;
+}
+
+/* The check mark: drawn with borders, so it is a shape and not a colour. */
+.pq-combine-check {
+  position: absolute;
+  left: 9px;
+  top: 0;
+  width: 9px;
+  height: 20px;
+  box-sizing: border-box;
+  border-right: 5px solid var(--text);
+  border-bottom: 5px solid var(--text);
+  transform: rotate(40deg);
+}
+
+.pq-combine-block .pq-chip {
+  margin-left: 0.6em;
+}
+
+.pq-combine-rule {
+  position: relative;
+  height: 0.8em;
+}
+
+.pq-combine-plus {
+  position: absolute;
+  left: 0;
+  top: -0.2em;
+  font-size: var(--text-h2);
+}
+
+.pq-combine-line {
+  display: block;
+  margin: 0.4em 0 0 1.4em;
+  border-top: 4px solid var(--text);
+}
+
+.pq-combine-red {
+  font-weight: 700;
+}
+
+.pq-combine-captions {
+  position: relative;
+  width: 100%;
+  min-height: 130px;
+  text-align: center;
+}
+
+.pq-combine-captions .pq-part {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.pq-root .pq-combine-text {
+  margin: 0 0 0.2em;
+}
+
+.pq-combine-formula {
+  font-size: var(--text-lead);
+}

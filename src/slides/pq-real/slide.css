@@ -1,0 +1,51 @@
+/* Slide pq-real. Every class starts with `pq-real-`. */
+.pq-real-table {
+  --pq-compare-cols: 340px 1fr 1fr;
+}
+
+.pq-real-table .pq-compare-row {
+  padding: 4px 0;
+}
+
+.pq-real-bars {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.pq-real-bar {
+  display: grid;
+  grid-template-columns: 450px 1fr 130px;
+  column-gap: 20px;
+  align-items: center;
+  font-size: var(--text-small);
+}
+
+.pq-real-bar-label {
+  text-align: right;
+}
+
+.pq-real-bar-track {
+  display: block;
+  height: 28px;
+}
+
+.pq-real-bar-fill {
+  display: block;
+  width: calc(var(--share) * 100%);
+  min-width: 6px;
+  height: 100%;
+  border: 3px solid var(--text);
+  box-sizing: border-box;
+  background: var(--pq-1);
+}
+
+.pq-real-bar-value {
+  font-variant-numeric: lining-nums;
+  font-weight: 700;
+}
+
+.pq-root .pq-real-block {
+  margin: 22px 0 0;
+}

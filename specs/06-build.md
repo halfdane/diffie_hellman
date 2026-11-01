@@ -50,6 +50,7 @@ Status: approved.
 ```
 index.html        the deck
 calc.html         the calculator (must stay next to index.html)
+bob.html          the Bob form of the post-quantum part (next to index.html, see 16-pq-activity.md)
 specs/            specs, source of truth for behaviour
 notes/            walkthrough notes from the author (input for content), plus assets kept for reference
 src/
@@ -57,8 +58,9 @@ src/
   slides/<id>/    slide.ts (steps, drawing) and de.ts (text), one folder per slide
   slides/         shared slide blocks (heading, formula, reveal lines, canvas, animation helpers)
   calc/           calculator page
+  bob/            Bob form page
   content/        text types and the note renderer
-  math/           modPow, calculator, toy cipher
+  math/           modPow, calculator, toy cipher, the LWE toy model (lwe.ts)
   theme/          design tokens and base CSS
 public/           static assets (pictures, printable form)
 tests/
@@ -83,6 +85,8 @@ tests/
 
 - Deck-owned classes (stage, overview, notes) start with `deck-`. The calculator form keeps its `calc-` classes on slide 15, as a shared block.
 - Slide classes start with the slide id: `modulo-clock-mod`, `situation-plaintext`. Shared blocks use their block name: `reveal-line`, `formula-display`.
+- The post-quantum slides share blocks that start with `pq-` (`pq-part`, `pq-root`, `pq-eq`, `pq-num`, `pq-swap`, `pq-box`, `pq-tag`, `pq-chip`, `pq-ring`, `pq-compare`, `pq-sym`). The test lists them.
+- Rules for `<p>` and `<h3>` in slide CSS: `.deck-slide p` and `.deck-slide h3` set margins and sizes. A slide rule needs the prefix `.pq-root` to win.
 - Each slide that needs CSS has `slide.css` in its folder, imported from `slide.ts`. Shared blocks have their own CSS file next to the block.
 - Every slide host carries `data-slide="<id>"`. Slide CSS may use it as a scope.
 - State is expressed with attributes (`aria-current`, `data-*`), not with generic state classes like `highlight`.

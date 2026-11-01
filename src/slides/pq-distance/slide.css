@@ -1,0 +1,27 @@
+/* Slide pq-distance. Every class starts with `pq-distance-`. */
+.pq-distance-row {
+  display: grid;
+  grid-template-columns: 540px 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.pq-distance-ring {
+  width: 540px;
+  height: 540px;
+}
+
+.pq-distance-side {
+  position: relative;
+  min-height: 300px;
+}
+
+/* One text at a time, all in the same place. */
+.pq-root .pq-distance-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-size: var(--text-lead);
+}

@@ -1,0 +1,197 @@
+/* Shared blocks of the post-quantum part (slides pq-*). Shared classes start with `pq-`: part, root, eq, num, sym, box, tag, chip, ring. */
+.pq-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pq-root > h2 {
+  flex: none;
+}
+
+/* A part is visible or not. The step only sets data-shown, so the change can fade. */
+.pq-part {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease-in-out,
+    visibility 0.5s;
+}
+
+.pq-part[data-shown="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* One equation: cx x + cy y = rhs. Digits have the same width, so columns line up. */
+.pq-eq {
+  display: flex;
+  align-items: baseline;
+  gap: 0.28em;
+  font-size: var(--text-lead);
+  line-height: 1.3;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.pq-num {
+  display: inline-block;
+  min-width: 2.4ch;
+  text-align: right;
+}
+
+/* Two versions of one number on top of each other: a step fades from one to the other.
+   One grid cell holds both, so the baseline stays the baseline of the row. */
+.pq-swap {
+  display: inline-grid;
+  justify-items: end;
+  min-width: 3ch;
+}
+
+.pq-swap > .pq-num {
+  grid-area: 1 / 1;
+}
+
+/* Frames. Public is green with a solid edge, secret is red with a double edge: two cues, like in the calculator. */
+.pq-box {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0.8em 0.8em 0.5em;
+  border-radius: 10px;
+}
+
+.pq-box[data-kind="public"] {
+  border: 3px solid var(--field-public-edge);
+  background: var(--field-public-bg);
+}
+
+.pq-box[data-kind="secret"] {
+  border: 5px double var(--field-secret-edge);
+  background: var(--field-secret-bg);
+}
+
+.pq-tag {
+  position: absolute;
+  top: -0.9em;
+  left: 0.7em;
+  padding: 0 0.4em;
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pq-box[data-kind="public"] > .pq-tag {
+  border: 2px solid var(--field-public-edge);
+}
+
+.pq-box[data-kind="secret"] > .pq-tag {
+  border: 2px double var(--field-secret-edge);
+}
+
+/* A small number next to an equation, for example the error. Dashed, muted, small. */
+.pq-chip {
+  display: inline-block;
+  padding: 0 0.5em;
+  border: 2px dashed var(--line);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+/* The ring of residues (src/slides/pq-ring.ts). */
+.pq-ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pq-ring-tick {
+  stroke: var(--plot-axis);
+  stroke-width: 1;
+}
+
+.pq-ring-label {
+  fill: var(--text);
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.pq-ring-zones {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.pq-ring-zones[data-shown="true"] {
+  opacity: 1;
+}
+
+.pq-ring-zone {
+  stroke-width: 2;
+}
+
+.pq-ring-zone--0 {
+  fill: var(--pq-1);
+  fill-opacity: 0.28;
+  stroke: var(--pq-1);
+}
+
+.pq-ring-zone--1 {
+  fill: var(--pq-2);
+  fill-opacity: 0.28;
+  stroke: var(--pq-2);
+  stroke-dasharray: 6 3;
+}
+
+.pq-ring-zone-label {
+  fill: var(--text);
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.pq-ring-mark {
+  fill: var(--text);
+  stroke: var(--bg);
+  stroke-width: 1.5;
+}
+
+.pq-ring-center {
+  fill: var(--text);
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.pq-ring-pointer {
+  opacity: 0;
+  transition:
+    transform 1.2s ease-in-out,
+    opacity 0.4s ease-in-out;
+}
+
+.pq-ring-pointer[data-shown="true"] {
+  opacity: 1;
+}
+
+.pq-ring-needle {
+  stroke: var(--text);
+  stroke-width: 3;
+}
+
+.pq-ring-head {
+  fill: var(--plot-dot);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pq-part,
+  .pq-ring-zones,
+  .pq-ring-pointer {
+    transition: none;
+  }
+}
