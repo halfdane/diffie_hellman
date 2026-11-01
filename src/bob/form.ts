@@ -174,13 +174,10 @@ export function mountBob(
         ),
       );
       if (bit === 1) {
-        const shifted = work.reduced.rhs + HALF;
         steps.append(
           line(
             text.bitAdd,
-            `${work.reduced.rhs} + ${HALF} = ${shifted}${
-              shifted >= Q ? `, mod ${Q} = ${shifted % Q}` : ""
-            }`,
+            sumLine([work.reduced.rhs, HALF], work.reduced.rhs + HALF),
           ),
         );
       } else if (bit === 0) {

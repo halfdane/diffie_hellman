@@ -1,4 +1,4 @@
-import { publicOf, STRIPE_ORDER, stripeValue } from "../../math/lwe";
+import { publicOf, Q, STRIPE_ORDER, stripeValue } from "../../math/lwe";
 import { easeInOut, reducedMotion, tween } from "../anim";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
@@ -50,7 +50,7 @@ function draw(p: CanvasPaint, s: State, painted: number): void {
     const row = Math.floor(i / n);
     const x = i % n;
     const y = n - 1 - row;
-    ctx.globalAlpha = 0.08 + (0.92 * stripeValue(x, y, s.a)) / 97;
+    ctx.globalAlpha = 0.08 + (0.92 * stripeValue(x, y, s.a)) / Q;
     ctx.fillRect(x * cell, row * cell, cell + 0.6, cell + 0.6);
   }
   ctx.globalAlpha = 1;
@@ -118,21 +118,21 @@ export const pqStripesSlide = partsSlide<StepId, Slot>({
     const side = el("div", "pq-stripes-side");
     side.append(
       part("caption", el("p", "pq-stripes-text", slot(show, "caption"))),
-      part("cell", formula("17^x * A^y mod 97", "pq-stripes-formula")),
+      part("cell", formula(`17^x * A^y mod ${Q}`, "pq-stripes-formula")),
     );
     const secrets = el("div", "pq-stripes-secrets");
     secrets.append(
       part(
         "secret-first",
         formula(
-          `A = 17^{[a:${FIRST}]} mod 97 = ${publicOf(FIRST)}`,
+          `A = 17^{[a:${FIRST}]} mod ${Q} = ${publicOf(FIRST)}`,
           "pq-stripes-formula",
         ),
       ),
       part(
         "secret-other",
         formula(
-          `A = 17^{[a:${OTHER}]} mod 97 = ${publicOf(OTHER)}`,
+          `A = 17^{[a:${OTHER}]} mod ${Q} = ${publicOf(OTHER)}`,
           "pq-stripes-formula",
         ),
       ),

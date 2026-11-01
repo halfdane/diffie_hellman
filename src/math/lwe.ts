@@ -3,11 +3,11 @@
  * Everything is a small integer: modulo 97 (the prime of slide 8), two unknowns, errors between -5 and +5.
  * The numbers are fixed by hand and checked by tests. Nothing is drawn at random.
  */
-import { P } from "./modpow";
+import { G, modPow, P } from "./modpow";
 
 export const Q = Number(P);
 /** A bit 1 shifts the right-hand side by this much: about half of the modulo number. */
-export const HALF = 48;
+export const HALF = Math.floor(Q / 2);
 /** The largest error of one equation. */
 export const MAX_ERROR = 5;
 
@@ -16,7 +16,10 @@ export type Bit = 0 | 1;
 /** Alice's secret: the two unknowns. */
 export const SECRET = { x: 4, y: 7 } as const;
 
-export const mod = (n: number): number => ((n % Q) + Q) % Q;
+/** `n` as a residue in 0..m-1. Also for negative `n`. */
+const wrap = (n: number, m: number): number => ((n % m) + m) % m;
+
+export const mod = (n: number): number => wrap(n, Q);
 
 /** Distance of two residues on the ring 0..96. The ring closes: 96 and 0 are neighbours. */
 export function ringDistance(a: number, b: number): number {
@@ -174,9 +177,12 @@ export interface Round {
   bit: Bit;
 }
 
-/** Eight rounds, one key bit each. The first round is the worked example of the slides. */
+/** The worked example of the slides: the first of the eight rounds. */
+export const FIRST_ROUND: Round = { pick: [0, 2, 3], bit: 1 };
+
+/** Eight rounds, one key bit each. */
 export const ROUNDS: readonly Round[] = [
-  { pick: [0, 2, 3], bit: 1 },
+  FIRST_ROUND,
   { pick: [1, 3], bit: 0 },
   { pick: [0, 1, 2], bit: 1 },
   { pick: [0, 3], bit: 1 },
@@ -254,31 +260,23 @@ export function pairCount(n: number): {
 }
 
 /** The order of 17 modulo 97: the stripes repeat after this many steps (slide 8 shows it). */
-export const STRIPE_ORDER = 96;
-const GENERATOR = 17;
+export const STRIPE_ORDER = Q - 1;
 
-const POWERS: number[] = (() => {
-  const out: number[] = [];
-  let v = 1;
-  for (let i = 0; i < STRIPE_ORDER; i++) {
-    out.push(v);
-    v = (v * GENERATOR) % Q;
-  }
-  return out;
-})();
+const POWERS: number[] = Array.from({ length: STRIPE_ORDER }, (_, k) =>
+  Number(modPow(G, BigInt(k), P)),
+);
 
 /**
  * The picture of the quantum slide: the cell (x, y) holds 17^x * A^y mod 97, with A = 17^a mod 97.
  * That is 17^(x + a*y), so the value only depends on x + a*y: equal values lie on stripes.
  */
 export function stripeValue(x: number, y: number, a: number): number {
-  const k = (((x + a * y) % STRIPE_ORDER) + STRIPE_ORDER) % STRIPE_ORDER;
-  return POWERS[k] as number;
+  return POWERS[wrap(x + a * y, STRIPE_ORDER)] as number;
 }
 
 /** A = 17^a mod 97. */
 export const publicOf = (a: number): number =>
-  POWERS[((a % STRIPE_ORDER) + STRIPE_ORDER) % STRIPE_ORDER] as number;
+  POWERS[wrap(a, STRIPE_ORDER)] as number;
 
 /** Sizes in bytes for the comparison slide (ML-KEM-768 and X25519). */
 export const SIZES = {

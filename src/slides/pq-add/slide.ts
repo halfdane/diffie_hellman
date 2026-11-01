@@ -1,4 +1,4 @@
-import { combine, mod, ROWS, SECRET, sumRaw } from "../../math/lwe";
+import { combine, mod, Q, ROWS, SECRET, sumRaw } from "../../math/lwe";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
 import { equationRow, num, partsSlide, slot } from "../pq-parts";
@@ -45,7 +45,7 @@ export const pqAddSlide = partsSlide<StepId, Slot>({
 
     const left = reduced.cx * SECRET.x + reduced.cy * SECRET.y;
     const check = formula(
-      `${reduced.cx} * ${SECRET.x} + ${reduced.cy} * ${SECRET.y} = ${left} = ${mod(left)} mod 97`,
+      `${reduced.cx} * ${SECRET.x} + ${reduced.cy} * ${SECRET.y} = ${left} = ${mod(left)} mod ${Q}`,
       "pq-add-check",
     );
 

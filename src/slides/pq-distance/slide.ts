@@ -1,3 +1,4 @@
+import { Q } from "../../math/lwe";
 import { el } from "../dom";
 import { partsSlide, slot } from "../pq-parts";
 import { createRing, type RingState } from "../pq-ring";
@@ -19,7 +20,7 @@ const NEAR_ZERO = [92, 93, 94, 95, 96, 0, 1, 2, 3, 4, 5] as const;
 const NEAR_HALF = [43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53] as const;
 
 const STATES: Record<StepId, RingState> = {
-  ring: { pointer: null, zones: false, marks: [], center: "97" },
+  ring: { pointer: null, zones: false, marks: [], center: String(Q) },
   "near-zero": { pointer: null, zones: false, marks: NEAR_ZERO, center: "" },
   "near-half": { pointer: null, zones: false, marks: NEAR_HALF, center: "" },
   zones: { pointer: null, zones: true, marks: [], center: "" },

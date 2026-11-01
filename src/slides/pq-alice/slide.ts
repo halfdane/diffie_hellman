@@ -1,4 +1,4 @@
-import { mod, ROWS, SECRET } from "../../math/lwe";
+import { mod, Q, ROWS, SECRET } from "../../math/lwe";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
 import { box, equationRow, num, partsSlide, signed, slot } from "../pq-parts";
@@ -21,7 +21,7 @@ const rawLeft = (FIRST?.cx ?? 0) * SECRET.x + (FIRST?.cy ?? 0) * SECRET.y;
 
 /** The formula line under the caption of a step, if there is one. */
 const FORMULA: Partial<Record<StepId, string>> = {
-  exact: `${FIRST?.cx} * ${SECRET.x} + ${FIRST?.cy} * ${SECRET.y} = ${rawLeft} = ${mod(rawLeft)} mod 97`,
+  exact: `${FIRST?.cx} * ${SECRET.x} + ${FIRST?.cy} * ${SECRET.y} = ${rawLeft} = ${mod(rawLeft)} mod ${Q}`,
   errors: `${FIRST?.exact} ${FIRST && FIRST.error < 0 ? "-" : "+"} ${Math.abs(FIRST?.error ?? 0)} = ${FIRST?.rhs}`,
 };
 
