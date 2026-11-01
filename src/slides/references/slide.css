@@ -1,4 +1,4 @@
-/* Slide 20. Every class starts with `references-`. Long URLs: smaller type, and they may break. */
+/* Slide `references`. Every class starts with `references-`. Long URLs: smaller type, and they may break. */
 .references-list {
   font-size: var(--text-small);
   overflow-wrap: anywhere;

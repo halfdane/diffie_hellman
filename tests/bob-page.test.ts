@@ -83,7 +83,7 @@ describe("Bob form", () => {
     expect(text).toContain("76 + 48 = 124, mod 97 = 27");
   });
 
-  it("gives Alice the bit back for every choice, read like on slide 35", () => {
+  it("gives Alice the bit back for every choice, read like on the `pq-selfdo` slide", () => {
     for (let mask = 1; mask < 16; mask++) {
       for (const b of [0, 1] as const) {
         document.body.innerHTML = "";

@@ -10,7 +10,7 @@ describe("build", () => {
     );
   });
 
-  it("builds the Bob form as bob.html next to index.html (slide 35 names its address)", () => {
+  it("builds the Bob form as bob.html next to index.html (the `pq-selfdo` slide names its address)", () => {
     expect(pages.bob.endsWith("/bob.html")).toBe(true);
     expect(pages.bob.replace(/bob\.html$/, "")).toBe(
       pages.index.replace(/index\.html$/, ""),

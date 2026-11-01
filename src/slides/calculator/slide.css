@@ -1,4 +1,4 @@
-/* Slide 14. Every class starts with `calculator-`. Links on the left, a big QR code on the right. */
+/* Slide `calculator`. Every class starts with `calculator-`. Links on the left, a big QR code on the right. */
 .calculator-body {
   display: flex;
   align-items: center;

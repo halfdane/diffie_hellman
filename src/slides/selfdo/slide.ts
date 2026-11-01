@@ -13,7 +13,7 @@ export type Slot = "partnerA" | "partnerB";
 let instances = 0;
 
 /**
- * Slide 15: hands-on key exchange. Two live key exchange forms side by side, the same code
+ * Slide `selfdo`: hands-on key exchange. Two live key exchange forms side by side, the same code
  * as the calculator page (`src/calc/form.ts`), so the slide and the page never differ.
  */
 export const selfdoSlide: SlideModule<StepId, Slot> = {

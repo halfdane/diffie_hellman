@@ -480,7 +480,7 @@ export class Deck {
 
       const thumb = document.createElement("div");
       thumb.className = "deck-thumb";
-      // A thumbnail is a picture: no focus, no tab stops (slide 15 has live form fields).
+      // A thumbnail is a picture: no focus, no tab stops (the `selfdo` slide has live form fields).
       thumb.setAttribute("inert", "");
       const inner = document.createElement("div");
       inner.className = "deck-thumb-inner deck-slide";

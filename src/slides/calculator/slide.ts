@@ -6,7 +6,7 @@ export const stepIds = ["main"] as const;
 export type StepId = (typeof stepIds)[number];
 export type Slot = "heading" | "url" | "shortUrl" | "qrAlt";
 
-/** Slide 14: where to find the calculator. */
+/** Calculator slide: where to find the calculator. */
 export const calculatorSlide: SlideModule<StepId, Slot> = {
   id: "calculator",
   stepIds,

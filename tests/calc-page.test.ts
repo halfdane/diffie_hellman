@@ -196,7 +196,7 @@ describe("theme switch", () => {
   });
 });
 
-describe("embedded form (slide 15)", () => {
+describe("embedded form (`selfdo` slide)", () => {
   function embed(prefix: string) {
     const root = document.createElement("div");
     document.body.append(root);

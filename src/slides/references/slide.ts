@@ -44,7 +44,7 @@ const groups: readonly Group[] = [
   },
 ];
 
-/** Slide 20: references. The license part of the old slide is gone (author decision). */
+/** References slide. The license part of the old slide is gone (author decision). */
 export const referencesSlide: SlideModule<StepId, Slot> = {
   id: "references",
   stepIds,
