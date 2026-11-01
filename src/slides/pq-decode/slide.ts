@@ -1,4 +1,13 @@
-import { combine, hide, mod, ROUNDS, ROWS, read, SECRET } from "../../math/lwe";
+import {
+  combine,
+  FIRST_ROUND,
+  hide,
+  mod,
+  Q,
+  ROWS,
+  read,
+  SECRET,
+} from "../../math/lwe";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
 import { box, equationRow, partsSlide, slot } from "../pq-parts";
@@ -20,10 +29,9 @@ export type Slot =
   | "capRing"
   | "capOther";
 
-const ROUND = ROUNDS[0];
-const SUM = combine(ROWS, ROUND?.pick ?? []);
-const SENT = hide(SUM, ROUND?.bit ?? 1);
-const ALT = hide(SUM, ROUND?.bit === 1 ? 0 : 1);
+const SUM = combine(ROWS, FIRST_ROUND.pick);
+const SENT = hide(SUM, FIRST_ROUND.bit);
+const ALT = hide(SUM, FIRST_ROUND.bit === 1 ? 0 : 1);
 const READ = read(SENT);
 const READ_ALT = read(ALT);
 const RAW_LEFT = SENT.cx * SECRET.x + SENT.cy * SECRET.y;
@@ -85,21 +93,21 @@ export const pqDecodeSlide = partsSlide<StepId, Slot>({
       part(
         "left",
         formula(
-          `${SENT.cx} * ${SECRET.x} + ${SENT.cy} * ${SECRET.y} = ${RAW_LEFT} = ${READ.left} mod 97`,
+          `${SENT.cx} * ${SECRET.x} + ${SENT.cy} * ${SECRET.y} = ${RAW_LEFT} = ${READ.left} mod ${Q}`,
           "pq-decode-formula",
         ),
       ),
       part(
         "diff",
         formula(
-          `${SENT.rhs} - ${READ.left} = ${SENT.rhs - READ.left} = ${READ.d} mod 97`,
+          `${SENT.rhs} - ${READ.left} = ${SENT.rhs - READ.left} = ${READ.d} mod ${Q}`,
           "pq-decode-formula",
         ),
       ),
       part(
         "diffAlt",
         formula(
-          `${ALT.rhs} - ${READ_ALT.left} = ${mod(ALT.rhs - READ_ALT.left)} mod 97`,
+          `${ALT.rhs} - ${READ_ALT.left} = ${mod(ALT.rhs - READ_ALT.left)} mod ${Q}`,
           "pq-decode-formula",
         ),
       ),

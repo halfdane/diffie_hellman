@@ -1,4 +1,4 @@
-import { combine, HALF, hide, ROUNDS, ROWS } from "../../math/lwe";
+import { combine, FIRST_ROUND, HALF, hide, Q, ROWS } from "../../math/lwe";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
 import { box, equationRow, num, partsSlide, slot } from "../pq-parts";
@@ -20,9 +20,8 @@ export type Slot =
   | "capBoth"
   | "capSend";
 
-const ROUND = ROUNDS[0];
-const BIT = ROUND?.bit ?? 1;
-const SUM = combine(ROWS, ROUND?.pick ?? []);
+const BIT = FIRST_ROUND.bit;
+const SUM = combine(ROWS, FIRST_ROUND.pick);
 const HIDDEN = hide(SUM, BIT);
 
 /** Slide: Bob adds 0 or 48 to the right side. The sender sees only one number. */
@@ -76,7 +75,7 @@ export const pqHideSlide = partsSlide<StepId, Slot>({
     const shift = part(
       "shift",
       formula(
-        `${SUM.rhs} + ${HALF} = ${SUM.rhs + HALF} = ${HIDDEN.rhs} mod 97`,
+        `${SUM.rhs} + ${HALF} = ${SUM.rhs + HALF} = ${HIDDEN.rhs} mod ${Q}`,
         "pq-hide-shift",
       ),
     );

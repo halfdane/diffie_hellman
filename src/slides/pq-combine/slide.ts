@@ -1,4 +1,4 @@
-import { errorOf, ROUNDS, ROWS, reduce, sumRaw } from "../../math/lwe";
+import { errorOf, FIRST_ROUND, Q, ROWS, reduce, sumRaw } from "../../math/lwe";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
 import { equationRow, num, partsSlide, signed, slot } from "../pq-parts";
@@ -15,7 +15,7 @@ export type Slot =
   | "capError";
 
 /** Bob's first round: he picks rows 1, 3 and 4 (the worked example of the next slides). */
-const PICK = ROUNDS[0]?.pick ?? [];
+const PICK = FIRST_ROUND.pick;
 const RAW = sumRaw(ROWS, PICK);
 const RED = reduce(RAW);
 const ERRORS = PICK.map((i) => ROWS[i]?.error ?? 0);
@@ -82,7 +82,7 @@ export const pqCombineSlide = partsSlide<StepId, Slot>({
     cap(
       "reduce",
       "capReduce",
-      `${RAW.cy} mod 97 = ${RED.cy},  ${RAW.rhs} mod 97 = ${RED.rhs}`,
+      `${RAW.cy} mod ${Q} = ${RED.cy},  ${RAW.rhs} mod ${Q} = ${RED.rhs}`,
     );
     cap("error", "capError", `${ERRORS.join(" + ")} = ${errorOf(PICK)}`);
 

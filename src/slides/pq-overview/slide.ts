@@ -1,4 +1,4 @@
-import { ROUNDS, ROWS } from "../../math/lwe";
+import { FIRST_ROUND, ROWS } from "../../math/lwe";
 import { el } from "../dom";
 import { formula } from "../formula-markup";
 import { box, partsSlide, slot } from "../pq-parts";
@@ -21,7 +21,7 @@ export type Slot =
   | "s3Result"
   | "doneText";
 
-const BIT = ROUNDS[0]?.bit ?? 0;
+const BIT = FIRST_ROUND.bit;
 
 /** Slide: the three steps of the exchange between Alice and Bob, from the top down. */
 export const pqOverviewSlide = partsSlide<StepId, Slot>({
