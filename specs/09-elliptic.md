@@ -13,7 +13,6 @@ Replaces the old JSXGraph slide `elliptic2.js`. Built by hand in SVG (author dec
 - Earlier tangents fade. The current tangent is drawn in full.
 - Jump arrows fade too, with the next key press: as soon as a newer tangent shows.
 - Step `move`: the curve morphs back to the fixed curve `a = -3`, `b = 4`, and point 0 glides to `x = 2.4` on the upper half, in 2 s (`SAFE` in `model.ts`). The values were picked once by a search: integer a and b (needed for the modulo view), five bounces stay in view, no point lands near an earlier one, the bounces change sides of the x axis three times, and the behaviour stays close to the earlier fixed curve (-2.5, 5). Nothing is computed on the fly (author decision).
-- Dev builds print the current setting to the console as `?curve=a,b,x,upper|lower` when a slider or point 0 moves. The same URL parameter replaces the fixed setting in dev builds, to try values.
 - Five bounces. The step `commute` rings point 2 (me), point 3 (X) and point 5 (both). There is no legend (author decision): the narration explains the rings. Rings differ in colour and in style (solid, dashed), so colour is not the only cue.
 - Two more steps show the same curve modulo 97 (the prime of slide 8):
   - `mod-space`: the real picture cross-fades into a 97 x 97 field with every point of the curve (100 points incl. the point at infinity, which is not drawn). Point 0 is the fixed point (34, 55), and the five bounces are drawn as arrows from point to point. Tangents are left out (author decision). Older arrows fade like in the real view.

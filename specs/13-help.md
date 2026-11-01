@@ -32,7 +32,7 @@ The text is German and lives in `src/deck/help.ts`. The lists come from the code
 - Keys: `ACTIONS` and `keysFor` in `src/deck/keys.ts` read the key map. Every key needs a label in `KEY_LABELS`. Every action needs a text in `ACTION_TEXT` (the type checks it).
 - URL parameters: `URL_PARAMS` in `src/deck/options.ts` names them. `PARAM_TEXT` needs an example and a text for each (the type checks it).
 - Features: `FEATURE_TEXT`, written by hand.
-- Dev-only and internal parameters (`?curve=`, `?view=notes`) are not listed.
+- Dev-only and internal parameters (`?view=notes`) are not listed.
 
 ## Notes window
 
