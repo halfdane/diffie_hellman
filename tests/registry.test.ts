@@ -19,8 +19,10 @@ describe("slide registry", () => {
   });
 
   it("builds the same deck again for another shop", () => {
-    expect(buildSlides({ lang: "de", shop: "x" }).map((s) => s.id)).toEqual([
-      ...SLIDE_ORDER,
-    ]);
+    expect(
+      buildSlides({ lang: "de", shop: "x", style: "kurzgesagt" }).map(
+        (s) => s.id,
+      ),
+    ).toEqual([...SLIDE_ORDER]);
   });
 });

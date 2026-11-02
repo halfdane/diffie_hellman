@@ -55,6 +55,7 @@ export const introSlide: SlideModule<StepId, Slot> = {
       );
 
     const textOf = (key: TextKey): string => slot(key);
+    const style = slot("pictureStyle");
 
     const scene = el("div", "intro-scene");
     const line = el("div", "intro-line");
@@ -69,6 +70,7 @@ export const introSlide: SlideModule<StepId, Slot> = {
           role[cast].picture,
           slot(role[cast].alt),
           slot("shopSign"),
+          style,
         );
         pic.classList.add("intro-picture", `intro-picture--${cast}`);
         actor.append(pic);
@@ -78,7 +80,7 @@ export const introSlide: SlideModule<StepId, Slot> = {
 
     const codebooks = ["left", "right"].map((side) => {
       const book = el("div", `intro-codebook intro-codebook--${side}`);
-      const pic = picture("codebook", slot("codebookAlt"));
+      const pic = picture("codebook", slot("codebookAlt"), "", style);
       pic.classList.add("intro-picture");
       book.append(pic);
       return book;

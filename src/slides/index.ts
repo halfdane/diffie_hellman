@@ -1,5 +1,5 @@
 import type { SlideText } from "../content/types";
-import { DEFAULT_SHOP, type DeckOptions } from "../deck/options";
+import { DEFAULT_SHOP, DEFAULT_STYLE, type DeckOptions } from "../deck/options";
 import type { SlideDef } from "../deck/types";
 import { resolve, type SlideModule, type Texts } from "./define";
 
@@ -113,9 +113,13 @@ if (unlisted.length > 0)
   throw new Error(`Slides missing in SLIDE_ORDER: ${unlisted.join(", ")}`);
 
 export function buildSlides(
-  options: DeckOptions = { lang: "de", shop: DEFAULT_SHOP },
+  options: DeckOptions = {
+    lang: "de",
+    shop: DEFAULT_SHOP,
+    style: DEFAULT_STYLE,
+  },
 ): SlideDef[] {
-  const vars = { shop: options.shop };
+  const vars = { shop: options.shop, style: options.style };
   return SLIDE_ORDER.map((folder) => {
     const entry = registry.get(folder);
     if (!entry)

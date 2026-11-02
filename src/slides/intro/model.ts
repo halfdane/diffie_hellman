@@ -47,8 +47,11 @@ export type AltKey =
   | "villainAlt"
   | "codebookAlt";
 
-/** `shopSign` is the word on the shop sign (a brand name, so it is text, not part of the picture). */
-export type Slot = TextKey | AltKey | "shopSign";
+/**
+ * `shopSign` is the word on the shop sign (a brand name, so it is text, not part of the picture).
+ * `pictureStyle` names the drawing style (`?style=`), filled in from the URL option.
+ */
+export type Slot = TextKey | AltKey | "shopSign" | "pictureStyle";
 
 type Cast = "normal" | "bond";
 export type Pos = "client" | "middle" | "server" | "hacker";

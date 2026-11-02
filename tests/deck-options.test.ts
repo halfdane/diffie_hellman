@@ -17,13 +17,17 @@ const render = (
 
 describe("deck options", () => {
   it("puts the shop name on the sign, in its accessible name and in the slide texts", () => {
-    const slides = buildSlides({ lang: "de", shop: "Testladen" });
+    const slides = buildSlides({
+      lang: "de",
+      shop: "Testladen",
+      style: "kurzgesagt",
+    });
     const intro = render(slides, "intro", 1);
-    expect(intro.querySelector(".intro-pic--shop text")?.textContent).toBe(
-      "Testladen",
-    );
     expect(
-      intro.querySelector(".intro-pic--shop")?.getAttribute("aria-label"),
+      intro.querySelector(".intro-pic--shop .intro-pic-sign")?.textContent,
+    ).toBe("Testladen");
+    expect(
+      intro.querySelector(".intro-pic--shop img")?.getAttribute("alt"),
     ).toContain("Testladen");
     const situation = slides.find((d) => d.id === "situation");
     const last = render(
@@ -35,7 +39,11 @@ describe("deck options", () => {
   });
 
   it("leaves no raw placeholder in any text or on any slide", () => {
-    const slides = buildSlides({ lang: "de", shop: "Testladen" });
+    const slides = buildSlides({
+      lang: "de",
+      shop: "Testladen",
+      style: "kurzgesagt",
+    });
     expect(JSON.stringify(slides.map((d) => [d.title, d.steps]))).not.toMatch(
       /\{shop\}/,
     );
@@ -49,8 +57,9 @@ describe("deck options", () => {
   it("uses the default shop without options", () => {
     const slides = buildSlides();
     expect(
-      render(slides, "intro", 1).querySelector(".intro-pic--shop text")
-        ?.textContent,
+      render(slides, "intro", 1).querySelector(
+        ".intro-pic--shop .intro-pic-sign",
+      )?.textContent,
     ).toBe("ebay");
   });
 });

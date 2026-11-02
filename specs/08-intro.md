@@ -6,7 +6,7 @@ Replaces the old canvas animation `intro.js`.
 ## Behaviour
 
 - 21 steps. Narration per step is in `src/slides/intro/de.ts` (verbatim from the author). The old code had 20; the author's pauses give 21.
-- The slide is plain DOM and CSS, not a canvas. Pictures are inline SVG pictograms (`src/slides/intro/pictures.ts`) with `role="img"` and an accessible name. Numbers are text, so screen readers and the notes can read them.
+- The slide is plain DOM and CSS, not a canvas. Pictures are `<img>` elements (`src/slides/intro/pictures.ts`) with an alt text. Numbers are text, so screen readers and the notes can read them.
 - All behaviour is a table of changes per step in `src/slides/intro/model.ts` (`CHANGES`). A step lists only what is new. Scenes are built by applying the changes in order, so `sceneAt(step)` is pure and independent of history.
 - Appearance and motion come from data attributes (`data-shown`, `data-pos`, `data-cast`, `data-snap`) and CSS transitions. A moving number slides because its `data-pos` changes.
 - The two scene changes (steps `client`, `agent` and `present`) replace everything at once without sliding (`data-snap`).
@@ -22,9 +22,15 @@ Replaces the old canvas animation `intro.js`.
 
 - Step `sum` shows `7626 + 60811 = 68437` (author decision). The short variant was removed.
 - A copy splits off the original only where the model says so (`split`, the two leaks to the listener): it appears exactly where the original is, without fading, and then moves to its target. Any other copy appears in its own place and does not move. In particular the key on the shop side (step `key`) appears there: it does not travel the wire (author decision, it was a bug). Both positions use the same box width and alignment, so only left and top change. The render code writes the start state, forces a layout, and then writes the target.
-- Pictures are own pictograms, one per role (`client`, `shop`, `hacker`, `agent`, `hq`, `villain`, `codebook`), 160 px (code books 120 px). Roles are recognisable by props: the cart, the shop sign, the balaclava in front of a green glow, the tuxedo with bow tie and the pistol raised beside the face (after a reference picture from the author), M behind a desk with his initial, the bald villain with high collar and a cat. The old photos and logos are gone, so no licence question remains.
-- The pictograms always use the light-theme colours, also in the dark theme, on a light card with round corners (author decision: dark colours were not readable). In the light theme the card equals the background.
-- The shop sign shows a word from the language file (`shopSign`, "otto.de"), not a logo.
+- Pictures are illustrations in a flat vector style, one per role (`client`, `shop`, `hacker`, `agent`, `hq`, `villain`, `codebook`), 160 px (code books 120 px). They are WebP files with a transparent background in `public/img/intro/<style>/`, 480 x 480 px, and every figure stands on the same bottom line. Roles are recognisable by props: the cart, the shop with an empty sign, the balaclava and the laptop, the tuxedo with the pistol, M behind a desk with a name plate, the bald villain with a cat in an armchair, an open code booklet with a pencil. The old photos and logos are gone.
+- There are two drawing styles, each with all seven files: `kurzgesagt` (default) and `southpark` (cut-out paper look).
+- `?style=kurzgesagt|southpark` picks the style. An unknown value gives the default.
+- The option reaches the slide through the placeholder `{style}` in the slot `pictureStyle` (`intro/de.ts`).
+- A new style needs a folder with the seven files and an entry in `PICTURE_STYLES` (`src/deck/options.ts`). A test checks that every file exists.
+- The sign board sits in another place in each style. `slide.css` has one rule per style for the sign text (`data-style`).
+- The illustrations were made with an image model. The background was removed by a chroma key (green, or magenta for the hacker). The source images are not part of the repository.
+- The pictures always sit on a light card with round corners, also in the dark theme (author decision: dark colours were not readable). In the light theme the card equals the background.
+- The shop sign shows a word from the language file (`shopSign`, "otto.de"), not a logo. The image holds an empty board. The text is an HTML element on top of it (`intro-pic-sign`), hidden from screen readers because the alt text already names the sign.
 - In the old code the code books stayed visible during the return to the present until their own step. This is kept (`present` shows them, `no-codebooks` removes them).
 - The old code had hard-coded numbers in the sequence. The numbers now live in the text file.
 

@@ -96,4 +96,4 @@ The formulas of this workshop are simple, so a small markup in the text files re
 - Slide 12 is stretched over the full content height: the equation in `--text-h1`, names in `--text-lead`, formulas in `--text-h2`, three rows of 120 px. The flight is unchanged (it moves by one cell).
 - Kept as they are (author decisions): the formula label in the middle of the plot on slide 8; headings on the left and centred formula lines on slides 6, 10 and 11.
 
-- Slide 2: pictograms are 160 px, code books 120 px (see `08-intro.md`).
+- Slide 2: pictures are 160 px, code books 120 px (see `08-intro.md`).

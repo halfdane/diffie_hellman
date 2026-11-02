@@ -5,7 +5,10 @@ export const de: SlideText<StepId, Slot> = {
   title: "Einkaufen im Internet",
   steps: {
     client: {
-      show: { clientAlt: "Ein Mensch mit einem Einkaufswagen" },
+      show: {
+        clientAlt: "Ein Mensch mit einem Einkaufswagen",
+        pictureStyle: "{style}",
+      },
       speak: "Ich will im Internet **einkaufen**.",
       read: "Du willst im Internet einkaufen.",
     },

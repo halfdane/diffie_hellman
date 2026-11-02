@@ -1,7 +1,10 @@
 // @vitest-environment happy-dom
 // Structural rules of the intro model. No texts, no step counts.
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { slides } from "../src/slides";
+import { PICTURE_STYLES } from "../src/deck/options";
+import { buildSlides, slides } from "../src/slides";
 import { sceneAt, stepIds } from "../src/slides/intro/model";
 
 const scenes = stepIds.map((_, i) => sceneAt(i));
@@ -83,8 +86,39 @@ describe("intro slide", () => {
     // three roles in two casts, plus two code books
     expect(pictures.length).toBe(8);
     for (const pic of pictures) {
-      expect(pic.getAttribute("role")).toBe("img");
-      expect(pic.getAttribute("aria-label")).toBeTruthy();
+      expect(pic.querySelector("img")?.getAttribute("alt")).toBeTruthy();
+    }
+  });
+
+  it("loads every picture from an image file that exists", () => {
+    const srcs = [
+      ...host(0).querySelectorAll<HTMLImageElement>(".intro-pic-img"),
+    ]
+      .map((img) => img.getAttribute("src") ?? "")
+      .filter((src, i, all) => all.indexOf(src) === i);
+    expect(srcs.length).toBe(7);
+    for (const src of srcs) {
+      const file = join("public", src.replace(/^\.?\//, ""));
+      expect(existsSync(file), file).toBe(true);
+    }
+  });
+
+  it("loads the pictures of the chosen style, and every style has all files", () => {
+    for (const style of PICTURE_STYLES) {
+      const def = buildSlides({ lang: "de", shop: "x", style }).find(
+        (d) => d.id === "intro",
+      );
+      const h = document.createElement("div");
+      def?.create(h).render(0);
+      const srcs = [...h.querySelectorAll<HTMLImageElement>(".intro-pic-img")];
+      expect(srcs.length).toBeGreaterThan(0);
+      for (const img of srcs) {
+        const src = img.getAttribute("src") ?? "";
+        expect(src, style).toContain(`img/intro/${style}/`);
+        expect(existsSync(join("public", src.replace(/^\.?\//, ""))), src).toBe(
+          true,
+        );
+      }
     }
   });
 

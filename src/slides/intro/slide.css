@@ -50,20 +50,49 @@
   top: 390px;
 }
 
+/* Pictures always sit on a light card, also in the dark theme (author decision: dark colours
+   were not readable). color-scheme: light makes every light-dark() token inside resolve to its
+   light value. In the light theme the card equals the slide background, so nothing changes there. */
 .intro-picture {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color-scheme: light;
+  background: var(--bg);
+  border-radius: 12px;
+}
+
+.intro-pic-img {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-/* Pictograms always use the light-theme colours, also in the dark theme (author decision:
-   in dark colours they were not readable). color-scheme: light makes every light-dark() token
-   inside resolve to its light value. The light background makes them a light "card" on the
-   dark slide; in the light theme it equals the slide background, so nothing changes there. */
-.intro-picture {
-  color-scheme: light;
-  background: var(--bg);
-  border-radius: 12px;
+/* The shop sign is an empty board in the image. Its text lies on top, over the board.
+   The board sits in a different place in each drawing style. */
+.intro-pic-sign {
+  position: absolute;
+  left: 12.5%;
+  top: 3.3%;
+  width: 75.3%;
+  height: 17.7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.intro-pic[data-style="southpark"] .intro-pic-sign {
+  left: 12.9%;
+  top: 6.2%;
+  width: 74.2%;
+  height: 25.6%;
 }
 
 .intro-scene[data-cast="normal"] .intro-picture--bond,
@@ -133,78 +162,6 @@
 .intro-msg--copy[data-pos="hacker"] {
   left: 435px;
   top: calc(var(--intro-line-y) + 70px);
-}
-
-/* Pictogram colours (src/slides/intro/pictures.ts). Shapes with a stroke take it from the class. */
-.intro-pic-ink {
-  fill: var(--text);
-}
-
-/* dark shapes on dark shapes (the arms on the tuxedo) get a light edge */
-.intro-pic-inkEdge {
-  fill: var(--text);
-  stroke: var(--picture-light);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-
-/* the satin edge of the tuxedo lapels */
-.intro-pic-lapel {
-  fill: none;
-  stroke: var(--picture-mid);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-}
-
-.intro-pic-line {
-  fill: none;
-  stroke: var(--text);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.intro-pic-light,
-.intro-pic-mid,
-.intro-pic-surface {
-  stroke: var(--text);
-  stroke-linejoin: round;
-}
-
-.intro-pic-light {
-  fill: var(--picture-light);
-}
-
-.intro-pic-mid {
-  fill: var(--picture-mid);
-}
-
-.intro-pic-surface {
-  fill: var(--surface);
-}
-
-.intro-pic-a {
-  fill: var(--accent-a);
-}
-
-.intro-pic-b {
-  fill: var(--accent-b);
-}
-
-.intro-pic-code {
-  fill: var(--picture-code);
-}
-
-/* the "Matrix" green behind the hacker */
-.intro-pic-glow {
-  fill: var(--picture-code);
-  opacity: 0.3;
-}
-
-.intro-pic-label {
-  fill: var(--bg);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  text-anchor: middle;
 }
 
 @media (prefers-reduced-motion: reduce) {

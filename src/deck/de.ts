@@ -69,6 +69,10 @@ export const de: DeckText = {
         example: "?lang=de",
         text: "Sprache der Folien (bisher gibt es nur de)",
       },
+      style: {
+        example: "?style=southpark",
+        text: "Zeichenstil der Bilder auf Folie 2: kurzgesagt oder southpark (Standard: kurzgesagt)",
+      },
       notes: {
         example: "?notes=below",
         text: "Startet mit den Notizen unter der Folie statt mit dem Lesetext",

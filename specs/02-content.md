@@ -68,6 +68,7 @@ const de: SlideText<StepId, Slot> = { title: "...", steps: { intro: {...}, "mod-
   - Used on the shop sign, in its accessible name and in the visible texts of slide 3.
   - The narration (`speak`) keeps its own words for now (author decision: it will be reworked anyway).
   - The notes of slide 1 and slide 2 say which shop is set and how to change it, so the option is not forgotten.
+- `{style}`: the drawing style of the pictures on slide 2. `kurzgesagt` (default) or `southpark`, set with `?style=` (see `08-intro.md`).
 - URL options apply to the deck and to the notes window, which opens with the same URL.
 - A test checks that no placeholder stays unfilled on any slide.
 
